@@ -2805,6 +2805,405 @@
     ]
   },
   {
+    "slug": "kth-largest-element-in-a-stream",
+    "title": "Kth Largest Element In a Stream",
+    "difficulty": "Easy",
+    "description": "A stream starts with the values in nums. Then the values in add arrive one by one. After each new value, report the kth largest value seen so far, counting duplicates.\n\nInput\n\nk on one line\nthe length of nums on one line, then its values on the next line\nthe length of add on one line, then its values on the next line\n\nOutput\n\nthe kth largest after each value of add\n\nConstraints\n\n1 <= k <= nums.length <= 1000\n1 <= add.length <= 1000\n-10^4 <= value <= 10^4",
+    "samples": 2,
+    "tests": [
+      {
+        "input": "2\n3\n4 7 1\n2\n5 9\n",
+        "output": "5 7\n"
+      },
+      {
+        "input": "1\n1\n3\n1\n2\n",
+        "output": "3\n"
+      },
+      {
+        "input": "1\n1\n23\n1\n50\n",
+        "output": "50\n"
+      },
+      {
+        "input": "2\n2\n14 24\n2\n-23 -34\n",
+        "output": "14 14\n"
+      },
+      {
+        "input": "2\n3\n39 -14 -21\n3\n-14 4 7\n",
+        "output": "-14 4 7\n"
+      },
+      {
+        "input": "3\n5\n-10 3 -43 2 -50\n5\n-39 21 -43 21 -50\n",
+        "output": "-10 2 2 3 3\n"
+      },
+      {
+        "input": "6\n8\n-33 35 35 -28 36 -9 50 -11\n8\n-50 -32 -41 -8 23 30 -15 -16\n",
+        "output": "-11 -11 -11 -9 -8 23 23 23\n"
+      },
+      {
+        "input": "3\n15\n-37 42 -19 -41 18 17 -35 -1 29 3 48 28 23 -43 -48\n15\n-31 -24 28 49 -15 30 -43 16 -19 -47 11 1 25 -4 16\n",
+        "output": "29 29 29 42 42 42 42 42 42 42 42 42 42 42 42\n"
+      },
+      {
+        "input": "21\n30\n32 3 -10 -36 44 47 39 44 22 -17 3 20 42 -16 31 -24 -28 2 30 6 16 11 -13 -39 -3 -48 4 9 -18 9\n30\n45 -10 -28 -44 -9 1 2 21 16 -32 -32 0 -40 13 3 -41 46 -2 -29 2 -41 22 -3 3 -40 36 -39 -48 49 -13\n",
+        "output": "-3 -3 -3 -3 -3 1 2 2 3 3 3 3 3 3 3 3 4 4 4 4 4 6 6 6 6 9 9 9 9 9\n"
+      },
+      {
+        "input": "9\n30\n-44 42 36 -14 -26 -14 15 26 -40 9 -19 19 -46 38 -36 1 46 47 -7 -7 1 27 48 27 35 -15 9 46 3 3\n50\n37 -37 -28 -2 -21 13 43 43 -48 6 -41 17 -41 -24 18 -49 -36 -15 7 1 -16 -5 -26 32 18 16 10 -45 30 -3 -22 -14 17 37 -19 24 4 -4 31 -26 15 -17 31 -50 -38 50 4 32 35 -48\n",
+        "output": "35 35 35 35 35 35 36 37 37 37 37 37 37 37 37 37 37 37 37 37 37 37 37 37 37 37 37 37 37 37 37 37 37 37 37 37 37 37 37 37 37 37 37 37 37 38 38 38 38 38\n"
+      },
+      {
+        "input": "27\n30\n48 9 38 -40 -2 -36 35 -9 -1 -13 -50 27 21 -13 -30 -12 32 -15 -44 -16 -17 -43 41 -3 7 -46 -36 18 36 22\n80\n-49 18 -6 27 9 21 -18 -4 1 3 37 -48 -37 -38 29 1 -31 -17 35 49 -25 2 29 0 35 33 -12 38 -29 -39 24 22 -37 -41 11 25 -46 45 29 -14 -31 -25 17 33 -43 -47 33 25 -17 40 -1 31 15 -50 13 -5 12 27 44 -30 11 -23 -34 -6 49 25 -25 38 27 -4 32 -27 -11 -40 -14 -21 -29 31 48 -46\n",
+        "output": "-43 -40 -36 -36 -30 -17 -17 -16 -15 -13 -13 -13 -13 -13 -12 -9 -9 -9 -6 -4 -4 -3 -2 -1 0 1 1 1 1 1 2 3 3 3 7 9 9 9 11 11 11 11 17 18 18 18 18 21 21 21 21 22 22 22 22 22 22 22 24 24 24 24 24 24 25 25 25 25 27 27 27 27 27 27 27 27 27 27 27 27\n"
+      },
+      {
+        "input": "29\n30\n-21 -20 4 -31 36 -48 -14 44 34 -34 -40 -33 -41 2 -28 43 -22 -4 2 1 -11 16 -30 14 -12 -29 25 -41 -28 46\n120\n-19 -27 -5 -38 -43 7 -28 44 50 -18 -28 -39 -5 -27 -24 20 44 -44 12 20 11 4 -14 -49 18 -44 -19 28 2 32 30 -12 34 -18 -22 35 30 -26 11 -3 -33 -34 -40 44 -37 29 4 -23 36 -8 41 28 37 48 10 -30 -11 -15 -30 19 -44 -9 -21 12 18 25 -4 10 -5 -34 26 42 6 -16 -15 15 32 -40 -31 -26 -36 -34 21 -19 -39 20 -10 -5 -34 40 28 14 29 46 39 -12 36 34 -13 45 46 47 -3 1 12 42 -46 9 13 -30 -16 44 43 -21 -10 -39 -11 -36 15 28\n",
+        "output": "-41 -40 -34 -34 -34 -33 -31 -30 -29 -28 -28 -28 -28 -28 -27 -27 -24 -24 -22 -21 -20 -19 -18 -18 -14 -14 -14 -14 -12 -11 -5 -5 -5 -5 -5 -4 1 1 2 2 2 2 2 2 2 2 4 4 4 4 4 7 11 11 11 11 11 11 11 12 12 12 12 12 14 16 16 16 16 16 18 18 18 18 18 18 19 19 19 19 19 19 20 20 20 20 20 20 20 20 21 21 25 25 26 26 28 28 28 28 29 29 29 29 29 30 30 30 30 30 30 30 32 32 32 32 32 32 32 32\n"
+      }
+    ]
+  },
+  {
+    "slug": "last-stone-weight",
+    "title": "Last Stone Weight",
+    "difficulty": "Easy",
+    "description": "Given an array stones of weights, each turn smash the two heaviest stones. If they weigh the same, both are destroyed. Otherwise the heavier one keeps the difference. Return the weight of the last stone, or 0 if none is left.\n\nInput\n\nthe length of stones on one line, then its values on the next line\n\nOutput\n\nthe last weight\n\nConstraints\n\n1 <= stones.length <= 1000\n1 <= stones[i] <= 1000",
+    "samples": 2,
+    "tests": [
+      {
+        "input": "3\n4 9 3\n",
+        "output": "2\n"
+      },
+      {
+        "input": "2\n5 5\n",
+        "output": "0\n"
+      },
+      {
+        "input": "1\n24\n",
+        "output": "24\n"
+      },
+      {
+        "input": "2\n267 182\n",
+        "output": "85\n"
+      },
+      {
+        "input": "3\n124 29 246\n",
+        "output": "93\n"
+      },
+      {
+        "input": "5\n258 227 39 138 159\n",
+        "output": "13\n"
+      },
+      {
+        "input": "8\n242 77 226 67 183 177 64 167\n",
+        "output": "19\n"
+      },
+      {
+        "input": "15\n147 57 75 75 288 139 277 208 168 284 114 35 85 60 70\n",
+        "output": "0\n"
+      },
+      {
+        "input": "30\n40 3 118 202 205 214 287 131 162 214 90 142 34 221 274 66 179 281 10 27 149 98 187 194 240 30 182 134 234 225\n",
+        "output": "1\n"
+      },
+      {
+        "input": "50\n280 98 111 192 146 250 159 92 126 40 37 74 69 109 167 63 237 205 226 68 219 22 13 282 87 98 251 65 8 125 203 151 153 7 168 47 222 102 171 242 29 90 79 24 260 250 195 48 10 70\n",
+        "output": "0\n"
+      },
+      {
+        "input": "80\n6 87 251 205 192 100 245 231 240 127 121 62 29 39 258 136 22 41 155 117 93 4 194 253 111 99 177 124 83 138 265 46 22 41 169 16 285 286 57 104 186 82 20 179 250 196 49 17 223 7 77 44 45 226 300 251 12 92 185 29 21 193 193 105 190 21 61 200 232 126 187 260 6 117 138 43 168 164 9 235\n",
+        "output": "0\n"
+      },
+      {
+        "input": "120\n110 180 17 135 127 205 244 72 297 119 5 81 191 208 134 257 193 54 253 70 105 228 124 25 173 199 89 268 155 188 176 164 88 87 95 95 16 74 99 87 201 17 125 185 101 194 132 87 194 117 39 149 33 271 275 140 300 126 228 195 214 260 278 254 266 13 81 4 94 183 66 117 142 101 213 294 132 283 142 270 109 158 109 29 261 207 192 150 83 72 119 53 95 245 294 71 190 270 199 36 261 295 13 176 250 258 4 141 61 108 299 47 55 57 228 139 241 123 100 111\n",
+        "output": "0\n"
+      }
+    ]
+  },
+  {
+    "slug": "k-closest-points-to-origin",
+    "title": "K Closest Points to Origin",
+    "difficulty": "Medium",
+    "description": "Given an array points where each entry is x y, return the k points closest to (0, 0). The answer is always unique.\n\nInput\n\nthe length of points on one line, then one entry per line\nk on one line\n\nOutput\n\none point per line, sorted by x and then by y\n\nConstraints\n\n1 <= k <= points.length <= 1000\n-10^4 <= x, y <= 10^4",
+    "samples": 2,
+    "tests": [
+      {
+        "input": "3\n1 5\n-2 2\n0 4\n2\n",
+        "output": "-2 2\n0 4\n"
+      },
+      {
+        "input": "1\n3 3\n1\n",
+        "output": "3 3\n"
+      },
+      {
+        "input": "1\n-54 0\n1\n",
+        "output": "-54 0\n"
+      },
+      {
+        "input": "2\n45 -59\n37 -16\n2\n",
+        "output": "37 -16\n45 -59\n"
+      },
+      {
+        "input": "3\n-19 -18\n-55 35\n-18 -16\n3\n",
+        "output": "-55 35\n-19 -18\n-18 -16\n"
+      },
+      {
+        "input": "5\n29 35\n22 49\n40 -35\n-28 37\n24 55\n3\n",
+        "output": "-28 37\n29 35\n40 -35\n"
+      },
+      {
+        "input": "8\n-11 48\n-52 -42\n-13 -3\n58 47\n9 -44\n-25 3\n-26 12\n-19 -36\n4\n",
+        "output": "-26 12\n-25 3\n-19 -36\n-13 -3\n"
+      },
+      {
+        "input": "15\n-14 46\n-31 17\n-18 -27\n19 33\n-9 40\n58 -57\n-7 -41\n-26 -20\n13 44\n8 -28\n-27 47\n-15 1\n-19 -36\n36 -60\n-46 -16\n3\n",
+        "output": "-18 -27\n-15 1\n8 -28\n"
+      },
+      {
+        "input": "30\n6 27\n11 56\n-36 23\n-33 20\n-2 37\n34 -52\n-8 47\n-57 -38\n-43 54\n33 37\n-21 13\n-8 -14\n-29 19\n47 14\n-20 -5\n21 -24\n-36 -16\n5 -32\n-2 8\n54 -52\n-46 2\n38 23\n7 -35\n24 31\n40 -10\n-46 24\n-43 55\n-32 47\n42 17\n2 -26\n7\n",
+        "output": "-21 13\n-20 -5\n-8 -14\n-2 8\n2 -26\n6 27\n21 -24\n"
+      },
+      {
+        "input": "50\n21 0\n-31 53\n29 5\n-35 35\n-43 10\n49 -56\n31 32\n51 6\n-60 -39\n8 31\n-25 48\n16 -54\n-53 52\n-10 -23\n-23 -11\n-54 57\n51 55\n-33 -35\n-12 -32\n40 22\n48 0\n52 -37\n15 1\n43 60\n40 -12\n-31 18\n41 30\n-26 8\n-30 20\n-22 -56\n47 43\n-49 50\n-14 12\n30 55\n33 5\n-49 -45\n-53 60\n-34 55\n-31 26\n42 35\n29 35\n38 -35\n-5 16\n-41 54\n-47 -8\n8 -11\n43 36\n-59 -48\n-26 53\n55 46\n18\n",
+        "output": "-43 10\n-31 18\n-31 26\n-30 20\n-26 8\n-23 -11\n-14 12\n-12 -32\n-10 -23\n-5 16\n8 -11\n8 31\n15 1\n21 0\n29 5\n31 32\n33 5\n40 -12\n"
+      },
+      {
+        "input": "80\n30 -15\n38 -43\n-56 33\n30 40\n-7 -12\n-18 -3\n30 50\n-29 59\n59 -58\n19 13\n-44 18\n21 2\n15 -35\n-49 7\n12 10\n7 -52\n56 3\n-29 -51\n56 -19\n-32 -41\n18 57\n22 -34\n47 4\n23 59\n-25 -5\n-22 -60\n54 36\n-3 -5\n-3 -41\n-43 21\n10 15\n50 -41\n-39 33\n-38 29\n19 46\n-52 45\n-7 55\n48 -7\n-30 9\n29 -25\n59 -15\n-23 56\n-23 22\n-44 60\n-8 35\n32 0\n17 -11\n36 10\n-36 -27\n-43 -18\n57 -41\n-22 -36\n-10 -40\n-49 3\n60 -31\n25 -46\n-39 23\n-33 51\n-8 42\n-56 -43\n0 30\n46 25\n-15 33\n-53 -15\n17 -20\n-49 -30\n57 -36\n36 36\n-51 -6\n4 54\n-36 35\n20 -37\n-53 -50\n-26 -17\n52 -7\n47 -37\n-6 14\n17 22\n-57 -32\n6 51\n79\n",
+        "output": "-57 -32\n-56 -43\n-56 33\n-53 -50\n-53 -15\n-52 45\n-51 -6\n-49 -30\n-49 3\n-49 7\n-44 18\n-44 60\n-43 -18\n-43 21\n-39 23\n-39 33\n-38 29\n-36 -27\n-36 35\n-33 51\n-32 -41\n-30 9\n-29 -51\n-29 59\n-26 -17\n-25 -5\n-23 22\n-23 56\n-22 -60\n-22 -36\n-18 -3\n-15 33\n-10 -40\n-8 35\n-8 42\n-7 -12\n-7 55\n-6 14\n-3 -41\n-3 -5\n0 30\n4 54\n6 51\n7 -52\n10 15\n12 10\n15 -35\n17 -20\n17 -11\n17 22\n18 57\n19 13\n19 46\n20 -37\n21 2\n22 -34\n23 59\n25 -46\n29 -25\n30 -15\n30 40\n30 50\n32 0\n36 10\n36 36\n38 -43\n46 25\n47 -37\n47 4\n48 -7\n50 -41\n52 -7\n54 36\n56 -19\n56 3\n57 -41\n57 -36\n59 -15\n60 -31\n"
+      },
+      {
+        "input": "120\n-30 -12\n-56 54\n-54 -58\n-40 57\n-52 -54\n-32 16\n46 -37\n29 -29\n-21 25\n-49 -18\n21 40\n31 26\n57 -8\n56 31\n-30 -60\n49 2\n29 1\n43 -26\n7 5\n49 -14\n59 15\n-49 46\n49 -24\n-7 -35\n-55 0\n-14 -56\n18 -14\n-11 -53\n48 15\n-43 56\n-56 -50\n49 -46\n6 41\n-37 -48\n-12 -16\n-30 -35\n19 -35\n-52 -21\n-24 30\n-36 -43\n-3 -39\n-53 60\n-46 21\n53 -1\n-22 46\n37 27\n13 -17\n43 37\n-12 21\n43 60\n29 28\n30 23\n-56 10\n-18 -22\n52 25\n-38 57\n7 32\n-5 -1\n-32 -60\n7 -48\n15 -59\n1 -8\n47 -37\n34 30\n7 -27\n7 -57\n28 27\n5 -19\n-22 15\n43 33\n-51 0\n-26 36\n46 9\n-58 -51\n-1 38\n40 23\n30 4\n-58 54\n-51 -51\n-35 -48\n8 -19\n-1 -9\n44 8\n-3 -47\n-54 -2\n28 44\n10 49\n-16 -4\n-21 57\n18 27\n-24 14\n52 22\n44 39\n60 0\n11 -27\n45 49\n17 -34\n-58 -4\n37 -23\n-53 3\n-47 -49\n-37 57\n39 -23\n-56 -37\n-23 -6\n16 -44\n44 10\n1 -36\n4 43\n-11 18\n-14 21\n17 56\n49 -19\n-2 -59\n-24 8\n-6 -33\n-17 7\n-1 -39\n18 -49\n-58 -9\n41\n",
+        "output": "-32 16\n-30 -12\n-24 8\n-24 14\n-24 30\n-23 -6\n-22 15\n-21 25\n-18 -22\n-17 7\n-16 -4\n-14 21\n-12 -16\n-12 21\n-11 18\n-7 -35\n-6 -33\n-5 -1\n-3 -39\n-1 -39\n-1 -9\n-1 38\n1 -36\n1 -8\n5 -19\n7 -27\n7 5\n7 32\n8 -19\n11 -27\n13 -17\n17 -34\n18 -14\n18 27\n19 -35\n28 27\n29 1\n29 28\n30 4\n30 23\n31 26\n"
+      }
+    ]
+  },
+  {
+    "slug": "kth-largest-element-in-an-array",
+    "title": "Kth Largest Element In An Array",
+    "difficulty": "Medium",
+    "description": "Given an integer array nums and an integer k, return the kth largest value in sorted order, counting duplicates. Try to solve it without sorting the whole array.\n\nInput\n\nthe length of nums on one line, then its values on the next line\nk on one line\n\nOutput\n\nthe kth largest value\n\nConstraints\n\n1 <= k <= nums.length <= 1000\n-10^4 <= nums[i] <= 10^4",
+    "samples": 2,
+    "tests": [
+      {
+        "input": "5\n4 8 2 8 1\n2\n",
+        "output": "8\n"
+      },
+      {
+        "input": "1\n6\n1\n",
+        "output": "6\n"
+      },
+      {
+        "input": "1\n-96\n1\n",
+        "output": "-96\n"
+      },
+      {
+        "input": "2\n78 -11\n2\n",
+        "output": "-11\n"
+      },
+      {
+        "input": "3\n21 -52 3\n1\n",
+        "output": "21\n"
+      },
+      {
+        "input": "5\n-70 10 -150 48 188\n3\n",
+        "output": "10\n"
+      },
+      {
+        "input": "8\n-129 -13 -170 15 -195 127 -4 81\n2\n",
+        "output": "81\n"
+      },
+      {
+        "input": "15\n69 147 -14 -91 48 87 137 -7 -107 -163 32 127 -177 -170 84\n5\n",
+        "output": "84\n"
+      },
+      {
+        "input": "30\n-113 112 -97 -137 145 152 -92 149 200 194 94 -175 98 139 40 23 -169 140 -64 190 62 182 94 162 75 -176 -134 -53 -174 -188\n12\n",
+        "output": "98\n"
+      },
+      {
+        "input": "50\n116 159 -167 -110 22 94 171 64 -75 -13 156 98 -51 179 -69 137 -34 -189 -90 -140 -136 155 13 165 31 22 50 -163 -18 181 -9 -73 99 -16 -129 -152 88 -86 -134 197 75 -91 -37 -89 168 43 109 -107 -151 -102\n7\n",
+        "output": "159\n"
+      },
+      {
+        "input": "80\n-56 -112 163 -199 -66 58 -42 7 143 23 39 87 135 -138 7 148 34 59 75 -174 48 16 112 -52 78 -46 -198 -178 -136 -95 -85 -169 -194 106 -136 196 -161 -43 -111 31 -164 -79 -112 122 190 130 166 136 104 119 146 -10 103 158 71 -101 -141 78 -5 5 -177 140 148 154 147 -154 -102 76 -3 32 187 -129 -123 -45 -44 -20 147 47 135 -143\n69\n",
+        "output": "-141\n"
+      },
+      {
+        "input": "120\n-191 18 -132 -134 -135 104 153 194 -67 -182 -53 -74 65 18 32 139 10 -108 -35 -9 -180 178 -28 43 148 -26 -109 -73 24 163 30 -93 51 74 -160 -130 127 165 -134 167 100 109 -99 11 90 106 149 125 159 -185 103 156 113 -93 128 116 -132 -143 -92 64 32 187 -154 184 -7 91 -103 -142 -191 15 35 -88 61 -200 65 14 -61 88 -114 -2 194 26 -6 -37 19 -11 -51 -197 -14 -40 150 -102 -68 129 -200 -107 -99 19 -26 16 33 114 -81 -148 -198 -20 -197 -40 19 -167 -118 83 143 -175 48 -185 -178 -71 112 1\n45\n",
+        "output": "32\n"
+      }
+    ]
+  },
+  {
+    "slug": "task-scheduler",
+    "title": "Task Scheduler",
+    "difficulty": "Medium",
+    "description": "A CPU runs the tasks in the string tasks, where each letter is a kind of task. Each task takes one unit of time, in any order. Two tasks of the same kind must be at least n units apart, and the CPU may stay idle. Return the least time needed to finish all tasks.\n\nInput\n\ntasks on one line\nn on one line\n\nOutput\n\nthe least time\n\nConstraints\n\n1 <= tasks.length <= 1000\ntasks contains only uppercase English letters.\n0 <= n <= 100",
+    "samples": 2,
+    "tests": [
+      {
+        "input": "AABBA\n2\n",
+        "output": "7\n"
+      },
+      {
+        "input": "XYZ\n3\n",
+        "output": "3\n"
+      },
+      {
+        "input": "A\n4\n",
+        "output": "1\n"
+      },
+      {
+        "input": "BB\n0\n",
+        "output": "2\n"
+      },
+      {
+        "input": "ACA\n4\n",
+        "output": "6\n"
+      },
+      {
+        "input": "AAAAA\n2\n",
+        "output": "13\n"
+      },
+      {
+        "input": "AAAAAAAA\n6\n",
+        "output": "50\n"
+      },
+      {
+        "input": "ABAAAAABBBABAAB\n0\n",
+        "output": "15\n"
+      },
+      {
+        "input": "ABBBAABAABAABAABBAABBABBAABAAA\n4\n",
+        "output": "81\n"
+      },
+      {
+        "input": "AAAABABAAABBABABABABBABBAABBBBBABAABBBBABAABAAAAAA\n4\n",
+        "output": "131\n"
+      },
+      {
+        "input": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\n2\n",
+        "output": "238\n"
+      },
+      {
+        "input": "BAAAAAABBBAAABBBABBAAAABAAABBBABAAAAABBABBABBBAABAABBAABAAABBBABBBABAABBABABBABBAAABBBBBAAABAABBBBBBBBBBABBAABBBABBBBBAB\n2\n",
+        "output": "196\n"
+      }
+    ]
+  },
+  {
+    "slug": "design-twitter",
+    "title": "Design Twitter",
+    "difficulty": "Medium",
+    "description": "Design a small social feed. 'post user tweet' publishes a tweet id. 'follow a b' and 'unfollow a b' make user a follow or stop following user b. 'feed user' lists the 10 most recent tweets by the user and everyone they follow, newest first.\n\nInput\n\nthe number of operations on one line, then one operation per line\n\nOutput\n\none line for every feed, with the tweet ids, or none if it is empty\n\nConstraints\n\n1 <= ops.length <= 1000\n1 <= user <= 500\nAll tweet ids are distinct. Users never follow themselves.",
+    "samples": 2,
+    "tests": [
+      {
+        "input": "6\npost 1 50\nfollow 2 1\npost 2 60\nfeed 2\nunfollow 2 1\nfeed 2\n",
+        "output": "60 50\n60\n"
+      },
+      {
+        "input": "1\nfeed 3\n",
+        "output": "none\n"
+      },
+      {
+        "input": "5\nfeed 3\nfeed 2\nfeed 2\npost 4 101\nfeed 1\n",
+        "output": "none\nnone\nnone\nnone\n"
+      },
+      {
+        "input": "6\npost 2 101\nunfollow 4 2\npost 2 102\npost 3 103\npost 1 104\nfeed 1\n",
+        "output": "104\n"
+      },
+      {
+        "input": "7\npost 4 101\npost 2 102\nfollow 4 3\nfollow 1 3\npost 3 103\nfollow 4 3\nfeed 1\n",
+        "output": "103\n"
+      },
+      {
+        "input": "9\nfollow 3 2\npost 1 101\npost 3 102\nunfollow 1 3\npost 3 103\npost 2 104\npost 2 105\nunfollow 4 2\nfeed 1\n",
+        "output": "101\n"
+      },
+      {
+        "input": "12\npost 4 101\nfeed 2\nfeed 1\npost 3 102\nfollow 2 3\nfollow 1 4\npost 3 103\npost 2 104\nfeed 3\nfollow 4 2\npost 3 105\nfeed 1\n",
+        "output": "none\nnone\n103 102\n101\n"
+      },
+      {
+        "input": "19\nfeed 2\npost 1 101\nfollow 2 4\nunfollow 3 4\nfeed 1\nunfollow 3 1\npost 1 102\nfollow 2 1\npost 1 103\nunfollow 1 2\nfollow 3 4\nfeed 3\nfeed 2\npost 4 104\npost 2 105\npost 1 106\nunfollow 3 4\nfollow 2 4\nfeed 1\n",
+        "output": "none\n101\nnone\n103 102 101\n106 103 102 101\n"
+      },
+      {
+        "input": "34\nfeed 2\nfollow 4 3\npost 1 101\nfollow 2 4\npost 4 102\npost 1 103\nfeed 4\nunfollow 1 4\nfeed 3\nfollow 2 4\nfeed 1\nunfollow 4 3\npost 4 104\npost 3 105\nfollow 1 3\nfeed 4\nunfollow 4 2\nunfollow 1 2\npost 4 106\nfeed 4\npost 2 107\nfollow 4 1\nfeed 3\npost 3 108\nfollow 3 1\npost 4 109\nunfollow 4 2\nunfollow 1 2\npost 1 110\nfeed 4\nunfollow 1 2\nunfollow 3 2\nfeed 4\nfeed 1\n",
+        "output": "none\n102\nnone\n103 101\n104 102\n106 104 102\n105\n110 109 106 104 103 102 101\n110 109 106 104 103 102 101\n110 108 105 103 101\n"
+      },
+      {
+        "input": "54\npost 1 101\npost 2 102\nfollow 1 2\npost 3 103\npost 4 104\nfeed 1\nfollow 1 2\nfollow 2 3\npost 1 105\nunfollow 4 1\nfollow 2 1\nfeed 1\npost 1 106\npost 1 107\nfollow 3 1\nfeed 2\npost 2 108\nfollow 3 1\npost 1 109\npost 3 110\nfollow 2 4\nfollow 4 3\nunfollow 4 3\nunfollow 3 1\npost 1 111\nunfollow 1 3\nunfollow 2 1\nfeed 2\npost 4 112\nfeed 4\nfollow 4 3\npost 4 113\nunfollow 4 3\nfollow 1 3\npost 4 114\npost 4 115\npost 3 116\nfeed 2\nfeed 1\npost 4 117\nunfollow 1 3\nunfollow 3 4\npost 1 118\nfeed 1\npost 3 119\npost 1 120\npost 3 121\nunfollow 3 2\nunfollow 3 1\nfollow 2 3\npost 4 122\nunfollow 4 3\npost 3 123\nfeed 1\n",
+        "output": "102 101\n105 102 101\n107 106 105 103 102 101\n110 108 104 103 102\n112 104\n116 115 114 113 112 110 108 104 103 102\n116 111 110 109 108 107 106 105 103 102\n118 111 109 108 107 106 105 102 101\n120 118 111 109 108 107 106 105 102 101\n"
+      },
+      {
+        "input": "84\npost 1 101\nfeed 4\nfeed 4\nfollow 2 4\nfollow 4 3\nfollow 1 2\nfollow 1 3\npost 1 102\nfollow 2 1\nunfollow 1 4\nunfollow 1 4\npost 3 103\npost 2 104\nfeed 4\nunfollow 1 2\npost 2 105\nfollow 4 2\npost 2 106\nfeed 2\nfeed 2\npost 2 107\nunfollow 1 2\nfeed 1\npost 4 108\nfeed 1\nfeed 4\nfeed 2\nunfollow 4 3\nfeed 1\nfollow 3 2\npost 1 109\npost 4 110\npost 3 111\npost 2 112\nfeed 1\nunfollow 1 2\nunfollow 1 2\npost 1 113\nunfollow 4 2\nunfollow 3 4\nfeed 1\nfeed 1\npost 4 114\npost 3 115\nfollow 3 4\nfeed 2\npost 3 116\nfeed 4\nfollow 3 2\npost 3 117\nfeed 1\npost 3 118\nfeed 3\nunfollow 4 1\npost 1 119\nfollow 1 4\nunfollow 4 3\nfollow 2 3\npost 3 120\nfeed 2\npost 2 121\nfeed 2\npost 1 122\nfollow 1 4\npost 3 123\nfollow 2 3\nfollow 3 1\nfollow 2 4\nfeed 3\nfollow 2 4\npost 1 124\npost 4 125\npost 1 126\nfollow 2 4\nfollow 2 3\nunfollow 2 3\nfeed 1\npost 3 127\nunfollow 3 2\npost 4 128\nfollow 4 2\npost 4 129\nunfollow 1 3\nfeed 1\n",
+        "output": "none\nnone\n103\n106 105 104 102 101\n106 105 104 102 101\n103 102 101\n103 102 101\n108 107 106 105 104 103\n108 107 106 105 104 102 101\n103 102 101\n111 109 103 102 101\n113 111 109 103 102 101\n113 111 109 103 102 101\n114 113 112 110 109 108 107 106 105 104\n114 110 108\n117 116 115 113 111 109 103 102 101\n118 117 116 115 114 112 111 110 108 107\n120 119 118 117 116 115 114 113 112 111\n121 120 119 118 117 116 115 114 113 112\n123 122 121 120 119 118 117 116 115 114\n126 125 124 123 122 120 119 118 117 116\n129 128 126 125 124 122 119 114 113 110\n"
+      },
+      {
+        "input": "84\npost 1 101\nfollow 3 2\nfollow 2 4\npost 2 102\nunfollow 3 4\nfollow 1 4\nunfollow 4 3\nunfollow 1 3\nfeed 1\npost 1 103\nunfollow 2 1\npost 1 104\npost 1 105\nfollow 1 4\npost 2 106\nfeed 4\npost 4 107\npost 2 108\nunfollow 2 3\npost 3 109\nunfollow 2 1\nunfollow 1 4\nunfollow 4 2\npost 3 110\npost 3 111\nunfollow 4 2\nunfollow 2 4\nfeed 2\npost 3 112\npost 3 113\npost 1 114\npost 1 115\npost 4 116\npost 4 117\nunfollow 4 3\nfeed 4\npost 1 118\nfollow 2 4\npost 3 119\npost 1 120\nunfollow 3 1\nunfollow 2 4\nfollow 3 4\npost 1 121\npost 3 122\npost 1 123\nfeed 4\nfeed 2\nfeed 4\nunfollow 1 3\npost 2 124\nunfollow 3 2\nfollow 2 4\nfeed 1\npost 2 125\npost 3 126\nfollow 3 4\npost 1 127\nfeed 1\nfollow 2 4\nfeed 4\nfollow 2 4\nfeed 4\nfollow 2 3\npost 3 128\npost 1 129\nfeed 4\npost 1 130\npost 1 131\npost 2 132\nfollow 2 1\nfollow 3 1\nfollow 3 4\npost 1 133\nfeed 3\npost 3 134\npost 2 135\npost 2 136\nunfollow 4 2\nunfollow 2 3\nfollow 3 2\npost 1 137\npost 3 138\nfeed 1\n",
+        "output": "101\nnone\n108 106 102\n117 116 107\n117 116 107\n108 106 102\n117 116 107\n123 121 120 118 115 114 105 104 103 101\n127 123 121 120 118 115 114 105 104 103\n117 116 107\n117 116 107\n117 116 107\n133 131 130 129 128 127 126 123 122 121\n137 133 131 130 129 127 123 121 120 118\n"
+      }
+    ]
+  },
+  {
+    "slug": "find-median-from-data-stream",
+    "title": "Find Median From Data Stream",
+    "difficulty": "Hard",
+    "description": "The values in nums arrive one by one. After each value, report the median of all values seen so far.\n\nInput\n\nthe length of nums on one line, then its values on the next line\n\nOutput\n\nthe median after each value, one per line, with exactly one decimal place\n\nConstraints\n\n1 <= nums.length <= 1000\n-10^5 <= nums[i] <= 10^5",
+    "samples": 2,
+    "tests": [
+      {
+        "input": "3\n5 2 8\n",
+        "output": "5.0\n3.5\n5.0\n"
+      },
+      {
+        "input": "2\n1 4\n",
+        "output": "1.0\n2.5\n"
+      },
+      {
+        "input": "1\n73\n",
+        "output": "73.0\n"
+      },
+      {
+        "input": "2\n-77 14\n",
+        "output": "-77.0\n-31.5\n"
+      },
+      {
+        "input": "3\n-248 -237 177\n",
+        "output": "-248.0\n-242.5\n-237.0\n"
+      },
+      {
+        "input": "5\n63 109 287 -211 -164\n",
+        "output": "63.0\n86.0\n109.0\n86.0\n63.0\n"
+      },
+      {
+        "input": "8\n-125 -62 -53 -279 -20 251 -270 -109\n",
+        "output": "-125.0\n-93.5\n-62.0\n-93.5\n-62.0\n-57.5\n-62.0\n-85.5\n"
+      },
+      {
+        "input": "15\n89 -50 -115 -126 266 246 -3 237 -283 268 287 175 -299 29 78\n",
+        "output": "89.0\n19.5\n-50.0\n-82.5\n-50.0\n19.5\n-3.0\n43.0\n-3.0\n43.0\n89.0\n132.0\n89.0\n59.0\n78.0\n"
+      },
+      {
+        "input": "30\n-87 140 -141 -7 -225 -261 -87 -168 -297 287 186 148 -246 -82 162 -81 -225 171 -298 -147 -146 -191 -160 -278 -31 168 -127 294 -196 -297\n",
+        "output": "-87.0\n26.5\n-87.0\n-47.0\n-87.0\n-114.0\n-87.0\n-114.0\n-141.0\n-114.0\n-87.0\n-87.0\n-87.0\n-87.0\n-87.0\n-84.5\n-87.0\n-84.5\n-87.0\n-87.0\n-87.0\n-114.0\n-141.0\n-143.5\n-141.0\n-114.0\n-127.0\n-107.0\n-127.0\n-134.0\n"
+      },
+      {
+        "input": "50\n-213 -155 -103 -137 -229 -140 117 -88 171 198 259 -219 -121 253 103 37 68 195 -15 114 -146 -139 -80 -18 -209 -243 128 -132 -127 284 221 83 -17 292 -71 -22 -124 -226 42 -26 -14 -134 269 284 94 120 -5 -144 143 -196\n",
+        "output": "-213.0\n-184.0\n-155.0\n-146.0\n-155.0\n-147.5\n-140.0\n-138.5\n-137.0\n-120.0\n-103.0\n-120.0\n-121.0\n-112.0\n-103.0\n-95.5\n-88.0\n-25.5\n-15.0\n11.0\n-15.0\n-51.5\n-80.0\n-49.0\n-80.0\n-84.0\n-80.0\n-84.0\n-88.0\n-84.0\n-80.0\n-49.0\n-18.0\n-17.5\n-18.0\n-20.0\n-22.0\n-46.5\n-22.0\n-24.0\n-22.0\n-24.0\n-22.0\n-20.0\n-18.0\n-17.5\n-17.0\n-17.5\n-17.0\n-17.5\n"
+      },
+      {
+        "input": "80\n-207 -157 21 -270 -21 -257 252 -197 -7 260 201 202 271 127 7 -223 -225 -61 -197 -201 248 -219 -105 133 -261 -133 -193 -246 245 14 111 -40 -151 -23 -27 287 108 -210 133 -39 52 -239 -193 -12 -127 -14 -93 98 -70 -238 190 -153 -86 60 210 -138 -167 -116 -165 224 -137 173 62 100 -227 -74 220 82 -102 -93 -275 -215 240 168 55 -72 299 -137 -149 289\n",
+        "output": "-207.0\n-182.0\n-157.0\n-182.0\n-157.0\n-182.0\n-157.0\n-177.0\n-157.0\n-89.0\n-21.0\n-14.0\n-7.0\n7.0\n7.0\n0.0\n-7.0\n-14.0\n-21.0\n-41.0\n-21.0\n-41.0\n-61.0\n-41.0\n-61.0\n-83.0\n-105.0\n-119.0\n-105.0\n-83.0\n-61.0\n-50.5\n-61.0\n-50.5\n-40.0\n-33.5\n-27.0\n-33.5\n-27.0\n-33.0\n-27.0\n-33.0\n-39.0\n-33.0\n-39.0\n-33.0\n-39.0\n-33.0\n-39.0\n-39.5\n-39.0\n-39.5\n-40.0\n-39.5\n-39.0\n-39.5\n-40.0\n-50.5\n-61.0\n-50.5\n-61.0\n-50.5\n-40.0\n-39.5\n-40.0\n-50.5\n-40.0\n-39.5\n-40.0\n-50.5\n-61.0\n-65.5\n-61.0\n-50.5\n-40.0\n-50.5\n-40.0\n-50.5\n-61.0\n-50.5\n"
+      },
+      {
+        "input": "120\n-33 279 -44 -260 -54 79 -89 94 84 -260 -210 -190 -164 -198 70 12 14 139 109 -182 205 129 -47 -242 298 -224 -272 -147 225 -29 -93 218 151 -269 220 -174 112 -157 236 -112 253 -90 -284 64 11 298 -4 247 175 207 -298 100 252 198 31 250 -283 -119 -263 65 -199 200 300 -241 -59 138 95 -130 -285 213 94 217 283 257 -286 193 -31 -100 270 -74 -144 102 209 -259 124 -169 -11 42 -105 -154 -13 -282 -293 -298 86 -269 -173 171 196 242 225 14 153 -131 -288 130 294 272 -201 -93 -21 -147 24 -204 -145 -148 250 101 -284 171\n",
+        "output": "-33.0\n123.0\n-33.0\n-38.5\n-44.0\n-38.5\n-44.0\n-38.5\n-33.0\n-38.5\n-44.0\n-49.0\n-54.0\n-71.5\n-54.0\n-49.0\n-44.0\n-38.5\n-33.0\n-38.5\n-33.0\n-10.5\n-33.0\n-38.5\n-33.0\n-38.5\n-44.0\n-45.5\n-44.0\n-38.5\n-44.0\n-38.5\n-33.0\n-38.5\n-33.0\n-38.5\n-33.0\n-38.5\n-33.0\n-38.5\n-33.0\n-38.5\n-44.0\n-38.5\n-33.0\n-31.0\n-29.0\n-16.5\n-4.0\n3.5\n-4.0\n3.5\n11.0\n11.5\n12.0\n13.0\n12.0\n11.5\n11.0\n11.5\n11.0\n11.5\n12.0\n11.5\n11.0\n11.5\n12.0\n11.5\n11.0\n11.5\n12.0\n13.0\n14.0\n22.5\n14.0\n22.5\n14.0\n13.0\n14.0\n13.0\n12.0\n13.0\n14.0\n13.0\n14.0\n13.0\n12.0\n13.0\n12.0\n11.5\n11.0\n3.5\n-4.0\n-7.5\n-4.0\n-7.5\n-11.0\n-7.5\n-4.0\n3.5\n11.0\n11.5\n12.0\n11.5\n11.0\n11.5\n12.0\n13.0\n12.0\n11.5\n11.0\n3.5\n11.0\n3.5\n-4.0\n-7.5\n-4.0\n3.5\n-4.0\n3.5\n"
+      }
+    ]
+  },
+  {
     "slug": "reverse-linked-list",
     "title": "Reverse Linked List",
     "difficulty": "Easy",
@@ -4088,6 +4487,1032 @@
       {
         "input": "120\n24 37 12 21 30 21 37 40 22 11 23 0 24 29 0 33 16 29 14 37 3 23 31 22 21 12 28 5 20 3 10 32 22 12 32 19 35 39 16 11 7 23 19 39 23 13 5 25 10 12 29 20 11 26 7 32 9 15 6 5 35 18 15 31 5 24 0 18 23 11 21 12 21 29 14 19 34 10 40 19 27 11 14 38 7 11 18 10 18 2 1 22 3 19 35 14 27 8 24 27 32 37 12 32 39 26 24 30 16 40 6 26 39 30 7 38 5 26 33 37\n",
         "output": "180\n"
+      }
+    ]
+  },
+  {
+    "slug": "invert-binary-tree",
+    "title": "Invert Binary Tree",
+    "difficulty": "Easy",
+    "description": "Given the root of a binary tree, mirror it by swapping the left and right child of every node.\n\nInput\n\nthe number of values in root on one line, then the values in level order (null for a missing child)\n\nOutput\n\nthe inverted tree in level order, with null for a missing child and no trailing nulls\n\nConstraints\n\n1 <= number of nodes <= 500\n-1000 <= node value <= 1000",
+    "samples": 2,
+    "tests": [
+      {
+        "input": "4\n5 2 8 1\n",
+        "output": "5 8 2 null null null 1\n"
+      },
+      {
+        "input": "3\n1 null 3\n",
+        "output": "1 3\n"
+      },
+      {
+        "input": "1\n-29\n",
+        "output": "-29\n"
+      },
+      {
+        "input": "3\n-15 null 29\n",
+        "output": "-15 29\n"
+      },
+      {
+        "input": "5\n32 null 50 null -42\n",
+        "output": "32 50 null -42\n"
+      },
+      {
+        "input": "7\n1 null -5 null 17 45 -40\n",
+        "output": "1 -5 null 17 null -40 45\n"
+      },
+      {
+        "input": "14\n-15 null -19 50 36 -28 -6 null 43 null null null null 43\n",
+        "output": "-15 -19 null 36 50 43 null -6 -28 null 43\n"
+      },
+      {
+        "input": "22\n-20 19 16 -49 -8 -27 -26 -29 -42 null null null -28 -38 -21 null null 36 null -39 null -30\n",
+        "output": "-20 16 19 -26 -27 -8 -49 -21 -38 -28 null null null -42 -29 null null null -30 null -39 null 36\n"
+      },
+      {
+        "input": "49\n-40 21 -3 28 -6 -6 18 -21 -24 13 47 11 -49 -47 null 3 33 -43 17 null null null 44 43 -12 -25 5 8 null -17 null null null null null null null null null 25 null null 15 null null 2 5 null -25\n",
+        "output": "-40 -3 21 18 -6 -6 28 null -47 -49 11 47 13 -24 -21 null 8 5 -25 -12 43 44 null null null 17 -43 33 3 -25 null 5 2 null null 15 null null 25 null null null null null null null null null -17\n"
+      },
+      {
+        "input": "87\n36 -31 47 6 38 3 41 -7 38 36 25 -48 10 46 -40 null -35 48 -12 37 null -36 -28 -3 8 -24 41 17 -47 -31 40 null -36 null null null null null -24 33 -22 27 null null null -5 null -12 -31 null 27 null 46 -28 null 23 16 -25 null null null null null null null -45 null null null -25 null null 9 31 null -40 null null null null null 20 null null null null -11\n",
+        "output": "36 47 -31 41 3 38 6 -40 46 10 -48 25 36 38 -7 40 -31 -47 17 41 -24 8 -3 -28 -36 null 37 -12 48 -35 null null -25 16 23 null -28 46 null 27 null -31 -12 null -5 null null null 27 -22 33 -24 null null null null null -36 null -11 null null null null 20 null null null null null -40 null 31 9 null null -25 null null null -45\n"
+      },
+      {
+        "input": "153\n-12 31 46 -18 -3 7 25 28 38 32 44 0 29 -50 -17 -36 6 -2 44 34 48 16 50 0 -18 46 null -13 0 21 -19 19 -34 5 -3 18 -35 -30 null 37 47 -29 null 32 28 37 38 -25 47 4 null 7 20 null 33 -17 0 28 8 null 39 24 null null 27 null -3 -40 -46 null null null -33 null null null null -44 null null 14 -16 -25 null null null -42 null null null null 49 null null null null -46 null 41 null -17 null 10 null null -30 null null null -20 33 null null null null null null null null null 48 null null null null null -7 null null null -31 null null null null 4 null null null null null null null null null null null null -43 null null null -12\n",
+        "output": "-12 46 31 25 7 -3 -18 -17 -50 29 0 44 32 38 28 -19 21 0 -13 null 46 -18 0 50 16 48 34 44 -2 6 -36 39 null 8 28 0 -17 33 null 20 7 null 4 47 -25 38 37 28 32 null -29 47 37 null -30 -35 18 -3 5 -34 19 33 -20 null null null -30 null null 10 null -17 null 41 null -46 null null null null 49 null null null null -42 null null null -25 -16 14 null null -44 null null null null -33 null null null -46 -40 -3 null 27 null null 24 -43 null null null null null null null null null null null null 4 null null null null -31 null null null -7 null null null null null 48 null null null null null null null null null null null null null null null -12\n"
+      },
+      {
+        "input": "177\n-23 -38 20 -41 48 -25 -38 -7 13 -28 22 46 18 32 -17 -4 -9 -18 -31 -5 43 -18 43 -50 -32 43 -10 11 16 -31 15 45 -28 -14 18 11 47 2 -5 48 -44 null -7 49 -9 21 -20 7 27 29 44 null null null -40 2 34 -16 -2 null null 0 -6 null null null 14 null -18 null null null null -4 null 15 -30 36 -23 null null null -42 null 50 3 43 null null -48 null null 2 null null null -9 11 -41 -41 16 null 38 -35 -29 null 48 null -48 20 null null null -20 null null null null 15 null null null 30 null null null null null null null null null null -45 null null null null null 47 33 -17 null -3 null null 22 -37 null null 29 null -41 null 13 null -10 -46 null -16 null null null null null null null null -34 null null null -11 null null null -40\n",
+        "output": "-23 20 -38 -38 -25 48 -41 -17 32 18 46 22 -28 13 -7 15 -31 16 11 -10 43 -32 -50 43 -18 43 -5 -31 -18 -9 -4 -6 0 null null -2 -16 34 2 -40 null null null 44 29 27 7 -20 21 -9 49 -7 null -44 48 -5 2 47 11 18 -14 -28 45 null -20 null null null 20 -48 null 48 null -29 -35 38 null 16 -41 -41 11 -9 null null null 2 null null -48 null null 43 3 50 null -42 null null null -23 36 -30 15 null -4 null null null null -18 null 14 null null null null null null null null -16 null -46 -10 null 13 null -41 null 29 null null -37 22 null null -3 null -17 33 47 null null null null null -45 null null null null null null null null null null 30 null null null 15 null null null null null null null null null null null null null null null null null null null null null -40 null null null -11 null null null -34\n"
+      }
+    ]
+  },
+  {
+    "slug": "maximum-depth-of-binary-tree",
+    "title": "Maximum Depth of Binary Tree",
+    "difficulty": "Easy",
+    "description": "Given the root of a binary tree, return the number of nodes on the longest path from the root down to a leaf.\n\nInput\n\nthe number of values in root on one line, then the values in level order (null for a missing child)\n\nOutput\n\nthe depth\n\nConstraints\n\n1 <= number of nodes <= 500\n-1000 <= node value <= 1000",
+    "samples": 2,
+    "tests": [
+      {
+        "input": "5\n4 2 7 null 3\n",
+        "output": "3\n"
+      },
+      {
+        "input": "1\n6\n",
+        "output": "1\n"
+      },
+      {
+        "input": "1\n-20\n",
+        "output": "1\n"
+      },
+      {
+        "input": "2\n-23 -22\n",
+        "output": "2\n"
+      },
+      {
+        "input": "3\n-48 -19 14\n",
+        "output": "2\n"
+      },
+      {
+        "input": "7\n-4 -14 -50 null 41 null -42\n",
+        "output": "3\n"
+      },
+      {
+        "input": "8\n16 -47 35 12 13 18 -43 20\n",
+        "output": "4\n"
+      },
+      {
+        "input": "25\n30 -44 16 -35 46 -6 1 -41 null 38 32 null -22 null -50 null null null null -47 null null 44 null -45\n",
+        "output": "5\n"
+      },
+      {
+        "input": "46\n5 -15 43 22 37 -39 12 0 -40 22 19 -12 -14 -19 33 -34 13 -16 null null null null null 43 null null null 33 -20 -43 40 50 null null null -42 null -20 33 null null null -31 -32 null 0\n",
+        "output": "6\n"
+      },
+      {
+        "input": "87\n-12 48 -9 23 -16 31 43 -4 9 37 36 30 8 12 -27 44 -39 13 5 null 1 -43 -18 -41 -15 -35 null -17 null 48 46 -3 25 16 -27 3 -30 -39 -6 null null null -7 null 12 null null 33 null null null 2 null null 27 -14 null null 4 null null null 25 -22 1 null -48 null null null null null null 30 null null null null null null null null null null null 11 -48\n",
+        "output": "8\n"
+      },
+      {
+        "input": "153\n-34 37 28 -19 -1 19 -19 -44 -1 20 -15 4 3 -15 38 42 17 50 -49 38 2 38 -17 -34 -49 -49 18 20 11 48 -42 24 null -21 null null 8 0 null null null 15 14 -43 -40 49 null -29 -23 null 48 -35 null -33 -2 -3 20 -50 -46 26 -23 25 43 null null -15 null -2 null -26 null null -24 null -42 null null null null null -38 null null null null null -35 22 null -47 -49 38 null 3 null null -37 15 43 24 null 16 37 null null null null null 8 null null null null null null null null null null null null 12 null null 32 null null null null -49 null -1 null null null null null null null null -49 -1 null null null null null null null null null null 13\n",
+        "output": "9\n"
+      },
+      {
+        "input": "189\n-7 -49 -41 -3 46 16 35 -15 -12 49 42 22 -45 18 -21 -48 -20 -25 -44 3 29 21 -10 5 -39 -2 22 -41 -40 -5 -22 29 -47 -35 24 -20 -45 -47 3 40 -38 29 null -4 null 48 9 44 43 -38 null 40 -26 26 -9 -37 null 43 -40 -40 35 9 -36 -30 12 null null -23 null null null 21 20 null -19 -37 0 null null null null 46 42 null null null 48 null null null 38 -26 null null -42 null null -14 null null null null null 37 null 9 37 3 8 -3 -49 -6 -27 null -22 23 null null null null null 41 null 1 null null null -44 null null null null null -17 null null null -17 null 34 null null null -27 null null null null null null null null null 14 null null null null -14 null 8 null -5 null -15 null null null null null null null null null null -3 null null null null null null null 45 null null null null 43\n",
+        "output": "9\n"
+      }
+    ]
+  },
+  {
+    "slug": "diameter-of-binary-tree",
+    "title": "Diameter of Binary Tree",
+    "difficulty": "Easy",
+    "description": "Given the root of a binary tree, return the number of edges on the longest path between any two nodes. The path does not have to pass through the root.\n\nInput\n\nthe number of values in root on one line, then the values in level order (null for a missing child)\n\nOutput\n\nthe diameter\n\nConstraints\n\n1 <= number of nodes <= 500\n-1000 <= node value <= 1000",
+    "samples": 2,
+    "tests": [
+      {
+        "input": "5\n1 2 3 4 5\n",
+        "output": "3\n"
+      },
+      {
+        "input": "1\n8\n",
+        "output": "0\n"
+      },
+      {
+        "input": "1\n24\n",
+        "output": "0\n"
+      },
+      {
+        "input": "2\n-24 -48\n",
+        "output": "1\n"
+      },
+      {
+        "input": "5\n1 35 null null -50\n",
+        "output": "2\n"
+      },
+      {
+        "input": "7\n3 -21 22 -42 null null -40\n",
+        "output": "4\n"
+      },
+      {
+        "input": "13\n-6 43 -28 9 null 46 null null 49 null -18 null -28\n",
+        "output": "7\n"
+      },
+      {
+        "input": "26\n-38 -3 -35 -36 5 -43 -32 -10 null -29 -20 38 null -45 30 null null null null null null null null null -2 4\n",
+        "output": "7\n"
+      },
+      {
+        "input": "51\n-49 44 21 -30 5 21 13 -13 null 19 0 40 41 25 48 35 43 31 null 7 -40 null null -15 null -14 null -49 -27 null null null null null null -48 -41 -36 -11 null 5 null null 37 null null null null null null 29\n",
+        "output": "11\n"
+      },
+      {
+        "input": "93\n41 12 18 43 11 -1 34 -11 -28 35 -3 -7 -18 -29 null -48 42 -46 46 -16 -5 -23 null -29 -2 -50 41 null -12 -13 null -37 -18 null 31 null null null null 44 47 33 -40 null 37 8 null 33 37 null -20 null null -29 -8 null 13 null null null null null null null null null null null null 31 -42 48 null null 10 4 -46 null -17 null null null null null null null null null null null null null -17\n",
+        "output": "13\n"
+      },
+      {
+        "input": "156\n-2 -32 32 41 -2 43 37 49 -44 -36 -14 -10 16 -31 24 -41 -11 -30 -35 -14 19 5 -20 2 7 null -44 -44 -16 -24 28 -41 -29 -28 null -12 -26 25 -48 30 -15 null -23 null null -23 -30 -21 43 -34 11 null -19 -19 3 5 null 46 5 null null -46 20 null 2 25 null null -21 -40 22 null null 34 null null -11 null null null null null null null -28 -11 -49 6 null -21 22 null null null 32 null 50 null null null null -50 null null null null 17 null -36 null null null null null 20 50 null null null null null null null -48 null null null null 2 null 3 null null 14 null null null -30 null null null null null null null null null null null null null null null null null -44\n",
+        "output": "15\n"
+      },
+      {
+        "input": "192\n29 45 8 -12 -4 47 21 -49 45 9 48 -39 -2 45 48 22 34 -1 -19 45 -20 38 26 11 -8 -36 -34 -39 35 -20 -45 36 -27 32 -35 24 14 -3 24 -40 11 null -25 2 3 null -41 -50 19 null 6 48 45 -48 17 7 -28 -9 -32 -30 42 null -14 -5 -36 null 21 -27 null -9 -22 null null 28 3 null null null -31 22 4 null -15 -20 20 null 39 null 17 null null null 33 -8 36 -24 null -33 null 3 null null 4 -42 49 null null null null -40 null null null null null -45 null -29 null null null null -34 null null null null null null null -31 38 null null null null null null 29 null null null null null null 33 35 null 17 null null null null null null null null null 50 null null 2 -11 -39 26 null null null null null null null null null null null null null null null null null null null null null null null null null null 38\n",
+        "output": "15\n"
+      }
+    ]
+  },
+  {
+    "slug": "balanced-binary-tree",
+    "title": "Balanced Binary Tree",
+    "difficulty": "Easy",
+    "description": "Given the root of a binary tree, return true if for every node the depths of its two subtrees differ by at most 1.\n\nInput\n\nthe number of values in root on one line, then the values in level order (null for a missing child)\n\nOutput\n\ntrue or false\n\nConstraints\n\n1 <= number of nodes <= 500\n-1000 <= node value <= 1000",
+    "samples": 2,
+    "tests": [
+      {
+        "input": "4\n3 1 6 0\n",
+        "output": "true\n"
+      },
+      {
+        "input": "4\n1 2 null 3\n",
+        "output": "false\n"
+      },
+      {
+        "input": "1\n9\n",
+        "output": "true\n"
+      },
+      {
+        "input": "3\n-46 null 3\n",
+        "output": "true\n"
+      },
+      {
+        "input": "1\n3\n",
+        "output": "true\n"
+      },
+      {
+        "input": "9\n6 -22 8 null null null 23 null -10\n",
+        "output": "false\n"
+      },
+      {
+        "input": "3\n5 null 2\n",
+        "output": "true\n"
+      },
+      {
+        "input": "28\n49 17 22 -23 null 10 5 16 null -44 -47 -15 -2 null null null -19 null -36 null null null 36 null null null null 38\n",
+        "output": "false\n"
+      },
+      {
+        "input": "3\n5 9 3\n",
+        "output": "true\n"
+      },
+      {
+        "input": "85\n-24 36 -30 -39 18 3 -17 -47 -15 -1 -28 -9 28 41 20 20 35 -23 47 -49 25 -26 23 45 29 23 -28 23 -29 -49 37 null null null null 25 null null null 28 3 null 1 -14 7 null -48 null null 3 -48 37 null 3 null 40 null 34 null -32 2 -8 null null null null null null null null null null null null null 17 null null null 32 null null null null -36\n",
+        "output": "false\n"
+      },
+      {
+        "input": "4\n1 null 8 7\n",
+        "output": "false\n"
+      },
+      {
+        "input": "191\n33 33 38 -31 20 22 -44 37 0 -28 44 2 -43 24 -17 27 -1 11 -23 -23 -44 3 15 -36 -25 34 -8 18 5 49 45 15 -45 23 36 -43 -22 23 -10 -16 22 -45 -46 null 33 31 -28 7 -18 7 null -42 -36 15 null 4 null -13 0 null 38 46 33 null null null null -6 null null null -50 -48 null null -7 null 12 -44 null -35 -29 -15 null null 25 null 17 20 -50 10 31 null null -1 null null null 13 null null -50 22 null null 22 -27 null null null null null -42 null 29 null 43 null null null null null null 26 null null null null null null null null null -43 null -40 null null -1 null -26 null null -14 -8 null -3 null null null null null -42 -46 17 null -19 null null null null null null null null null null -6 null null null null null null -11 null null null null null -13 40 null null null null 24 null null null -5\n",
+        "output": "false\n"
+      }
+    ]
+  },
+  {
+    "slug": "same-tree",
+    "title": "Same Tree",
+    "difficulty": "Easy",
+    "description": "Given the roots of two binary trees p and q, return true if they have the same shape and the same values.\n\nInput\n\nthe number of values in p on one line, then the values in level order (null for a missing child)\nthe number of values in q on one line, then the values in level order (null for a missing child)\n\nOutput\n\ntrue or false\n\nConstraints\n\n1 <= number of nodes <= 500\n-1000 <= node value <= 1000",
+    "samples": 2,
+    "tests": [
+      {
+        "input": "3\n1 2 3\n3\n1 2 3\n",
+        "output": "true\n"
+      },
+      {
+        "input": "2\n1 2\n3\n1 null 2\n",
+        "output": "false\n"
+      },
+      {
+        "input": "1\n8\n1\n8\n",
+        "output": "true\n"
+      },
+      {
+        "input": "3\n4 null 8\n3\n4 null 9\n",
+        "output": "false\n"
+      },
+      {
+        "input": "3\n2 2 8\n3\n2 2 8\n",
+        "output": "true\n"
+      },
+      {
+        "input": "5\n8 9 1 1 0\n5\n8 9 1 1 0\n",
+        "output": "true\n"
+      },
+      {
+        "input": "10\n9 1 4 null 0 0 9 null 2 2\n10\n9 1 4 null 0 0 10 null 2 2\n",
+        "output": "false\n"
+      },
+      {
+        "input": "26\n2 2 0 6 null 3 6 4 7 null 6 null 6 null null 0 1 null null null 7 null null 8 null 8\n26\n2 2 0 6 null 3 6 4 7 null 6 null 6 null null 0 1 null null null 7 null null 8 null 8\n",
+        "output": "true\n"
+      },
+      {
+        "input": "59\n2 6 8 6 2 2 9 2 0 9 6 8 6 null 0 2 6 null 4 7 5 null null 3 1 0 null 9 9 4 null null 9 null null null 5 null null 5 null 4 null null null null null null null null null null null null null null null null 9\n59\n2 6 8 6 2 2 9 2 0 9 6 8 6 null 0 2 6 null 4 7 5 null null 3 2 0 null 9 9 4 null null 9 null null null 5 null null 5 null 4 null null null null null null null null null null null null null null null null 9\n",
+        "output": "false\n"
+      },
+      {
+        "input": "95\n7 3 4 8 9 0 3 6 1 8 7 4 6 6 2 null null null null 7 5 4 7 4 1 null 3 2 8 6 9 null null 8 3 3 2 2 null 6 3 9 null 7 null 8 8 9 null 7 7 3 2 5 8 null null null 2 null null null null 4 null null null null 1 null null null 9 null null null null null null null null null null 3 null null null null null null null null null null 2\n95\n8 3 4 8 9 0 3 6 1 8 7 4 6 6 2 null null null null 7 5 4 7 4 1 null 3 2 8 6 9 null null 8 3 3 2 2 null 6 3 9 null 7 null 8 8 9 null 7 7 3 2 5 8 null null null 2 null null null null 4 null null null null 1 null null null 9 null null null null null null null null null null 3 null null null null null null null null null null 2\n",
+        "output": "false\n"
+      },
+      {
+        "input": "157\n0 7 1 9 9 2 4 4 7 4 5 7 5 1 1 6 0 3 7 4 3 3 4 5 0 4 1 2 0 9 6 null 8 9 null 6 1 null 1 null null null 1 4 4 6 8 6 8 null 9 null 2 4 null 9 null 3 7 8 4 5 2 8 null 1 null 7 null null null null 5 null 9 2 null 6 null null 7 0 6 null null null 8 null 0 null null 6 null 8 9 null null 2 2 6 null 1 2 5 null null null null null null null null null null null null null null null null null null null null null null null null null null null null null null null null null 2 9 0 null 1 null null null null null null null null 6 null null null null null 3\n157\n0 7 1 9 9 2 4 4 7 4 5 7 5 1 1 6 0 3 7 4 3 3 4 5 0 4 1 2 0 9 6 null 8 9 null 6 1 null 1 null null null 1 4 4 6 8 6 8 null 9 null 2 4 null 9 null 3 7 8 4 5 2 8 null 1 null 7 null null null null 5 null 9 2 null 6 null null 7 0 6 null null null 8 null 0 null null 6 null 8 9 null null 2 2 6 null 1 2 5 null null null null null null null null null null null null null null null null null null null null null null null null null null null null null null null null null 2 9 0 null 1 null null null null null null null null 6 null null null null null 3\n",
+        "output": "true\n"
+      },
+      {
+        "input": "188\n0 9 8 6 4 4 9 7 2 4 3 6 6 8 9 6 3 4 5 8 3 9 8 8 1 1 0 0 2 4 2 8 7 6 3 null 0 5 3 2 2 1 4 4 4 null 0 0 5 null 4 null 5 5 2 3 0 9 1 7 4 null 7 4 3 9 null 3 1 null null null null 2 null 6 2 5 null 4 3 4 null null 3 6 null 4 8 4 5 null null null null 3 1 null null 4 null null 0 1 9 3 8 1 null 7 null 9 null 3 1 null 3 null null null null 9 null null null null null 5 null null 8 null 3 null null null null null null null null 1 null null null null null null null null null 2 null null null null null null null null null null null null null null null 6 null null null null null null null null null null null 7 5 null null null null null null 4\n188\n0 9 8 6 4 4 9 7 2 4 3 6 6 8 9 6 3 4 5 8 3 9 8 8 1 1 0 0 2 4 2 8 7 6 3 null 0 5 3 2 2 1 4 4 4 null 0 0 5 null 4 null 5 5 2 3 0 9 1 7 4 null 7 4 3 9 null 3 1 null null null null 2 null 6 2 5 null 4 3 4 null null 3 6 null 4 8 4 5 null null null null 3 1 null null 4 null null 0 1 9 3 8 1 null 7 null 9 null 3 1 null 3 null null null null 9 null null null null null 5 null null 8 null 3 null null null null null null null null 1 null null null null null null null null null 2 null null null null null null null null null null null null null null null 6 null null null null null null null null null null null 7 5 null null null null null null 4\n",
+        "output": "true\n"
+      }
+    ]
+  },
+  {
+    "slug": "subtree-of-another-tree",
+    "title": "Subtree of Another Tree",
+    "difficulty": "Easy",
+    "description": "Given the roots of two binary trees root and subRoot, return true if some node of root together with all of its descendants is the same tree as subRoot.\n\nInput\n\nthe number of values in root on one line, then the values in level order (null for a missing child)\nthe number of values in subRoot on one line, then the values in level order (null for a missing child)\n\nOutput\n\ntrue or false\n\nConstraints\n\n1 <= number of nodes <= 500\n-1000 <= node value <= 1000",
+    "samples": 2,
+    "tests": [
+      {
+        "input": "5\n3 4 5 1 2\n3\n4 1 2\n",
+        "output": "true\n"
+      },
+      {
+        "input": "2\n1 2\n1\n1\n",
+        "output": "false\n"
+      },
+      {
+        "input": "1\n1\n1\n1\n",
+        "output": "true\n"
+      },
+      {
+        "input": "2\n3 0\n2\n3 1\n",
+        "output": "false\n"
+      },
+      {
+        "input": "3\n2 0 3\n3\n2 0 4\n",
+        "output": "false\n"
+      },
+      {
+        "input": "7\n2 3 1 null null 0 2\n1\n0\n",
+        "output": "true\n"
+      },
+      {
+        "input": "15\n3 1 2 null 2 2 3 null null null null null 2 null 2\n3\n1 null 3\n",
+        "output": "false\n"
+      },
+      {
+        "input": "28\n3 1 0 0 3 2 3 3 0 3 null 3 2 3 null null null null null null null null null null null 0 null 1\n2\n3 3\n",
+        "output": "true\n"
+      },
+      {
+        "input": "58\n1 1 1 1 3 0 3 3 0 3 2 3 0 3 0 null null 2 0 1 3 2 0 0 0 0 null null 1 null null null null null null null 2 null null null 3 null null null null 2 0 null null null null null null null null null null 0\n3\n1 null 3\n",
+        "output": "false\n"
+      },
+      {
+        "input": "94\n1 1 0 3 2 2 0 2 1 3 1 0 3 0 1 2 3 0 null 2 1 2 1 3 0 1 0 3 1 2 2 1 0 3 null 3 0 null 2 3 null 3 null 3 null 3 1 2 null null null 1 null null null null null null null 3 null null null null null null null null null 1 null null null 2 2 1 null null null null null null 1 null null null null null null null null null null 0\n4\n2 3 null 2\n",
+        "output": "false\n"
+      },
+      {
+        "input": "143\n3 3 3 1 2 0 0 3 2 2 1 1 2 0 2 3 1 3 1 3 3 3 1 2 0 1 0 1 3 3 2 3 3 null null 1 0 null 1 3 1 0 0 0 3 3 1 1 null 2 null null 3 2 3 null 3 2 1 2 3 null 0 null null null 2 1 0 2 3 null null 3 null null 0 1 null null null 3 null null null null null null null null null 1 null null null null 3 3 null null 2 null 2 3 2 null null 1 null null null null null null 2 null null null null null null null null null null 1 null null null null 3 0 1 null null null 1 null 2 null null null 1\n3\n1 3 1\n",
+        "output": "true\n"
+      },
+      {
+        "input": "191\n2 1 3 2 3 0 1 0 3 2 2 2 0 0 3 2 3 3 0 0 0 2 0 2 3 0 0 1 3 3 0 2 null 3 3 2 3 null 2 1 2 3 1 0 2 1 2 0 3 2 1 2 0 null 0 2 3 null 3 null null 3 3 null null 0 null 0 null 2 1 3 1 null 3 null 3 0 0 3 2 null null 0 3 2 2 null 1 null 3 null null 3 1 null null 2 null null null null null 3 null 3 1 0 null null 0 2 null null 0 null null null null null null null null null null null null null null null null 1 3 null null null null 2 null null null null null null null null null 3 null null null null null 1 0 null null 2 null null 0 null null null 1 3 null null null null 3 2 null null null 3 0 null null null null null null null null null null null null null 3\n6\n0 null 0 3 null 2\n",
+        "output": "true\n"
+      }
+    ]
+  },
+  {
+    "slug": "lowest-common-ancestor-of-a-binary-search-tree",
+    "title": "Lowest Common Ancestor of a Binary Search Tree",
+    "difficulty": "Medium",
+    "description": "Given the root of a binary search tree and two values p and q in it, return the value of the lowest node that has both p and q as descendants. A node counts as its own descendant.\n\nInput\n\nthe number of values in root on one line, then the values in level order (null for a missing child)\np on one line\nq on one line\n\nOutput\n\nthe value of the common ancestor\n\nConstraints\n\n2 <= number of nodes <= 500\nAll values are distinct.\np != q",
+    "samples": 2,
+    "tests": [
+      {
+        "input": "5\n6 2 8 0 4\n0\n4\n",
+        "output": "2\n"
+      },
+      {
+        "input": "2\n2 1\n2\n1\n",
+        "output": "2\n"
+      },
+      {
+        "input": "2\n351 162\n162\n351\n",
+        "output": "351\n"
+      },
+      {
+        "input": "3\n95 76 112\n112\n95\n",
+        "output": "95\n"
+      },
+      {
+        "input": "8\n307 127 null 14 183 null null 133\n133\n14\n",
+        "output": "127\n"
+      },
+      {
+        "input": "15\n155 133 254 49 null 224 345 null null null null 298 null null 317\n224\n155\n",
+        "output": "155\n"
+      },
+      {
+        "input": "27\n103 85 281 25 null 208 377 null null 119 null 340 null null 159 288 null 157 185 null 309 null null null 190 null 323\n340\n85\n",
+        "output": "103\n"
+      },
+      {
+        "input": "59\n113 105 164 20 null 148 344 null 101 137 156 205 352 97 104 null 147 null null 179 265 null 354 36 99 null null null null null 180 245 343 null 357 null null null null null 200 239 null 338 null null null null null null null 320 null 279 null null 306 null 313\n354\n239\n",
+        "output": "344\n"
+      },
+      {
+        "input": "97\n141 111 170 15 114 142 236 null 33 null 140 null 149 233 285 30 67 137 null null null 190 null 256 315 null 32 58 84 120 138 174 224 245 265 295 358 null null 38 59 74 90 null 128 null null null null 194 null null null 258 268 null 303 338 362 null null null null 73 null null null 124 null null null null 260 null 284 null null 333 null null null null null null null null null 281 null 319 null 276 null null 329 null 279\n190\n265\n",
+        "output": "236\n"
+      },
+      {
+        "input": "157\n123 78 228 58 120 136 262 3 61 109 null 134 149 250 285 null 52 null 64 104 116 124 null 140 200 229 255 272 352 42 54 null null 96 null 110 null null 131 138 null 156 204 null 242 252 null 270 273 322 394 8 48 null 56 93 null null null null null null null 150 181 201 211 230 247 null null null null null 276 314 332 364 397 6 30 null null null null null null null 154 164 185 null null null 219 null null null null 274 277 287 317 323 351 355 367 null null null null 19 null null null null 174 null 188 null 222 null null null null null 306 null null null 330 339 null null null null null 11 null 166 null null null null null null null null null null 348 null 18 null null null 350\n317\n222\n",
+        "output": "228\n"
+      },
+      {
+        "input": "190\n233 24 397 16 168 319 400 8 23 102 210 282 389 399 null 3 15 null null 98 105 190 218 245 295 360 392 null null null null null null 72 null null 138 171 195 215 228 236 276 290 313 356 377 null 395 41 78 108 139 null null null 200 212 null 224 null null null 260 278 289 null 306 318 334 null 364 null null null 29 54 76 81 106 114 null 153 196 208 null 214 222 null 251 264 null null 287 null 300 312 317 null 320 335 null 370 26 40 52 66 null null null 88 null null null 130 150 160 null null null null null null null null null 259 262 269 null null null 305 null null null null null null null 343 369 null null null null null 42 null 61 null null null 116 131 null null 158 167 null null null null 266 272 null null 336 350 null null null 49 null null null 128 null null 156 null null null null null null null null 342 349\n156\n76\n",
+        "output": "102\n"
+      },
+      {
+        "input": "198\n346 281 373 209 297 372 390 134 267 293 326 355 null 377 391 113 197 248 276 289 null 306 336 null 362 376 386 null null 45 null 182 208 241 258 275 null 287 null 300 313 328 340 359 363 null null null 389 9 83 141 190 null null 212 247 250 264 270 null 286 null 298 null 311 null 327 334 337 null null null null null 388 null 0 39 60 98 138 147 187 196 null 236 null null null 255 263 null null null 282 null null null null null null null null null null null null null null 6 21 42 58 61 95 99 null 140 null 153 183 null null null 219 239 null null null null null 284 null null 20 28 null 44 46 59 null 80 91 96 null 112 null null 150 176 null null null 220 null 240 null null null null 24 null null null null 56 null null null null 87 null null null null null null null 171 181 null 221 null null null null null null null null null null null null null 228 226\n9\n209\n",
+        "output": "209\n"
+      }
+    ]
+  },
+  {
+    "slug": "binary-tree-level-order-traversal",
+    "title": "Binary Tree Level Order Traversal",
+    "difficulty": "Medium",
+    "description": "Given the root of a binary tree, return its values level by level, from left to right.\n\nInput\n\nthe number of values in root on one line, then the values in level order (null for a missing child)\n\nOutput\n\none level per line\n\nConstraints\n\n1 <= number of nodes <= 500\n-1000 <= node value <= 1000",
+    "samples": 2,
+    "tests": [
+      {
+        "input": "7\n3 9 20 null null 15 7\n",
+        "output": "3\n9 20\n15 7\n"
+      },
+      {
+        "input": "1\n1\n",
+        "output": "1\n"
+      },
+      {
+        "input": "1\n-28\n",
+        "output": "-28\n"
+      },
+      {
+        "input": "2\n18 -42\n",
+        "output": "18\n-42\n"
+      },
+      {
+        "input": "3\n-22 15 -36\n",
+        "output": "-22\n15 -36\n"
+      },
+      {
+        "input": "6\n-31 -17 null -35 -13 19\n",
+        "output": "-31\n-17\n-35 -13\n19\n"
+      },
+      {
+        "input": "11\n3 34 -1 27 -32 null null -8 8 null 25\n",
+        "output": "3\n34 -1\n27 -32\n-8 8 25\n"
+      },
+      {
+        "input": "27\n-6 24 24 -47 -3 5 31 null null 50 -36 null -25 42 -14 null null null null null null 41 null null 47 null 10\n",
+        "output": "-6\n24 24\n-47 -3 5 31\n50 -36 -25 42 -14\n41 47\n10\n"
+      },
+      {
+        "input": "59\n-19 40 -40 -48 -31 43 44 -30 null -43 20 -19 30 28 -20 null null 43 20 -16 -40 -14 2 null 8 47 null -23 null null -7 null null null 37 -7 null null null null null -4 null null null null -36 null null -48 null null null null null null null null 9\n",
+        "output": "-19\n40 -40\n-48 -31 43 44\n-30 -43 20 -19 30 28 -20\n43 20 -16 -40 -14 2 8 47 -23\n-7 37 -7 -4 -36\n-48\n9\n"
+      },
+      {
+        "input": "92\n-17 -21 -9 -38 39 10 -16 -9 -38 38 32 -46 -15 -14 -41 -11 4 38 -26 -13 -29 -45 null -40 null 12 -47 null -42 -27 null -5 -39 null 17 38 null -39 null 2 19 39 25 -21 null 39 null 37 null null 14 47 -49 null -27 null -44 null null null 6 null null null null 45 null null null null 37 41 null null null null null null null null null null null null null null -18 null null null null -14\n",
+        "output": "-17\n-21 -9\n-38 39 10 -16\n-9 -38 38 32 -46 -15 -14 -41\n-11 4 38 -26 -13 -29 -45 -40 12 -47 -42 -27\n-5 -39 17 38 -39 2 19 39 25 -21 39 37 14 47 -49 -27\n-44 6 45 37 41 -18\n-14\n"
+      },
+      {
+        "input": "147\n-35 24 -16 -46 -20 -45 -49 -39 -25 -27 11 26 20 5 -1 -17 -37 -47 46 -9 41 46 36 -17 -19 20 45 12 18 -50 -47 null null 31 null 4 15 -28 9 -31 35 32 null 37 null null -39 -16 -22 -13 null -11 46 -35 null 36 21 null 7 -30 35 8 -36 -1 null 18 null null -21 null null null null null null null null null 36 -23 -49 -25 14 -45 null -3 null -11 -23 null null null null null null null null -12 null 39 -23 -11 null 43 null null null null null null 4 null -18 null null null null null null null 28 null null null null null 43 null null null 13 -31 null null null null null null -38 null 21 null null null null null -3\n",
+        "output": "-35\n24 -16\n-46 -20 -45 -49\n-39 -25 -27 11 26 20 5 -1\n-17 -37 -47 46 -9 41 46 36 -17 -19 20 45 12 18 -50 -47\n31 4 15 -28 9 -31 35 32 37 -39 -16 -22 -13 -11 46 -35 36 21 7 -30 35 8 -36\n-1 18 -21 36 -23 -49 -25 14 -45 -3 -11 -23 -12 39 -23 -11 43\n4 -18 28 43 13 -31 -38 21\n-3\n"
+      },
+      {
+        "input": "196\n32 -6 9 -31 21 -3 3 39 -29 -28 -5 28 -44 20 2 -2 -3 16 -46 10 -24 -49 50 25 -17 -26 7 -49 -33 44 -26 0 49 -9 43 -45 -49 null -11 -6 -48 29 -41 -38 -43 null 36 -39 2 -29 -37 -42 -35 16 null 34 -37 -22 14 -17 23 -32 -43 -15 -26 null -49 null -49 44 null null 25 15 49 -16 -33 42 null 17 null null null null null null 28 null 27 null null 16 null 15 -12 -8 null null -26 null null null null -42 null 44 31 31 -12 null 28 44 21 -1 null -48 null null null null null null null null null -50 null null -43 null null null null null null null null null null 16 null null 16 null null -46 45 null null null null null null null null -17 null null null null null null null -34 null -44 null null null null null null null null null null -21 null null null null null null null null null null null null null null null null null null 33\n",
+        "output": "32\n-6 9\n-31 21 -3 3\n39 -29 -28 -5 28 -44 20 2\n-2 -3 16 -46 10 -24 -49 50 25 -17 -26 7 -49 -33 44 -26\n0 49 -9 43 -45 -49 -11 -6 -48 29 -41 -38 -43 36 -39 2 -29 -37 -42 -35 16 34 -37 -22 14 -17 23 -32 -43\n-15 -26 -49 -49 44 25 15 49 -16 -33 42 17 28 27 16 15 -12 -8 -26 -42 44 31 31 -12 28 44 21 -1 -48\n-50 -43 16 16 -46 45 -17 -34 -44 -21\n33\n"
+      }
+    ]
+  },
+  {
+    "slug": "binary-tree-right-side-view",
+    "title": "Binary Tree Right Side View",
+    "difficulty": "Medium",
+    "description": "Given the root of a binary tree, return the values you see when looking at it from the right side, from top to bottom.\n\nInput\n\nthe number of values in root on one line, then the values in level order (null for a missing child)\n\nOutput\n\nthe visible values\n\nConstraints\n\n1 <= number of nodes <= 500\n-1000 <= node value <= 1000",
+    "samples": 2,
+    "tests": [
+      {
+        "input": "5\n1 2 3 null 5\n",
+        "output": "1 3 5\n"
+      },
+      {
+        "input": "2\n4 2\n",
+        "output": "4 2\n"
+      },
+      {
+        "input": "1\n19\n",
+        "output": "19\n"
+      },
+      {
+        "input": "3\n20 null 30\n",
+        "output": "20 30\n"
+      },
+      {
+        "input": "4\n-49 null 42 -10\n",
+        "output": "-49 42 -10\n"
+      },
+      {
+        "input": "8\n-30 -9 null -20 -36 null null 21\n",
+        "output": "-30 -9 -36 21\n"
+      },
+      {
+        "input": "14\n-22 -30 3 null -22 40 1 -34 null null null null null 15\n",
+        "output": "-22 3 1 -34 15\n"
+      },
+      {
+        "input": "27\n-4 19 41 -39 -29 -16 -23 42 null -32 -18 27 null 28 39 null null null null null null null null -11 null null 10\n",
+        "output": "-4 41 -23 39 10\n"
+      },
+      {
+        "input": "51\n8 16 50 -9 9 -15 -28 12 49 42 -34 27 -32 -12 -5 25 1 null null 33 null -49 -47 10 33 -47 null null null null -44 null null 25 33 null null 13 null null null null null null null 18 null null 1 null -35\n",
+        "output": "8 50 -28 -5 -44 1 -35\n"
+      },
+      {
+        "input": "72\n-1 -31 -1 8 -32 -4 50 27 -11 -41 42 -33 -37 38 30 -32 34 0 43 -41 49 -9 16 -2 -17 3 -43 9 -41 -45 -3 -47 null null -34 null 16 null null -22 null null 22 -17 -11 null 39 null null null null null null null null -14 null -40 null 11 41 -2 -24 null 42 null null -3 23 null 0 -11\n",
+        "output": "-1 -1 50 30 -3 -24 -11\n"
+      },
+      {
+        "input": "139\n16 9 15 22 -1 25 -30 -28 33 -20 16 49 -43 -48 47 -33 3 -38 10 -45 50 -41 49 1 25 -29 -37 -22 -34 34 21 -20 38 null null null -2 -7 -28 11 33 21 -50 -10 1 -39 -14 17 -40 44 -49 -34 12 -41 -23 -17 -20 -24 8 null null -3 31 -7 26 null null null null null -42 -27 -15 44 null null 38 null null null null 3 17 -34 null null null null null null null 42 null 45 null -41 null null null null -28 null null null null null null null null -11 14 36 -6 34 null null null null null null null null null null null null null -20 null null null null null null null null null 49 -32\n",
+        "output": "16 15 -30 47 21 31 34 -32\n"
+      },
+      {
+        "input": "198\n43 -26 -7 -17 -6 35 11 32 -1 25 -44 -21 0 24 -14 28 26 7 -23 -35 17 1 33 10 7 -28 -25 32 45 30 34 -48 -12 -23 null -16 14 16 32 34 6 -46 -5 null -15 -13 42 -37 null -18 -3 -41 20 40 28 -48 -25 18 -14 32 25 -14 13 -22 -36 -24 1 17 null null null null -37 null 9 12 -32 -9 null 50 null null null -14 40 null null 22 null null null null null -45 null null null -28 null 45 20 null null -25 40 41 null null null null null -25 -7 28 null -16 null null null 16 23 null null null null null null null null null 34 39 null null null null null -30 30 null 3 null null null null 49 null null null null null null null 3 null null null -29 null null null null null null null null null null null null null null null 36 24 null null null null null null null 6 null null null null null null null null null null null null null -17 35\n",
+        "output": "43 -7 11 -14 34 13 23 24 6 -17 35\n"
+      }
+    ]
+  },
+  {
+    "slug": "count-good-nodes-in-binary-tree",
+    "title": "Count Good Nodes In Binary Tree",
+    "difficulty": "Medium",
+    "description": "Given the root of a binary tree, a node is good if no node on the path from the root to it has a greater value. Return the number of good nodes.\n\nInput\n\nthe number of values in root on one line, then the values in level order (null for a missing child)\n\nOutput\n\nthe number of good nodes\n\nConstraints\n\n1 <= number of nodes <= 500\n-1000 <= node value <= 1000",
+    "samples": 2,
+    "tests": [
+      {
+        "input": "5\n4 2 6 4 1\n",
+        "output": "3\n"
+      },
+      {
+        "input": "2\n3 3\n",
+        "output": "2\n"
+      },
+      {
+        "input": "1\n48\n",
+        "output": "1\n"
+      },
+      {
+        "input": "2\n-40 -43\n",
+        "output": "1\n"
+      },
+      {
+        "input": "4\n-7 null -48 38\n",
+        "output": "2\n"
+      },
+      {
+        "input": "7\n33 25 -18 -17 null null 37\n",
+        "output": "2\n"
+      },
+      {
+        "input": "11\n-19 -22 24 -50 null 25 null -7 7 null 4\n",
+        "output": "5\n"
+      },
+      {
+        "input": "23\n14 20 0 40 -32 48 -5 null -46 47 35 30 21 null null null null -8 -4 null null null -6\n",
+        "output": "6\n"
+      },
+      {
+        "input": "52\n48 -7 6 16 19 -12 0 1 -46 -32 20 22 43 -20 -18 null 9 null null -44 -14 44 31 43 -28 -24 null -19 -45 -27 null null null null null null null -16 null null null null null null null null null null -22 30 null -42\n",
+        "output": "1\n"
+      },
+      {
+        "input": "90\n20 -25 -25 -47 35 -11 14 -19 34 -12 34 -19 -4 -4 -26 -46 null -17 43 32 -40 30 24 -2 18 35 -3 null 15 null 33 null 31 -4 43 null null -1 null null -32 17 1 26 null 26 43 null 6 null null -20 -30 null null 39 null -50 null null 18 null null null null null null null null null null null null null -7 null -33 null -45 null null null null -49 17 null null null null 17\n",
+        "output": "11\n"
+      },
+      {
+        "input": "142\n-8 47 43 -47 -10 -11 33 -43 -46 -22 -44 -28 9 -13 18 11 43 25 -25 -39 null 7 14 20 -49 -35 32 15 -3 -43 36 null 45 1 -26 null 17 4 28 29 null -42 44 -16 -9 -34 17 8 null -36 -13 null 15 21 -2 0 null 15 -11 23 null null null null 32 null null null null null null null 33 27 29 -41 null null -24 null 8 null 8 10 50 null -10 10 -36 null null -31 -24 null 3 null -29 9 0 null null null null -48 17 null null null null 42 null null null null null null -26 null null null null null null -38 22 null null null null null null null null null null null null null null null -34 16\n",
+        "output": "4\n"
+      },
+      {
+        "input": "178\n-35 46 11 44 -6 14 -15 -18 -24 35 25 -46 38 9 44 -33 -27 -28 -23 -26 37 36 -2 -16 46 -10 12 3 11 -19 -25 33 -11 40 -49 -42 5 38 -3 -4 50 36 -7 -14 14 null null -48 22 -25 -22 -19 -9 49 null null 20 40 16 -11 47 21 -22 36 -10 -47 null null null 30 null -26 15 -9 16 null 27 18 null null 19 null 1 -5 null -21 29 null null null null -29 -30 -1 -43 -46 24 null -33 null 36 null null null null null null -20 null null null 5 null -5 -48 null null null null 0 48 37 16 null null null null null null -2 42 null null null null null null null null -50 null null null 17 null null null null null null null null null null null 22 -44 null null null null null null null -43 null -13 null null null -36 null null null null null null -32\n",
+        "output": "17\n"
+      }
+    ]
+  },
+  {
+    "slug": "validate-binary-search-tree",
+    "title": "Validate Binary Search Tree",
+    "difficulty": "Medium",
+    "description": "Given the root of a binary tree, return true if it is a valid binary search tree: for every node, all values in its left subtree are smaller and all values in its right subtree are greater.\n\nInput\n\nthe number of values in root on one line, then the values in level order (null for a missing child)\n\nOutput\n\ntrue or false\n\nConstraints\n\n1 <= number of nodes <= 500\n-1000 <= node value <= 1000",
+    "samples": 2,
+    "tests": [
+      {
+        "input": "5\n5 2 9 1 3\n",
+        "output": "true\n"
+      },
+      {
+        "input": "5\n5 2 9 null 6\n",
+        "output": "false\n"
+      },
+      {
+        "input": "1\n346\n",
+        "output": "true\n"
+      },
+      {
+        "input": "2\n344 99\n",
+        "output": "true\n"
+      },
+      {
+        "input": "3\n162 129 380\n",
+        "output": "true\n"
+      },
+      {
+        "input": "6\n305 257 null 178 291 65\n",
+        "output": "true\n"
+      },
+      {
+        "input": "14\n22 null 124 null 296 238 297 156 null null 396 null null 304\n",
+        "output": "true\n"
+      },
+      {
+        "input": "23\n319 103 391 92 124 369 null 22 null null 276 null null 16 45 197 null 14 null 44 71 null 199\n",
+        "output": "true\n"
+      },
+      {
+        "input": "55\n147 92 276 51 114 173 284 null 87 110 137 null 184 null 317 68 null null null null null 176 262 297 391 null 71 null null 214 268 null 305 334 null null null 203 215 null null null 308 null 384 199 null null null null null 337 null 187 202\n",
+        "output": "true\n"
+      },
+      {
+        "input": "96\n363 32 388 18 41 381 null 9 30 null 72 370 386 null null 27 null 61 273 null null 383 null 21 28 58 62 211 353 null null null null null null 46 null null null 90 247 327 null null null 75 167 228 255 304 348 null null 102 177 218 235 252 null 276 317 null null 101 145 null 201 null null null null null null null 290 307 null null null 124 150 180 178 null null null null 119 null null null null null null 207 117\n",
+        "output": "false\n"
+      },
+      {
+        "input": "157\n244 63 268 61 228 247 286 40 null 140 null 246 252 270 373 32 56 106 224 null null 250 266 null 274 355 383 19 39 null null 100 134 155 227 null 251 257 null null 285 327 356 376 397 4 25 null null 79 null 132 null 154 156 null null null null null 258 null null 322 351 null 363 null null 384 398 null null null null 64 null 108 136 143 null null 208 null null 308 323 348 null 359 369 null 395 null null null null null 131 null null null null 175 220 287 318 null null 347 null null 360 null null 391 null 113 null 164 205 218 222 null null 316 null null null null 361 385 null null null 162 null 194 null null null null null null null null null null null null null 188 196 187 null null 198\n",
+        "output": "false\n"
+      },
+      {
+        "input": "199\n357 149 400 116 354 387 null 39 141 343 355 378 390 7 65 139 148 182 353 null null 374 379 389 398 3 30 53 83 119 null 146 null 150 233 348 null 370 null null 381 null null null null null null 10 37 42 54 73 114 117 null null null null 159 184 306 null null 369 null null null null 28 null null null 49 null 63 70 74 90 null null null 152 171 null 214 279 307 366 null 12 null null 51 null null 67 null null 76 null 107 null 157 160 180 189 222 258 304 null 334 null null 11 24 null null null null null null 93 null null null null 164 null 181 null 211 221 230 251 267 280 null 314 340 null null 18 null null 105 null null null null 210 212 219 null 223 232 235 null 260 277 null 292 null null 336 null null null null null 207 null null null null null null null null null null null null 261 null null null 302 null null 198 null null 263 null null null null null 265\n",
+        "output": "true\n"
+      }
+    ]
+  },
+  {
+    "slug": "kth-smallest-element-in-a-bst",
+    "title": "Kth Smallest Element In a Bst",
+    "difficulty": "Medium",
+    "description": "Given the root of a binary search tree and an integer k, return the kth smallest value in the tree, counting from 1.\n\nInput\n\nthe number of values in root on one line, then the values in level order (null for a missing child)\nk on one line\n\nOutput\n\nthe kth smallest value\n\nConstraints\n\n1 <= number of nodes <= 500\n1 <= k <= number of nodes",
+    "samples": 2,
+    "tests": [
+      {
+        "input": "5\n5 3 8 1 4\n3\n",
+        "output": "4\n"
+      },
+      {
+        "input": "1\n2\n1\n",
+        "output": "2\n"
+      },
+      {
+        "input": "1\n387\n1\n",
+        "output": "387\n"
+      },
+      {
+        "input": "3\n144 null 166\n1\n",
+        "output": "144\n"
+      },
+      {
+        "input": "3\n150 62 360\n1\n",
+        "output": "62\n"
+      },
+      {
+        "input": "8\n315 260 398 150 null null null 125\n1\n",
+        "output": "125\n"
+      },
+      {
+        "input": "12\n369 162 null 0 181 null 132 null 222 105 null 204\n8\n",
+        "output": "369\n"
+      },
+      {
+        "input": "27\n278 141 343 62 185 286 null 3 124 179 212 null 308 null null null null null null 196 254 null null null null 225 266\n9\n",
+        "output": "225\n"
+      },
+      {
+        "input": "54\n385 156 399 9 248 null null null 77 223 314 45 153 216 247 300 324 null 51 127 null 189 null 224 null 274 null null 359 null null 102 137 null 201 null 231 254 291 353 367 null null null null null null null null null 260 null null 341\n11\n",
+        "output": "201\n"
+      },
+      {
+        "input": "98\n68 13 360 null 50 112 379 49 58 107 292 366 null 42 null null null 73 null 160 347 null null 31 null 71 87 135 164 320 359 null 35 null null 78 null null 151 null 211 304 331 351 null null null null null 143 null 175 241 null 312 330 343 null null null 147 165 178 212 268 null 314 null null 339 346 null null null null null 202 null null 262 273 null 319 null 340 null null null null 259 null null null null null null null 251\n37\n",
+        "output": "319\n"
+      },
+      {
+        "input": "156\n374 251 393 212 353 387 398 171 240 275 370 null 390 null 400 83 202 238 248 266 282 362 null null null 399 null 9 88 181 209 237 null 243 249 262 271 277 342 null null null null 4 14 null 103 172 197 null null 230 null null null null null 254 null 270 null null 279 307 347 2 null 10 32 99 150 null null 196 null 225 236 null 256 null null null null 293 320 null null null null null null null 63 92 null 121 169 null null 224 226 null null null null 289 297 318 324 56 78 91 97 104 139 166 null null null null null null null null null null null null 333 42 null null 79 null null null null null 120 129 146 165 null null null null null null null null null null null null 147 155\n35\n",
+        "output": "197\n"
+      },
+      {
+        "input": "195\n55 27 245 22 45 197 348 7 25 36 49 99 239 345 353 null null null null 33 37 47 51 58 118 209 243 259 null null 399 29 null null 39 null null 50 null 57 67 107 153 198 238 null 244 253 312 359 null null 32 null null null null null null 59 72 null 112 123 178 null 200 230 null null null 248 255 299 337 354 367 null null null null null 91 null 117 null 139 166 186 null 204 211 232 null null null null 281 307 319 null null 358 null 374 90 95 null null 138 141 156 168 180 188 null null null 221 231 null 276 296 null 308 null 327 355 null null 396 77 null null 98 134 null null null null 160 null 171 null 183 null null 213 224 null null 265 277 null null null 310 null 334 null null 382 398 75 null null null null null null 163 null null null null 212 null null 226 null null null null null null null null null null null null null null null 164\n64\n",
+        "output": "232\n"
+      }
+    ]
+  },
+  {
+    "slug": "construct-binary-tree-from-preorder-and-inorder-traversal",
+    "title": "Construct Binary Tree From Preorder And Inorder Traversal",
+    "difficulty": "Medium",
+    "description": "Given the preorder and inorder traversals of a binary tree with distinct values, build the tree.\n\nInput\n\nthe length of preorder on one line, then its values on the next line\nthe length of inorder on one line, then its values on the next line\n\nOutput\n\nthe tree in level order, with null for a missing child and no trailing nulls\n\nConstraints\n\n1 <= number of nodes <= 500\n-1000 <= node value <= 1000",
+    "samples": 2,
+    "tests": [
+      {
+        "input": "5\n3 9 20 15 7\n5\n9 3 15 20 7\n",
+        "output": "3 9 20 null null 15 7\n"
+      },
+      {
+        "input": "2\n1 2\n2\n2 1\n",
+        "output": "1 2\n"
+      },
+      {
+        "input": "1\n162\n1\n162\n",
+        "output": "162\n"
+      },
+      {
+        "input": "2\n242 34\n2\n34 242\n",
+        "output": "242 34\n"
+      },
+      {
+        "input": "3\n-292 106 151\n3\n151 106 -292\n",
+        "output": "-292 106 null 151\n"
+      },
+      {
+        "input": "5\n-285 182 106 -27 -271\n5\n182 -27 106 -271 -285\n",
+        "output": "-285 182 null null 106 -27 -271\n"
+      },
+      {
+        "input": "8\n140 0 181 -268 -194 -137 2 -63\n8\n181 -268 0 -137 -194 2 140 -63\n",
+        "output": "140 0 -63 181 -194 null null null -268 -137 2\n"
+      },
+      {
+        "input": "15\n158 -283 -164 32 87 193 96 163 -142 -11 -167 -186 212 18 264\n15\n32 -164 87 -283 96 163 193 158 -167 -11 -186 212 -142 18 264\n",
+        "output": "158 -283 -142 -164 193 -11 18 32 87 96 null -167 -186 null 264 null null null null null 163 null null null 212\n"
+      },
+      {
+        "input": "30\n133 -192 255 72 270 239 -176 -224 -284 -229 49 -231 -181 76 139 288 249 -240 -298 -116 21 -139 -111 189 271 170 34 -202 112 -211\n30\n270 72 255 -176 -224 239 -192 -229 -284 49 -231 133 139 249 288 -240 76 -116 21 -298 -139 -111 -181 170 34 271 189 112 -202 -211\n",
+        "output": "133 -192 -181 255 -284 76 189 72 239 -229 49 139 -298 271 -202 270 null -176 null null null null -231 null 288 -116 -139 170 null 112 -211 null null null -224 null null 249 -240 null 21 null -111 null 34\n"
+      },
+      {
+        "input": "50\n68 -117 -99 29 116 -64 14 -48 -105 -63 -210 203 94 -8 250 -244 249 226 -293 -7 222 206 -119 -21 276 -13 -250 -123 -166 2 176 -127 160 208 -171 -103 126 251 105 43 -199 97 236 -155 244 -277 85 -204 139 -94\n50\n116 29 14 -64 -48 -99 -63 -105 94 203 -8 -210 -244 250 -117 222 -7 -293 206 226 -21 -119 276 249 -13 68 2 -166 176 -127 -123 208 -103 -171 160 251 126 43 105 -199 -250 -155 236 244 -277 85 97 -204 -94 139\n",
+        "output": "68 -117 -250 -99 249 -123 97 29 -105 226 -13 -166 160 236 -204 116 -64 -63 -210 -293 -119 null null 2 176 208 126 -155 244 null 139 null null 14 -48 null null 203 250 -7 206 -21 276 null null null -127 null -171 251 105 null null null -277 -94 null null null null null 94 -8 -244 null 222 null null null null null null null null null -103 null null null 43 -199 null 85\n"
+      },
+      {
+        "input": "80\n127 279 285 30 196 -175 -277 -203 100 9 88 -157 270 0 -205 245 -207 300 202 -252 -220 -208 -183 -56 -86 -292 -173 -89 -20 281 -50 89 244 296 255 -272 -38 -184 10 82 236 -218 -131 204 -221 169 -239 227 -138 57 -222 -280 -141 -110 -159 -165 3 -39 210 -63 -256 81 -202 -74 110 148 -198 14 283 84 267 141 -155 -135 173 13 133 -214 -153 53\n80\n-175 196 9 100 -203 88 -277 -157 30 285 -205 0 245 270 -207 300 279 -208 -220 -183 -252 -86 -56 -292 202 281 -20 -50 -89 89 -173 255 296 244 127 236 82 -218 10 204 -131 -184 -221 169 -38 -138 227 57 -239 -280 -222 -141 -159 -110 -272 -63 81 -256 210 -202 -39 -74 3 148 14 -198 283 110 84 267 141 -165 -135 173 -155 -214 133 -153 13 53\n",
+        "output": "127 279 -272 285 202 -38 -165 30 270 -252 -173 -184 -239 3 -155 196 null 0 -207 -220 -56 -89 244 10 -221 227 -222 -39 110 -135 13 -175 -277 -205 245 null 300 -208 -183 -86 -292 -20 89 296 null 82 -131 null 169 -138 57 -280 -141 210 -74 148 84 null 173 133 53 null null -203 -157 null null null null null null null null null null null null null null 281 -50 null null 255 null 236 -218 204 null null null null null null null null null null -110 -63 -202 null null null -198 null 267 null null -214 -153 null null 100 88 null null null null null null null null null null null null null null -159 null null -256 null null 14 283 null 141 null null null null 9 null null null null null 81\n"
+      },
+      {
+        "input": "100\n-40 186 -16 100 -147 -18 134 -29 -248 269 264 281 -66 161 192 279 101 -63 -73 13 35 217 300 189 11 47 -151 295 -197 8 -80 69 -21 103 125 218 -245 195 -99 163 170 255 -189 -222 203 -104 -293 -10 -234 259 93 -121 -90 -13 -118 -240 97 221 -190 -266 138 -223 -145 -50 -94 284 4 -252 -181 -116 -267 172 -211 -236 -79 -68 -120 137 231 34 -12 205 158 -140 15 -200 -206 -281 143 166 -32 267 133 -141 -58 -165 152 -117 185 17\n100\n134 -29 -18 -147 269 -248 281 264 100 192 279 161 101 -63 -66 -73 13 -16 300 189 217 11 35 -151 47 -197 295 186 69 103 -21 -80 125 8 -99 195 -245 218 -189 255 -222 170 163 203 -104 -40 93 259 -90 -121 -234 221 97 -240 -118 138 -223 -266 -190 -13 -94 -50 284 4 -145 -10 -267 -116 172 -211 -181 -79 -236 -68 -120 -252 -12 34 205 231 158 137 15 -140 -293 -281 143 -206 -32 166 -200 -141 133 -165 -58 267 -117 185 152 17\n",
+        "output": "-40 186 -293 -16 8 -10 -200 100 35 -80 218 -234 -252 -206 267 -147 -66 217 47 69 125 -245 163 259 -13 -181 137 -281 166 133 152 -18 -248 161 -73 300 11 -151 295 null -21 null null 195 null 170 203 93 -121 -118 -145 -116 -236 231 -140 null 143 -32 null -141 -58 -117 17 134 null 269 264 192 101 null 13 null 189 null null null null -197 null 103 null -99 null 255 null null -104 null null -90 null -240 -190 -50 null -267 172 -79 -68 34 158 15 null null null null null null null -165 null null 185 null null null -29 null null 281 null null 279 null -63 null null null null null null null null null null -189 -222 null null null null 97 null -266 null -94 284 null null null -211 null null null -120 -12 205 null null null null null null null null null null null null null null null null null null null null 221 null 138 null null null null 4 null null null null null null null null null null null -223\n"
+      }
+    ]
+  },
+  {
+    "slug": "binary-tree-maximum-path-sum",
+    "title": "Binary Tree Maximum Path Sum",
+    "difficulty": "Hard",
+    "description": "A path in a binary tree is a sequence of connected nodes where each node appears at most once. It does not have to pass through the root. Given the root, return the largest sum of any non-empty path.\n\nInput\n\nthe number of values in root on one line, then the values in level order (null for a missing child)\n\nOutput\n\nthe largest path sum\n\nConstraints\n\n1 <= number of nodes <= 500\n-1000 <= node value <= 1000",
+    "samples": 2,
+    "tests": [
+      {
+        "input": "7\n-10 9 20 null null 15 7\n",
+        "output": "42\n"
+      },
+      {
+        "input": "1\n-3\n",
+        "output": "-3\n"
+      },
+      {
+        "input": "1\n19\n",
+        "output": "19\n"
+      },
+      {
+        "input": "2\n-9 28\n",
+        "output": "28\n"
+      },
+      {
+        "input": "3\n-30 25 10\n",
+        "output": "25\n"
+      },
+      {
+        "input": "5\n30 -36 37 -34 28\n",
+        "output": "67\n"
+      },
+      {
+        "input": "15\n-22 5 -28 20 31 null null 36 null null 14 null null null 11\n",
+        "output": "117\n"
+      },
+      {
+        "input": "29\n-22 -24 -27 -11 -32 -21 42 22 null 14 null null null -2 -27 null null 29 null null null 27 null 11 null null null null -1\n",
+        "output": "54\n"
+      },
+      {
+        "input": "51\n17 14 -49 -9 -14 9 -32 -16 -14 28 16 18 49 44 26 null -6 43 23 -24 16 null null -8 -4 null 36 -31 null -31 0 null null null null null -45 null null null null 41 31 null null null null null null null -15\n",
+        "output": "145\n"
+      },
+      {
+        "input": "76\n32 2 -37 -14 -5 11 1 11 39 29 -40 14 29 -41 28 -25 24 -9 -36 3 31 -38 30 -11 -36 -7 -5 null null -45 -50 27 -30 null -9 35 1 null -22 null null -42 18 null null null null null null 26 -20 null 17 45 -11 -11 21 -24 null null null null null null 26 null null -10 -10 11 null null null null null 23\n",
+        "output": "150\n"
+      },
+      {
+        "input": "154\n32 5 25 -12 -41 -33 -17 50 -22 50 10 -31 -32 -6 29 33 9 41 21 -7 15 14 -5 39 -2 12 35 -9 24 -25 -16 null null 45 -18 -14 -38 null 27 null -4 43 null -19 2 15 32 -25 -15 null null null -30 -24 17 -9 47 1 6 null null -13 null null null 40 -35 -17 37 null -8 -14 null null null -18 null null 43 null null 30 39 null null null 12 -40 -14 null null -48 null -6 null null 29 42 13 -48 null null 24 null 36 null null null null null null -45 null null null null null 45 null null null null null null null null null null null null null null null null null null null null 3 null 12 null null -41 -17 null null null null null null null null -2\n",
+        "output": "216\n"
+      },
+      {
+        "input": "173\n1 -15 -39 -8 32 -25 3 -18 -4 4 -3 9 -44 -11 -12 -28 33 -33 11 16 13 27 -23 -31 -44 16 -4 15 25 0 -7 -41 -22 -26 -49 45 6 20 41 32 -20 -37 -17 -7 40 -37 34 37 null 36 5 -38 null -39 -14 0 29 -47 18 null 24 26 -46 36 null null null null null null null null 37 null 49 null -27 null null -27 42 null null 6 -21 -32 37 -38 28 null -29 null null null 17 null -13 12 null null null -20 -2 3 -45 -35 -3 -22 null null null 0 null -46 8 null null null 16 null null -40 27 -31 null null null null null null null -20 40 null null null -18 null null null null 5 -1 null null null null null null null null null -4 null null null null null null null -10 null -20 null null null 11 null null null null null -5\n",
+        "output": "230\n"
+      }
+    ]
+  },
+  {
+    "slug": "implement-trie-prefix-tree",
+    "title": "Implement Trie Prefix Tree",
+    "difficulty": "Medium",
+    "description": "Implement a prefix tree. 'insert w' adds a word, 'search w' tells if the exact word was inserted, and 'startsWith p' tells if any inserted word starts with p.\n\nInput\n\nthe number of operations on one line, then one operation per line\n\nOutput\n\ntrue or false for every search and startsWith, one per line\n\nConstraints\n\n1 <= ops.length <= 1000\nWords contain only lowercase English letters.",
+    "samples": 2,
+    "tests": [
+      {
+        "input": "4\ninsert card\nsearch car\nstartsWith car\nsearch card\n",
+        "output": "false\ntrue\ntrue\n"
+      },
+      {
+        "input": "1\nstartsWith x\n",
+        "output": "false\n"
+      },
+      {
+        "input": "3\ninsert b\nstartsWith c\nsearch a\n",
+        "output": "false\nfalse\n"
+      },
+      {
+        "input": "4\ninsert bba\nsearch aaba\ninsert aab\nsearch a\n",
+        "output": "false\nfalse\n"
+      },
+      {
+        "input": "5\ninsert c\ninsert bc\nsearch b\nsearch aa\nsearch a\n",
+        "output": "false\nfalse\nfalse\n"
+      },
+      {
+        "input": "7\ninsert cb\ninsert b\nsearch aa\ninsert a\ninsert c\nsearch abc\nsearch a\n",
+        "output": "false\nfalse\ntrue\n"
+      },
+      {
+        "input": "10\ninsert c\nstartsWith aabb\nstartsWith cbca\ninsert ccb\nstartsWith ac\nsearch c\nsearch ccba\nstartsWith abc\nsearch c\nsearch a\n",
+        "output": "false\nfalse\nfalse\ntrue\nfalse\nfalse\ntrue\nfalse\n"
+      },
+      {
+        "input": "17\ninsert b\ninsert aa\nstartsWith ccba\ninsert ca\nstartsWith a\nstartsWith cb\ninsert bba\nstartsWith bc\nsearch aac\nsearch a\nsearch cbcb\nstartsWith bbb\nsearch accc\ninsert caac\nstartsWith aaa\ninsert cb\nsearch a\n",
+        "output": "false\ntrue\nfalse\nfalse\nfalse\nfalse\nfalse\nfalse\nfalse\nfalse\nfalse\n"
+      },
+      {
+        "input": "32\ninsert a\ninsert bbcc\nsearch c\nstartsWith abb\ninsert bc\nsearch cbbb\nsearch aba\nsearch bb\nsearch baa\ninsert cca\ninsert ab\nsearch c\ninsert abc\ninsert a\ninsert bbba\nstartsWith b\ninsert ac\nstartsWith aa\ninsert c\nstartsWith accc\nsearch bc\nstartsWith ccb\nsearch cbba\ninsert bbca\nstartsWith aba\ninsert bac\ninsert b\nsearch bcba\nsearch aacc\nsearch caaa\nsearch b\nsearch a\n",
+        "output": "false\nfalse\nfalse\nfalse\nfalse\nfalse\nfalse\ntrue\nfalse\nfalse\ntrue\nfalse\nfalse\nfalse\nfalse\nfalse\nfalse\ntrue\ntrue\n"
+      },
+      {
+        "input": "52\ninsert b\nstartsWith bc\ninsert acbb\nsearch a\nsearch a\nstartsWith cb\nsearch aab\nsearch caac\nstartsWith bab\nstartsWith ccb\nsearch cb\nsearch babb\ninsert b\nsearch cbc\nstartsWith ac\nstartsWith a\nsearch bbaa\nstartsWith bab\nstartsWith abab\ninsert a\ninsert b\nstartsWith b\ninsert bcaa\nsearch acc\nsearch ac\nstartsWith a\nstartsWith bbbb\ninsert c\ninsert aacb\nstartsWith acbc\nsearch acb\nsearch aa\nstartsWith cabb\nstartsWith caa\nstartsWith b\nstartsWith b\nsearch ba\nsearch bccb\ninsert cb\nsearch ba\nsearch b\nstartsWith cbc\ninsert cba\ninsert ca\nstartsWith b\nstartsWith cbb\nsearch cbaa\nstartsWith bab\nsearch ba\nsearch a\nstartsWith caa\nsearch a\n",
+        "output": "false\nfalse\nfalse\nfalse\nfalse\nfalse\nfalse\nfalse\nfalse\nfalse\nfalse\ntrue\ntrue\nfalse\nfalse\nfalse\ntrue\nfalse\nfalse\ntrue\nfalse\nfalse\nfalse\nfalse\nfalse\nfalse\ntrue\ntrue\nfalse\nfalse\nfalse\ntrue\nfalse\ntrue\nfalse\nfalse\nfalse\nfalse\ntrue\nfalse\ntrue\n"
+      },
+      {
+        "input": "82\ninsert c\nsearch cb\nstartsWith aca\nstartsWith bac\nsearch ccb\ninsert a\nstartsWith cc\ninsert acc\nsearch bab\ninsert bbba\ninsert bc\nsearch caac\ninsert a\ninsert aac\nstartsWith bbb\ninsert aca\ninsert bc\nstartsWith abb\ninsert cbcb\nstartsWith aac\nstartsWith acac\nsearch bccc\nsearch ba\nsearch ac\ninsert bcba\nstartsWith bbb\ninsert cca\nsearch c\ninsert aac\ninsert a\ninsert cca\ninsert ca\nstartsWith bba\ninsert cabb\nsearch b\nstartsWith cb\nsearch ca\ninsert a\nsearch aa\ninsert cbaa\nstartsWith ca\nstartsWith ac\ninsert abc\nsearch cba\nstartsWith bbca\nstartsWith ccab\nstartsWith ab\nsearch b\nstartsWith c\nstartsWith cc\nsearch aca\ninsert bcac\nsearch a\nsearch abb\nsearch a\nsearch a\ninsert b\nstartsWith baba\ninsert ccc\nsearch cbcb\nsearch caca\nsearch bb\nsearch acbc\nstartsWith ccaa\nsearch aacb\nstartsWith ccb\nstartsWith ab\ninsert cba\nsearch b\nsearch cc\nstartsWith bbb\ninsert c\nsearch cba\ninsert c\nstartsWith ca\nstartsWith ba\ninsert cb\ninsert abc\nstartsWith bbcc\nsearch baa\nsearch aac\nsearch a\n",
+        "output": "false\nfalse\nfalse\nfalse\nfalse\nfalse\nfalse\ntrue\nfalse\ntrue\nfalse\nfalse\nfalse\nfalse\ntrue\ntrue\nfalse\nfalse\ntrue\ntrue\nfalse\ntrue\ntrue\nfalse\nfalse\nfalse\ntrue\nfalse\ntrue\ntrue\ntrue\ntrue\nfalse\ntrue\ntrue\nfalse\ntrue\nfalse\nfalse\nfalse\nfalse\nfalse\nfalse\ntrue\ntrue\nfalse\ntrue\ntrue\ntrue\nfalse\nfalse\nfalse\ntrue\ntrue\n"
+      },
+      {
+        "input": "82\ninsert bcc\nsearch c\nstartsWith ac\nstartsWith b\nstartsWith c\nsearch aac\ninsert b\nsearch ac\nstartsWith b\ninsert a\nsearch b\nstartsWith b\nstartsWith cbb\ninsert b\nsearch abbc\nsearch cc\nsearch acc\nstartsWith b\ninsert b\nstartsWith cba\nsearch c\nsearch acb\ninsert babb\nstartsWith cbcc\ninsert b\nsearch acc\nsearch ccba\nstartsWith a\ninsert ccab\nstartsWith ac\ninsert cab\nsearch bcbc\ninsert acc\nstartsWith b\ninsert abbb\nstartsWith b\nstartsWith c\nsearch bbcc\ninsert abac\nsearch cb\nstartsWith baba\nsearch ab\nstartsWith cb\nstartsWith ba\nsearch cc\nsearch ac\nsearch ccc\nstartsWith bbab\ninsert c\nstartsWith bbc\nstartsWith abba\nstartsWith a\ninsert aa\ninsert a\nsearch c\nstartsWith cbc\ninsert aba\ninsert bbc\ninsert aca\nstartsWith bab\nstartsWith cb\nstartsWith aaab\ninsert baa\ninsert caa\nsearch cb\nstartsWith bc\ninsert abac\nsearch ccb\ninsert aaa\ninsert cb\ninsert ca\nsearch bb\nstartsWith ac\ninsert baba\ninsert b\nsearch aacc\nstartsWith bc\nstartsWith bcb\ninsert ca\ninsert bcb\nstartsWith ca\nsearch a\n",
+        "output": "false\nfalse\ntrue\nfalse\nfalse\nfalse\ntrue\ntrue\ntrue\nfalse\nfalse\nfalse\nfalse\ntrue\nfalse\nfalse\nfalse\nfalse\nfalse\nfalse\ntrue\nfalse\nfalse\ntrue\ntrue\ntrue\nfalse\nfalse\nfalse\nfalse\nfalse\ntrue\nfalse\nfalse\nfalse\nfalse\nfalse\nfalse\ntrue\ntrue\nfalse\ntrue\nfalse\nfalse\nfalse\ntrue\nfalse\nfalse\ntrue\nfalse\ntrue\nfalse\ntrue\ntrue\n"
+      }
+    ]
+  },
+  {
+    "slug": "design-add-and-search-words-data-structure",
+    "title": "Design Add And Search Words Data Structure",
+    "difficulty": "Medium",
+    "description": "Design a word dictionary. 'addWord w' adds a word. 'search w' tells if any added word matches w, where '.' in w matches any letter.\n\nInput\n\nthe number of operations on one line, then one operation per line\n\nOutput\n\ntrue or false for every search, one per line\n\nConstraints\n\n1 <= ops.length <= 1000\n1 <= w.length <= 25",
+    "samples": 2,
+    "tests": [
+      {
+        "input": "4\naddWord bad\naddWord dad\nsearch .ad\nsearch b..\n",
+        "output": "true\ntrue\n"
+      },
+      {
+        "input": "1\nsearch a\n",
+        "output": "false\n"
+      },
+      {
+        "input": "3\naddWord bcca\naddWord bacb\nsearch .\n",
+        "output": "false\n"
+      },
+      {
+        "input": "4\naddWord aa\nsearch ac\naddWord cccb\nsearch .\n",
+        "output": "false\nfalse\n"
+      },
+      {
+        "input": "5\naddWord cac\nsearch cbaa\nsearch ab.\naddWord cabc\nsearch .\n",
+        "output": "false\nfalse\nfalse\n"
+      },
+      {
+        "input": "7\naddWord acba\nsearch a\nsearch c..\naddWord ca\naddWord ba\nsearch b.\nsearch .\n",
+        "output": "false\nfalse\ntrue\nfalse\n"
+      },
+      {
+        "input": "10\naddWord bc\naddWord abab\nsearch acc.\nsearch bcb\nsearch ac\nsearch cc\naddWord baaa\nsearch a.\naddWord bccb\nsearch .\n",
+        "output": "false\nfalse\nfalse\nfalse\nfalse\nfalse\n"
+      },
+      {
+        "input": "17\naddWord cba\nsearch ba\nsearch .ca\nsearch bca\naddWord bab\nsearch cc\nsearch ba\nsearch .\nsearch bb.\naddWord cbcc\naddWord cba\nsearch c.\nsearch c.c\naddWord acc\naddWord ac\nsearch bc.\nsearch .\n",
+        "output": "false\nfalse\nfalse\nfalse\nfalse\nfalse\nfalse\nfalse\nfalse\nfalse\nfalse\n"
+      },
+      {
+        "input": "32\naddWord bc\naddWord cbbc\nsearch ..\naddWord c\naddWord b\naddWord bbb\naddWord ac\nsearch .b\naddWord a\nsearch .\nsearch a\nsearch aab\nsearch .a..\naddWord b\nsearch a\nsearch ..a\naddWord b\naddWord cc\nsearch .a..\naddWord cab\nsearch c.\nsearch ca\nsearch .\naddWord ca\nsearch ...\nsearch bba\naddWord ba\naddWord babc\nsearch c\nsearch .b.\nsearch c\nsearch .\n",
+        "output": "true\nfalse\ntrue\ntrue\nfalse\nfalse\ntrue\nfalse\nfalse\ntrue\nfalse\ntrue\ntrue\nfalse\ntrue\ntrue\ntrue\ntrue\n"
+      },
+      {
+        "input": "52\naddWord cb\nsearch .\nsearch ..a\naddWord caa\naddWord acb\nsearch ..b.\naddWord ca\nsearch ..ab\naddWord b\nsearch bb\naddWord aab\nsearch ccb.\naddWord cbc\naddWord ab\nsearch ac\nsearch aa.\nsearch .\naddWord cbbb\nsearch .b..\nsearch ..\naddWord b\naddWord a\naddWord aca\naddWord b\nsearch a.a\naddWord ccb\nsearch cbc\naddWord ccc\nsearch a.a\nsearch ac.\naddWord ba\nsearch .\nsearch .\nsearch bbcc\naddWord bb\nsearch c\naddWord acba\nsearch c.\nsearch b\naddWord ac\nsearch ..\naddWord abbc\naddWord a\naddWord cbab\naddWord ca\naddWord bc\nsearch .b\naddWord cabc\nsearch b.c\naddWord abcb\nsearch c\nsearch .\n",
+        "output": "false\nfalse\nfalse\nfalse\nfalse\nfalse\nfalse\ntrue\ntrue\ntrue\ntrue\ntrue\ntrue\ntrue\ntrue\ntrue\ntrue\nfalse\nfalse\ntrue\ntrue\ntrue\ntrue\nfalse\nfalse\ntrue\n"
+      },
+      {
+        "input": "82\naddWord bb\nsearch .\naddWord ac\naddWord ab\nsearch c\nsearch c.a\naddWord bac\nsearch a.c\naddWord a\naddWord ca\naddWord aa\naddWord bcaa\nsearch .\nsearch .\naddWord acb\nsearch ab\naddWord baa\nsearch .\nsearch a...\naddWord acc\nsearch c\naddWord a\naddWord babb\naddWord aa\naddWord b\nsearch cc\naddWord aca\naddWord abc\nsearch ..b.\nsearch a.c\naddWord ba\naddWord ca\nsearch .ca.\naddWord bb\naddWord caaa\nsearch .c\naddWord bbc\nsearch ab\naddWord a\nsearch a.\nsearch a\nsearch a\nsearch .\nsearch .c.c\naddWord aabb\nsearch .cc\naddWord aaca\nsearch c.b\nsearch a\naddWord aa\nsearch .c\nsearch c.b\nsearch .c\naddWord ac\nsearch .bca\naddWord c\nsearch c.\naddWord ba\naddWord bacc\naddWord aaa\naddWord cbbc\nsearch ...b\naddWord b\naddWord accb\naddWord b\nsearch c\nsearch ....\nsearch .\nsearch ba\nsearch c.b\naddWord c\naddWord c\nsearch a\nsearch .cbb\naddWord acab\nsearch c.\nsearch c..b\nsearch a.\naddWord c\naddWord ca\nsearch ..\nsearch .\n",
+        "output": "false\nfalse\nfalse\nfalse\ntrue\ntrue\ntrue\ntrue\nfalse\nfalse\nfalse\ntrue\ntrue\ntrue\ntrue\ntrue\ntrue\ntrue\ntrue\ntrue\nfalse\ntrue\nfalse\ntrue\ntrue\nfalse\ntrue\nfalse\ntrue\ntrue\ntrue\ntrue\ntrue\ntrue\nfalse\ntrue\nfalse\ntrue\nfalse\ntrue\ntrue\ntrue\n"
+      },
+      {
+        "input": "82\naddWord b\nsearch ..\nsearch c.\nsearch .ba\naddWord a\naddWord bc\nsearch a\naddWord abab\naddWord c\nsearch .\nsearch c.\naddWord babc\naddWord b\nsearch b..b\naddWord c\nsearch .ab\nsearch ...\nsearch bca\nsearch aaa\naddWord cbba\naddWord a\nsearch .a..\nsearch bbb\nsearch .\nsearch b..a\naddWord ca\nsearch .\naddWord aab\nsearch b.ac\naddWord b\nsearch ca..\naddWord bcbc\nsearch a\naddWord c\nsearch a.a\nsearch aa.\nsearch c\naddWord c\naddWord b\naddWord cb\naddWord b\naddWord bbcc\nsearch ...c\naddWord a\naddWord cbbc\naddWord bbb\naddWord cbb\nsearch ca\nsearch aa\nsearch b.a\nsearch .\naddWord bbba\nsearch .\naddWord bcc\naddWord c\naddWord ac\naddWord b\nsearch .\nsearch .a.b\naddWord ca\nsearch a\nsearch ..c\nsearch a.ca\nsearch ..b\naddWord ac\naddWord bba\naddWord bcb\naddWord bcb\nsearch .cc\naddWord cc\naddWord aa\nsearch b\naddWord a\naddWord ba\nsearch ..\nsearch ca\naddWord a\nsearch ..c.\nsearch a\naddWord bb\naddWord cb\nsearch .\n",
+        "output": "false\nfalse\nfalse\ntrue\ntrue\nfalse\nfalse\nfalse\nfalse\nfalse\nfalse\ntrue\nfalse\ntrue\nfalse\ntrue\nfalse\nfalse\ntrue\nfalse\ntrue\ntrue\ntrue\ntrue\nfalse\nfalse\ntrue\ntrue\ntrue\nfalse\ntrue\ntrue\nfalse\ntrue\ntrue\ntrue\ntrue\ntrue\ntrue\ntrue\ntrue\n"
+      }
+    ]
+  },
+  {
+    "slug": "word-search-ii",
+    "title": "Word Search II",
+    "difficulty": "Hard",
+    "description": "Given a board of letters and a list of distinct words, return all words that can be spelled on the board. A word is built from horizontally or vertically adjacent cells, and one word cannot use the same cell twice.\n\nInput\n\nthe rows and columns of board on one line, then one row per line without spaces\nthe length of words on one line, then one string per line\n\nOutput\n\nthe words found, in sorted order on one line, or none\n\nConstraints\n\n1 <= rows, columns <= 12\n1 <= words.length <= 100\n1 <= words[i].length <= 10",
+    "samples": 2,
+    "tests": [
+      {
+        "input": "2 4\noath\netae\n3\noat\neat\nhat\n",
+        "output": "eat oat\n"
+      },
+      {
+        "input": "1 2\nab\n2\nba\naa\n",
+        "output": "ba\n"
+      },
+      {
+        "input": "2 2\ncd\ncc\n1\ndcb\n",
+        "output": "none\n"
+      },
+      {
+        "input": "1 1\nd\n2\nccda\ncdccb\n",
+        "output": "none\n"
+      },
+      {
+        "input": "3 2\ncc\nab\nda\n2\nacc\nd\n",
+        "output": "acc d\n"
+      },
+      {
+        "input": "2 1\nb\na\n3\nb\ncc\nccc\n",
+        "output": "b\n"
+      },
+      {
+        "input": "4 3\ndaa\nbad\ndaa\ncda\n8\naacd\nad\nadbb\nadd\nbbbbb\nbbcb\nbcca\nbdc\n",
+        "output": "ad bdc\n"
+      },
+      {
+        "input": "3 4\nddca\naaad\ncacb\n14\na\naaad\naabac\nadaad\nb\nbb\nbbad\nbc\nbddc\ncbaa\nccbd\ncd\ncdbd\ndb\n",
+        "output": "a aaad adaad b bc cd db\n"
+      },
+      {
+        "input": "5 2\nab\ncb\nda\naa\ncb\n16\na\naaba\nac\naccd\nacdc\nadcac\nb\nc\ncabc\ncdb\ncddbc\nd\ndacd\ndadd\ndbbc\ndc\n",
+        "output": "a ac b c d dc\n"
+      },
+      {
+        "input": "1 1\nb\n18\na\naabd\nad\nb\nbaccd\nbb\nbdbcb\nbdd\nc\ncacdd\ncbabd\ncbb\nccb\nd\ndabcd\ndacac\ndb\ndbdbb\n",
+        "output": "b\n"
+      },
+      {
+        "input": "3 1\nb\nc\nc\n17\na\nab\nbabc\nbbcb\nbbdc\nbc\nbdbd\nbdd\ncbcd\ncc\ncca\ncddc\nd\ndb\ndbc\ndcba\nddbb\n",
+        "output": "bc cc\n"
+      },
+      {
+        "input": "6 3\ncba\nccd\nbad\ndcb\nccc\nbdb\n19\na\nabcaa\nacaac\nacbcd\nacdc\nadaa\nadd\nbaab\nbbaad\nc\ncb\ncba\ncbb\nda\ndaad\ndad\ndbba\ndcda\nddb\n",
+        "output": "a acdc add c cb cba da ddb\n"
+      }
+    ]
+  },
+  {
+    "slug": "word-search",
+    "title": "Word Search",
+    "difficulty": "Medium",
+    "description": "Given a board of letters and a string word, return true if word can be spelled from horizontally or vertically adjacent cells without using the same cell twice.\n\nInput\n\nthe rows and columns of board on one line, then one row per line without spaces\nword on one line\n\nOutput\n\ntrue or false\n\nConstraints\n\n1 <= rows, columns <= 6\n1 <= word.length <= 15",
+    "samples": 2,
+    "tests": [
+      {
+        "input": "3 4\nflas\nxxch\nyzrd\nflash\n",
+        "output": "true\n"
+      },
+      {
+        "input": "1 2\naa\naaa\n",
+        "output": "false\n"
+      },
+      {
+        "input": "1 1\na\nb\n",
+        "output": "false\n"
+      },
+      {
+        "input": "1 2\nab\naa\n",
+        "output": "false\n"
+      },
+      {
+        "input": "2 3\naba\nbba\nab\n",
+        "output": "true\n"
+      },
+      {
+        "input": "2 4\naaba\naaab\nbaaba\n",
+        "output": "false\n"
+      },
+      {
+        "input": "3 5\naaabb\nbabbb\nabaab\naa\n",
+        "output": "true\n"
+      },
+      {
+        "input": "3 6\naababb\nbaaaaa\naaabbb\nabbb\n",
+        "output": "true\n"
+      },
+      {
+        "input": "4 6\nbabbab\naaabbb\nbaabab\nbabbaa\nabaabb\n",
+        "output": "true\n"
+      },
+      {
+        "input": "4 6\naaabbb\nbababa\nbbabba\naaaaba\naab\n",
+        "output": "true\n"
+      },
+      {
+        "input": "5 6\nabaaaa\nbaabaa\nababaa\nbabbab\naaaabb\nababb\n",
+        "output": "true\n"
+      },
+      {
+        "input": "5 6\nbbaaab\nababaa\nbaabba\nababbb\nababba\nbabbbbab\n",
+        "output": "true\n"
       }
     ]
   },
