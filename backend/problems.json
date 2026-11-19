@@ -1722,6 +1722,348 @@
     ]
   },
   {
+    "slug": "reconstruct-itinerary",
+    "title": "Reconstruct Itinerary",
+    "difficulty": "Hard",
+    "description": "Each entry of tickets is a flight from one airport to another. Starting from JFK, use every ticket exactly once. At least one such itinerary exists. If there are several, return the one that comes first in alphabetical order when compared airport by airport.\n\nInput\n\nthe length of tickets on one line, then one entry per line\n\nOutput\n\nthe airports in order\n\nConstraints\n\n1 <= tickets.length <= 300\nAirport names are three uppercase letters.",
+    "samples": 2,
+    "tests": [
+      {
+        "input": "3\nJFK DEL\nDEL BOM\nBOM JFK\n",
+        "output": "JFK DEL BOM JFK\n"
+      },
+      {
+        "input": "1\nJFK SIN\n",
+        "output": "JFK SIN\n"
+      },
+      {
+        "input": "1\nJFK DEL\n",
+        "output": "JFK DEL\n"
+      },
+      {
+        "input": "2\nDEL JFK\nJFK DEL\n",
+        "output": "JFK DEL JFK\n"
+      },
+      {
+        "input": "3\nDEL BOM\nJFK BOM\nBOM DEL\n",
+        "output": "JFK BOM DEL BOM\n"
+      },
+      {
+        "input": "5\nJFK BOM\nBOM DEL\nDEL JFK\nJFK BOM\nBOM DEL\n",
+        "output": "JFK BOM DEL JFK BOM DEL\n"
+      },
+      {
+        "input": "8\nBOM DEL\nJFK BOM\nBOM SIN\nSIN BOM\nJFK BOM\nDEL BOM\nBOM SIN\nSIN JFK\n",
+        "output": "JFK BOM DEL BOM SIN BOM SIN JFK BOM\n"
+      },
+      {
+        "input": "15\nJFK DEL\nDEL BOM\nJFK SIN\nSIN DEL\nBOM DEL\nDEL SIN\nDEL BOM\nBOM JFK\nJFK DEL\nDEL BOM\nJFK BOM\nBOM JFK\nBOM JFK\nSIN BOM\nBOM DEL\n",
+        "output": "JFK BOM DEL BOM DEL BOM JFK DEL BOM JFK DEL SIN BOM JFK SIN DEL\n"
+      },
+      {
+        "input": "30\nBOM JFK\nBOM SIN\nBOM SIN\nDEL BOM\nLHR BOM\nSIN DEL\nSIN LHR\nSIN LHR\nJFK LHR\nBOM JFK\nBOM LHR\nDEL SIN\nLHR DEL\nSIN DEL\nDEL BOM\nBOM DEL\nLHR JFK\nJFK DEL\nLHR JFK\nSIN LHR\nDEL SIN\nSIN DEL\nJFK DEL\nJFK SIN\nSIN BOM\nDEL SIN\nLHR SIN\nJFK SIN\nDEL BOM\nDEL BOM\n",
+        "output": "JFK DEL BOM DEL BOM JFK DEL BOM JFK LHR BOM LHR DEL BOM SIN BOM SIN DEL SIN DEL SIN DEL SIN LHR JFK SIN LHR JFK SIN LHR SIN\n"
+      },
+      {
+        "input": "50\nDEL SIN\nDEL LHR\nDEL LHR\nBOM DEL\nSIN BOM\nLHR JFK\nLHR SIN\nLHR JFK\nBOM LHR\nDEL BOM\nLHR JFK\nSIN JFK\nSIN LHR\nBOM DEL\nLHR SIN\nJFK SIN\nLHR JFK\nSIN JFK\nBOM LHR\nLHR SIN\nJFK DEL\nLHR DEL\nBOM LHR\nJFK SIN\nDEL LHR\nSIN JFK\nJFK LHR\nSIN JFK\nDEL BOM\nSIN LHR\nLHR BOM\nJFK BOM\nDEL LHR\nLHR DEL\nJFK DEL\nLHR BOM\nBOM JFK\nDEL LHR\nJFK SIN\nBOM LHR\nBOM DEL\nJFK BOM\nDEL JFK\nJFK BOM\nLHR SIN\nBOM LHR\nLHR DEL\nJFK BOM\nSIN DEL\nJFK SIN\n",
+        "output": "JFK BOM DEL BOM DEL BOM DEL JFK BOM JFK BOM LHR BOM LHR BOM LHR DEL LHR DEL LHR DEL LHR JFK BOM LHR JFK DEL LHR JFK DEL LHR JFK LHR SIN BOM LHR SIN DEL SIN JFK SIN JFK SIN JFK SIN JFK SIN LHR SIN LHR SIN\n"
+      },
+      {
+        "input": "50\nDEL BOM\nLHR DEL\nBOM SIN\nBOM SIN\nSIN BOM\nJFK BOM\nJFK DXB\nJFK DXB\nBOM LHR\nJFK BOM\nBOM DEL\nBOM JFK\nJFK BOM\nLHR JFK\nBOM SIN\nDXB DEL\nDXB LHR\nBOM LHR\nDXB DEL\nDXB BOM\nSIN DXB\nSIN JFK\nDXB LHR\nSIN LHR\nSIN JFK\nJFK DEL\nDEL BOM\nDEL BOM\nDXB BOM\nLHR DXB\nBOM DXB\nSIN DXB\nLHR JFK\nDEL DXB\nBOM LHR\nBOM DEL\nLHR SIN\nBOM DXB\nJFK LHR\nBOM LHR\nDEL SIN\nJFK LHR\nDXB JFK\nLHR DXB\nDXB SIN\nDXB BOM\nJFK BOM\nDEL JFK\nLHR BOM\nLHR JFK\n",
+        "output": "JFK BOM DEL BOM DEL BOM DXB BOM DXB BOM JFK BOM LHR BOM LHR DEL BOM LHR DXB BOM LHR DXB DEL DXB DEL JFK BOM SIN BOM SIN DXB JFK BOM SIN DXB LHR JFK DEL SIN JFK DXB LHR JFK DXB SIN JFK LHR JFK LHR SIN LHR\n"
+      },
+      {
+        "input": "50\nDEL DXB\nBOM DXB\nSIN BOM\nBOM LHR\nJFK SIN\nJFK DXB\nBOM LHR\nSIN DXB\nDXB DEL\nJFK DXB\nJFK BOM\nDXB BOM\nLHR BOM\nDXB JFK\nDEL DXB\nDXB LHR\nDEL JFK\nJFK BOM\nLHR JFK\nLHR SIN\nSIN DXB\nDEL LHR\nDXB SIN\nSIN DXB\nDXB LHR\nDXB JFK\nDEL LHR\nDXB JFK\nLHR JFK\nSIN BOM\nBOM DEL\nLHR BOM\nDXB LHR\nDXB LHR\nBOM SIN\nLHR JFK\nLHR SIN\nJFK DEL\nBOM LHR\nBOM SIN\nSIN LHR\nJFK DXB\nBOM DXB\nBOM DEL\nJFK DEL\nLHR BOM\nDXB SIN\nLHR BOM\nJFK DXB\nSIN JFK\n",
+        "output": "JFK BOM DEL DXB BOM DEL DXB DEL JFK BOM DXB JFK DEL LHR BOM DXB JFK DEL LHR BOM LHR BOM LHR BOM LHR JFK DXB JFK DXB LHR JFK DXB LHR JFK DXB LHR SIN BOM SIN BOM SIN DXB LHR SIN DXB SIN DXB SIN JFK SIN LHR\n"
+      }
+    ]
+  },
+  {
+    "slug": "min-cost-to-connect-all-points",
+    "title": "Min Cost to Connect All Points",
+    "difficulty": "Medium",
+    "description": "Given an array of distinct points x y, the cost of connecting two points is |x1 - x2| + |y1 - y2|. Return the smallest total cost that connects all points.\n\nInput\n\nthe length of points on one line, then one entry per line\n\nOutput\n\nthe smallest cost\n\nConstraints\n\n1 <= points.length <= 300\n-10^6 <= x, y <= 10^6",
+    "samples": 2,
+    "tests": [
+      {
+        "input": "3\n0 0\n3 1\n1 4\n",
+        "output": "9\n"
+      },
+      {
+        "input": "1\n5 5\n",
+        "output": "0\n"
+      },
+      {
+        "input": "1\n1 5\n",
+        "output": "0\n"
+      },
+      {
+        "input": "2\n-5 7\n-15 -14\n",
+        "output": "31\n"
+      },
+      {
+        "input": "3\n2 9\n-6 -8\n2 -9\n",
+        "output": "27\n"
+      },
+      {
+        "input": "5\n0 -13\n11 7\n-11 4\n-6 -17\n-9 8\n",
+        "output": "63\n"
+      },
+      {
+        "input": "8\n20 15\n18 -5\n3 0\n16 3\n-15 14\n10 6\n-14 13\n9 8\n",
+        "output": "81\n"
+      },
+      {
+        "input": "15\n-15 5\n6 -4\n-14 16\n-20 -2\n-11 -16\n9 16\n-7 2\n-15 17\n-6 -7\n-14 -13\n-5 -10\n6 3\n11 15\n9 -13\n7 -17\n",
+        "output": "127\n"
+      },
+      {
+        "input": "30\n-3 19\n2 -9\n7 -6\n0 7\n-18 -6\n1 3\n-9 -18\n13 -1\n-6 -16\n19 -14\n-12 -12\n-14 -15\n-1 -12\n-7 -4\n-3 -14\n-19 12\n16 -6\n-9 -13\n0 10\n-6 15\n15 -14\n-18 6\n-15 -8\n-15 14\n-18 -9\n10 18\n3 11\n-16 -5\n10 15\n-6 -9\n",
+        "output": "181\n"
+      },
+      {
+        "input": "50\n-20 15\n14 8\n-12 -10\n-3 -17\n-8 -17\n-1 6\n-16 -19\n-6 14\n8 -3\n3 -1\n6 17\n5 2\n-1 10\n15 3\n-19 11\n-3 -10\n-19 12\n-18 -19\n-8 16\n10 -12\n-15 -8\n11 10\n12 -7\n-10 18\n20 20\n-8 0\n15 6\n9 20\n-18 -20\n-2 5\n-11 -7\n1 15\n-17 -19\n10 15\n-10 -6\n-2 -8\n-5 -15\n12 14\n-18 10\n-16 16\n-5 5\n-12 17\n-2 -7\n11 16\n-9 18\n-2 -18\n-8 -11\n5 -19\n-5 -5\n16 10\n",
+        "output": "229\n"
+      },
+      {
+        "input": "50\n20 8\n9 -13\n-1 -4\n20 13\n-3 -20\n17 -6\n16 -15\n-8 -9\n-10 -1\n5 -10\n-5 8\n9 16\n16 -16\n-17 17\n3 -2\n15 -7\n18 -19\n20 3\n-10 11\n9 6\n13 -8\n-9 -17\n-6 -19\n4 15\n-1 2\n-11 -8\n13 8\n-14 13\n-1 -2\n12 3\n4 -10\n-7 -4\n-8 3\n6 12\n3 -9\n15 -10\n-5 20\n12 17\n-7 16\n-7 -20\n16 17\n12 -1\n-7 -17\n3 11\n-19 -15\n-1 5\n-4 6\n8 -18\n0 5\n12 -10\n",
+        "output": "241\n"
+      },
+      {
+        "input": "50\n-14 -14\n-19 8\n4 -10\n16 -4\n1 6\n-7 -2\n13 -20\n17 11\n-19 3\n-4 -9\n15 17\n-1 -20\n3 5\n-11 -1\n-18 20\n-5 4\n-1 -19\n19 -10\n-10 12\n18 -3\n-1 -18\n-4 -12\n-3 -4\n5 -10\n-14 -20\n10 -18\n9 -1\n-11 -8\n-17 -20\n3 -2\n11 5\n-17 8\n15 -4\n-10 18\n9 18\n-14 20\n17 -13\n-9 -13\n-2 -5\n20 3\n-10 -13\n-10 19\n20 5\n15 -9\n18 -2\n1 3\n-8 9\n19 7\n9 20\n12 2\n",
+        "output": "241\n"
+      }
+    ]
+  },
+  {
+    "slug": "network-delay-time",
+    "title": "Network Delay Time",
+    "difficulty": "Medium",
+    "description": "A network has n nodes numbered from 1. Each entry u v w of times is a one-way link from u to v that takes w time. A signal starts at node k. Return the time until every node has it, or -1 if some node never gets it.\n\nInput\n\nthe length of times on one line, then one entry per line\nn on one line\nk on one line\n\nOutput\n\nthe time or -1\n\nConstraints\n\n1 <= k <= n <= 100\n1 <= times.length <= 6000\n1 <= w <= 100\nAll pairs u v are distinct.",
+    "samples": 2,
+    "tests": [
+      {
+        "input": "3\n1 2 4\n1 3 1\n3 2 2\n3\n1\n",
+        "output": "3\n"
+      },
+      {
+        "input": "1\n1 2 5\n2\n2\n",
+        "output": "-1\n"
+      },
+      {
+        "input": "1\n1 2 3\n2\n2\n",
+        "output": "-1\n"
+      },
+      {
+        "input": "2\n2 1 36\n1 2 8\n2\n2\n",
+        "output": "36\n"
+      },
+      {
+        "input": "3\n3 1 34\n2 3 16\n2 1 22\n3\n3\n",
+        "output": "-1\n"
+      },
+      {
+        "input": "7\n3 4 24\n2 1 47\n2 5 18\n1 2 1\n1 3 41\n5 3 4\n1 5 12\n5\n5\n",
+        "output": "-1\n"
+      },
+      {
+        "input": "20\n3 1 13\n1 7 47\n4 1 44\n4 3 30\n4 2 30\n4 6 45\n8 7 17\n7 6 46\n7 3 35\n7 2 41\n2 3 29\n6 5 9\n8 2 31\n3 6 25\n3 4 41\n5 7 41\n8 3 31\n2 6 19\n4 7 47\n3 2 30\n8\n4\n",
+        "output": "-1\n"
+      },
+      {
+        "input": "34\n4 3 36\n10 5 21\n6 11 7\n3 1 14\n7 9 13\n15 3 29\n2 14 40\n1 13 8\n10 11 29\n7 8 18\n6 15 5\n14 9 43\n2 11 31\n3 10 16\n11 2 46\n12 9 23\n13 4 36\n4 14 50\n8 5 3\n4 13 47\n1 12 48\n12 3 6\n15 9 21\n11 10 43\n12 14 19\n10 12 20\n6 9 2\n7 4 4\n10 8 31\n13 3 44\n2 12 11\n6 3 15\n6 2 41\n15 2 19\n15\n12\n",
+        "output": "-1\n"
+      },
+      {
+        "input": "47\n26 20 11\n29 3 48\n19 26 36\n15 3 6\n27 10 26\n19 6 22\n30 3 46\n9 29 50\n29 27 11\n29 21 31\n27 25 12\n4 23 49\n4 18 50\n17 22 36\n22 13 8\n3 7 22\n5 10 27\n20 24 2\n17 9 4\n8 27 35\n23 10 49\n30 1 50\n12 21 14\n6 5 9\n1 29 50\n25 17 14\n22 8 39\n17 12 34\n6 1 49\n16 26 21\n19 20 45\n16 20 44\n22 7 21\n24 25 48\n9 6 9\n12 7 2\n26 27 45\n28 8 7\n7 12 37\n21 27 48\n20 11 9\n14 18 22\n27 12 47\n4 5 7\n22 30 20\n15 25 12\n1 8 43\n30\n10\n",
+        "output": "-1\n"
+      },
+      {
+        "input": "69\n1 2 36\n16 26 26\n24 28 26\n9 22 14\n8 26 21\n27 23 45\n10 21 37\n23 30 25\n3 16 13\n19 15 5\n15 7 47\n2 15 8\n14 22 6\n23 6 48\n29 15 25\n28 8 18\n29 20 14\n23 15 24\n17 4 30\n29 28 31\n16 5 5\n4 8 4\n4 25 8\n3 17 11\n24 21 43\n19 24 18\n7 24 50\n20 9 8\n8 25 13\n4 22 22\n9 21 40\n14 27 45\n15 5 35\n2 27 5\n19 4 39\n9 19 43\n10 15 18\n24 14 4\n27 4 45\n18 10 43\n18 7 41\n8 12 3\n29 16 48\n15 23 23\n12 29 36\n2 14 32\n21 5 28\n30 25 37\n16 13 4\n2 8 15\n22 20 20\n1 30 48\n13 8 30\n19 23 12\n26 19 2\n21 12 34\n30 18 44\n1 9 47\n7 21 28\n25 6 29\n17 8 50\n3 4 20\n25 2 10\n26 15 39\n11 25 50\n6 30 18\n30 11 13\n9 2 43\n10 25 1\n30\n21\n",
+        "output": "-1\n"
+      },
+      {
+        "input": "84\n18 14 35\n11 26 24\n28 26 13\n28 29 48\n6 3 3\n1 8 40\n25 5 9\n4 30 20\n3 8 28\n8 14 29\n30 10 48\n22 11 25\n14 13 3\n26 11 5\n28 30 32\n25 4 16\n6 21 41\n16 10 44\n19 1 46\n10 6 32\n12 9 45\n5 6 39\n24 30 40\n10 21 28\n9 23 7\n7 4 29\n7 14 36\n22 6 49\n14 1 8\n13 29 38\n24 8 8\n26 10 28\n19 15 8\n26 13 35\n10 23 34\n15 25 19\n9 1 20\n15 13 29\n18 20 42\n17 13 23\n13 24 50\n9 4 11\n15 20 47\n17 28 29\n3 6 50\n29 18 34\n14 23 2\n11 13 50\n17 9 7\n26 24 47\n15 18 1\n5 19 33\n19 26 38\n23 13 33\n24 21 24\n12 16 38\n29 16 2\n13 22 48\n7 10 21\n19 2 32\n4 14 43\n30 14 42\n9 22 31\n21 19 50\n11 14 44\n15 14 24\n4 7 2\n27 17 34\n18 3 14\n26 4 38\n10 14 39\n30 5 15\n16 3 40\n9 12 40\n16 19 27\n6 13 23\n17 29 6\n14 28 20\n7 2 10\n7 27 34\n20 5 12\n28 5 44\n25 13 33\n10 16 14\n30\n1\n",
+        "output": "257\n"
+      },
+      {
+        "input": "99\n14 22 17\n12 13 6\n11 25 46\n27 21 20\n15 28 3\n25 18 18\n11 24 50\n27 30 13\n20 23 48\n20 26 29\n21 25 25\n30 7 33\n2 19 30\n24 28 30\n7 17 15\n23 4 11\n12 19 24\n27 19 19\n18 13 3\n14 6 9\n12 27 41\n27 1 45\n28 27 13\n5 22 16\n17 2 1\n23 7 6\n29 16 6\n25 30 44\n13 2 49\n23 27 25\n2 8 24\n8 30 40\n11 19 29\n16 27 19\n24 1 21\n24 13 5\n2 9 28\n24 17 40\n7 9 13\n6 9 49\n21 9 42\n8 16 49\n25 5 17\n13 10 19\n12 2 37\n18 30 9\n26 25 32\n26 30 48\n18 22 43\n17 15 49\n20 16 50\n12 29 2\n10 2 7\n2 25 11\n19 2 34\n28 12 38\n12 3 4\n17 24 4\n20 1 46\n28 6 50\n21 22 34\n2 3 18\n10 16 46\n12 7 1\n1 14 50\n1 11 35\n21 26 35\n18 12 13\n2 5 38\n1 18 31\n27 8 23\n29 4 50\n13 30 20\n23 10 1\n9 12 25\n19 16 39\n30 19 47\n6 24 12\n25 6 49\n26 16 50\n6 27 3\n10 13 21\n20 6 22\n30 15 33\n25 14 13\n7 10 35\n30 1 40\n21 8 35\n3 30 33\n19 25 26\n3 22 10\n17 11 8\n21 13 32\n21 6 28\n10 27 34\n8 28 9\n11 2 34\n7 20 47\n12 8 8\n30\n16\n",
+        "output": "160\n"
+      }
+    ]
+  },
+  {
+    "slug": "swim-in-rising-water",
+    "title": "Swim In Rising Water",
+    "difficulty": "Hard",
+    "description": "grid is an n x n board of distinct heights from 0 to n*n - 1. At time t the water level is t, and you can swim between two neighbouring cells (up, down, left, right) when both heights are at most t. Swimming takes no time. Return the least time to get from the top left cell to the bottom right cell.\n\nInput\n\nthe rows and columns of grid on one line, then one row per line\n\nOutput\n\nthe least time\n\nConstraints\n\n1 <= n <= 50",
+    "samples": 2,
+    "tests": [
+      {
+        "input": "2 2\n0 3\n1 2\n",
+        "output": "2\n"
+      },
+      {
+        "input": "1 1\n0\n",
+        "output": "0\n"
+      },
+      {
+        "input": "2 2\n0 3\n2 1\n",
+        "output": "2\n"
+      },
+      {
+        "input": "3 3\n3 2 6\n4 0 7\n5 1 8\n",
+        "output": "8\n"
+      },
+      {
+        "input": "4 4\n12 5 13 4\n1 0 11 2\n6 9 15 7\n3 8 10 14\n",
+        "output": "14\n"
+      },
+      {
+        "input": "5 5\n14 13 3 18 6\n0 11 22 1 21\n2 8 15 9 16\n23 5 7 12 17\n4 20 24 19 10\n",
+        "output": "17\n"
+      },
+      {
+        "input": "6 6\n5 34 27 20 22 21\n23 11 19 17 35 2\n0 26 4 13 10 31\n28 30 29 1 6 25\n9 33 18 32 24 16\n7 3 14 15 12 8\n",
+        "output": "24\n"
+      },
+      {
+        "input": "7 7\n29 33 18 23 31 48 42\n24 44 38 22 1 25 5\n14 35 36 3 8 32 47\n39 26 16 30 28 0 19\n37 45 41 20 12 2 10\n9 13 4 34 11 15 46\n21 40 6 7 27 17 43\n",
+        "output": "43\n"
+      },
+      {
+        "input": "8 8\n6 15 51 45 38 7 9 8\n54 34 58 44 12 61 49 28\n24 29 17 43 16 25 56 30\n23 11 20 33 21 4 1 5\n36 14 53 0 55 31 50 59\n57 22 19 62 37 10 63 39\n47 32 40 2 27 41 46 60\n13 52 35 26 18 3 48 42\n",
+        "output": "48\n"
+      },
+      {
+        "input": "9 9\n69 48 73 2 70 10 26 20 44\n25 45 76 28 31 34 5 78 36\n63 41 58 56 42 62 53 24 9\n30 27 64 13 3 17 14 54 35\n61 77 7 6 67 21 71 15 39\n12 59 74 49 18 72 40 29 33\n1 16 50 43 4 68 8 57 0\n65 60 52 37 38 47 23 51 75\n46 11 22 32 55 19 66 80 79\n",
+        "output": "79\n"
+      },
+      {
+        "input": "10 10\n94 37 67 34 40 84 89 68 26 92\n2 32 62 99 80 31 82 71 88 9\n18 44 7 77 27 41 90 73 50 74\n17 19 4 63 83 58 38 15 52 6\n76 23 54 87 55 81 51 72 98 49\n24 56 78 13 93 59 43 5 60 39\n3 96 69 85 22 8 0 65 64 21\n28 16 95 12 35 45 33 86 48 14\n47 10 75 30 57 61 79 46 29 97\n70 20 53 11 42 36 66 91 1 25\n",
+        "output": "94\n"
+      },
+      {
+        "input": "2 2\n2 0\n3 1\n",
+        "output": "2\n"
+      }
+    ]
+  },
+  {
+    "slug": "alien-dictionary",
+    "title": "Alien Dictionary",
+    "difficulty": "Hard",
+    "description": "An alien language uses lowercase English letters in an unknown order. Given words sorted by the rules of that language, return the letters in an order that fits. If several orders fit, return the one that is smallest in normal alphabetical order. A word that comes after a longer word starting with it makes the list invalid.\n\nInput\n\nthe length of words on one line, then one string per line\n\nOutput\n\nthe letters as one string, or none if no order fits\n\nConstraints\n\n1 <= words.length <= 100\n1 <= words[i].length <= 50",
+    "samples": 2,
+    "tests": [
+      {
+        "input": "3\nwa\nwb\nab\n",
+        "output": "wab\n"
+      },
+      {
+        "input": "3\nb\na\nb\n",
+        "output": "none\n"
+      },
+      {
+        "input": "1\naac\n",
+        "output": "ac\n"
+      },
+      {
+        "input": "2\nhhh\ngggd\n",
+        "output": "dhg\n"
+      },
+      {
+        "input": "3\nc\ne\nee\n",
+        "output": "ce\n"
+      },
+      {
+        "input": "5\nhhh\nhhg\nhg\nghgg\nggh\n",
+        "output": "hg\n"
+      },
+      {
+        "input": "8\naa\naagg\nag\naga\nagg\nagga\ng\ngaa\n",
+        "output": "ag\n"
+      },
+      {
+        "input": "11\ng\ndgd\ndgg\ndhe\ndb\ndbdh\ne\nede\nh\nhdeb\nb\n",
+        "output": "none\n"
+      },
+      {
+        "input": "26\na\naad\nade\naded\naee\nd\nda\ndffd\ndce\nde\ndea\nff\nfedc\nfecd\nc\nca\ncd\ncca\nccfe\nce\ne\nea\neaa\neaf\necf\nee\n",
+        "output": "adfce\n"
+      },
+      {
+        "input": "16\ne\nee\neee\neeee\nea\neaa\neaae\na\nae\naee\naeee\naeae\naae\naaee\naaea\naaa\n",
+        "output": "ea\n"
+      },
+      {
+        "input": "26\nd\ndddb\ndeh\ndbdc\ned\nedb\nee\needb\nebe\nebbb\nebc\nebhd\nbe\nbed\nbcde\nc\ncbhe\nccdb\nccc\nchb\nchh\nhd\nhebc\nhdcd\nhbd\nhheb\n",
+        "output": "none\n"
+      },
+      {
+        "input": "18\nadaa\naa\naada\nad\na\nadad\nadd\nd\nda\ndaaa\ndaad\ndad\ndada\ndadd\ndd\ndda\nddaa\nddd\n",
+        "output": "none\n"
+      }
+    ]
+  },
+  {
+    "slug": "cheapest-flights-within-k-stops",
+    "title": "Cheapest Flights Within K Stops",
+    "difficulty": "Medium",
+    "description": "There are n cities numbered from 0. Each entry a b p of flights is a flight from a to b that costs p. Return the cheapest price from src to dst with at most k stops in between, or -1 if there is none.\n\nInput\n\nn on one line\nthe length of flights on one line, then one entry per line\nsrc on one line\ndst on one line\nk on one line\n\nOutput\n\nthe price or -1\n\nConstraints\n\n2 <= n <= 100\n1 <= flights.length <= 5000\n0 <= k < 100\nsrc != dst",
+    "samples": 2,
+    "tests": [
+      {
+        "input": "3\n3\n0 1 5\n1 2 5\n0 2 20\n0\n2\n1\n",
+        "output": "10\n"
+      },
+      {
+        "input": "2\n1\n1 0 3\n0\n1\n0\n",
+        "output": "-1\n"
+      },
+      {
+        "input": "2\n2\n1 0 77\n0 1 81\n0\n1\n3\n",
+        "output": "81\n"
+      },
+      {
+        "input": "2\n1\n0 1 8\n0\n1\n3\n",
+        "output": "8\n"
+      },
+      {
+        "input": "3\n3\n0 1 42\n2 1 59\n2 0 76\n1\n0\n3\n",
+        "output": "-1\n"
+      },
+      {
+        "input": "5\n7\n4 1 45\n4 0 80\n1 3 11\n3 1 11\n0 4 28\n1 0 32\n2 0 32\n2\n1\n1\n",
+        "output": "-1\n"
+      },
+      {
+        "input": "8\n12\n4 6 28\n1 5 81\n0 4 30\n6 3 46\n0 6 76\n5 6 89\n1 7 86\n6 1 40\n6 2 89\n7 4 46\n4 0 18\n3 5 19\n5\n3\n3\n",
+        "output": "135\n"
+      },
+      {
+        "input": "15\n44\n1 12 62\n6 4 16\n0 4 26\n4 3 9\n2 13 19\n9 14 66\n5 12 9\n9 13 74\n6 0 84\n10 9 35\n8 2 47\n5 4 27\n4 5 12\n9 5 65\n0 12 70\n11 10 3\n3 5 3\n7 9 47\n14 10 5\n7 11 49\n10 12 64\n6 9 52\n6 1 68\n1 9 86\n6 12 77\n3 10 87\n3 8 21\n7 1 63\n7 10 56\n0 13 35\n9 3 24\n6 10 27\n3 4 80\n8 3 71\n7 12 58\n9 10 83\n7 0 14\n11 4 20\n1 3 34\n3 12 41\n4 0 71\n13 11 4\n7 6 71\n5 10 79\n5\n9\n2\n",
+        "output": "114\n"
+      },
+      {
+        "input": "20\n47\n5 19 55\n4 7 75\n10 12 23\n9 6 39\n15 7 40\n5 18 37\n6 4 41\n17 12 25\n9 2 56\n3 11 56\n13 0 17\n1 0 11\n0 18 18\n5 16 37\n17 8 86\n15 16 54\n1 16 50\n3 4 57\n14 12 9\n19 3 68\n11 4 15\n12 17 52\n6 7 61\n2 7 28\n2 11 19\n14 2 90\n2 14 12\n17 3 73\n6 11 90\n19 11 12\n7 6 54\n13 17 42\n8 17 76\n12 0 26\n4 3 24\n18 11 18\n7 0 67\n3 13 19\n13 6 38\n13 14 57\n18 1 79\n11 3 22\n13 18 37\n19 15 38\n18 14 51\n2 13 32\n1 8 17\n3\n17\n2\n",
+        "output": "61\n"
+      },
+      {
+        "input": "20\n29\n18 3 67\n17 16 76\n6 4 42\n10 8 86\n0 3 55\n12 14 4\n8 0 38\n3 8 87\n15 11 46\n10 3 88\n18 10 35\n11 3 46\n2 14 88\n5 6 24\n5 0 48\n18 1 65\n17 19 31\n18 19 56\n15 17 10\n12 8 37\n14 15 41\n3 9 38\n0 19 3\n4 9 52\n1 17 65\n15 18 60\n0 15 5\n0 4 36\n9 18 62\n14\n17\n3\n",
+        "output": "51\n"
+      },
+      {
+        "input": "20\n25\n4 18 33\n9 6 3\n17 0 64\n12 3 41\n5 13 69\n0 13 8\n9 0 11\n15 14 82\n14 18 4\n14 8 3\n1 3 82\n12 5 90\n14 2 61\n7 16 53\n19 5 89\n7 14 15\n0 2 83\n15 8 9\n14 13 51\n11 15 58\n0 15 34\n11 3 67\n2 5 30\n12 19 83\n10 5 71\n6\n14\n0\n",
+        "output": "-1\n"
+      },
+      {
+        "input": "20\n58\n0 15 78\n5 11 89\n0 8 53\n15 11 51\n11 5 41\n1 3 61\n17 6 77\n19 18 15\n10 12 55\n1 19 63\n0 19 54\n19 4 6\n19 13 10\n17 3 15\n12 0 46\n8 16 78\n0 16 40\n18 0 27\n11 15 8\n11 14 6\n4 0 27\n0 10 20\n13 16 18\n8 7 22\n12 4 8\n6 9 26\n7 16 79\n14 18 72\n1 10 20\n6 0 27\n9 10 27\n3 15 50\n10 0 85\n18 13 89\n18 16 88\n4 8 58\n10 16 65\n18 9 81\n3 0 6\n19 0 14\n4 14 23\n5 3 26\n16 1 25\n10 1 61\n2 6 12\n6 13 78\n1 18 25\n15 9 3\n6 14 62\n16 4 38\n1 17 88\n12 9 39\n12 14 73\n11 6 30\n17 2 76\n15 12 15\n14 19 20\n11 4 27\n11\n10\n3\n",
+        "output": "38\n"
+      }
+    ]
+  },
+  {
     "slug": "contains-duplicate",
     "title": "Contains Duplicate",
     "difficulty": "Easy",
@@ -2406,6 +2748,442 @@
     ]
   },
   {
+    "slug": "subsets",
+    "title": "Subsets",
+    "difficulty": "Medium",
+    "description": "Given an array nums of distinct integers, return all of its non-empty subsets.\n\nInput\n\nthe length of nums on one line, then its values on the next line\n\nOutput\n\none subset per line, each in increasing order, subsets sorted\n\nConstraints\n\n1 <= nums.length <= 6\n-10 <= nums[i] <= 10",
+    "samples": 2,
+    "tests": [
+      {
+        "input": "3\n4 1 7\n",
+        "output": "1\n1 4\n1 4 7\n1 7\n4\n4 7\n7\n"
+      },
+      {
+        "input": "1\n0\n",
+        "output": "0\n"
+      },
+      {
+        "input": "1\n8\n",
+        "output": "8\n"
+      },
+      {
+        "input": "1\n2\n",
+        "output": "2\n"
+      },
+      {
+        "input": "2\n-2 4\n",
+        "output": "-2\n-2 4\n4\n"
+      },
+      {
+        "input": "1\n-3\n",
+        "output": "-3\n"
+      },
+      {
+        "input": "3\n-10 -4 6\n",
+        "output": "-10\n-10 -4\n-10 -4 6\n-10 6\n-4\n-4 6\n6\n"
+      },
+      {
+        "input": "6\n-9 -6 9 7 -2 -1\n",
+        "output": "-9\n-9 -6\n-9 -6 -2\n-9 -6 -2 -1\n-9 -6 -2 -1 7\n-9 -6 -2 -1 7 9\n-9 -6 -2 -1 9\n-9 -6 -2 7\n-9 -6 -2 7 9\n-9 -6 -2 9\n-9 -6 -1\n-9 -6 -1 7\n-9 -6 -1 7 9\n-9 -6 -1 9\n-9 -6 7\n-9 -6 7 9\n-9 -6 9\n-9 -2\n-9 -2 -1\n-9 -2 -1 7\n-9 -2 -1 7 9\n-9 -2 -1 9\n-9 -2 7\n-9 -2 7 9\n-9 -2 9\n-9 -1\n-9 -1 7\n-9 -1 7 9\n-9 -1 9\n-9 7\n-9 7 9\n-9 9\n-6\n-6 -2\n-6 -2 -1\n-6 -2 -1 7\n-6 -2 -1 7 9\n-6 -2 -1 9\n-6 -2 7\n-6 -2 7 9\n-6 -2 9\n-6 -1\n-6 -1 7\n-6 -1 7 9\n-6 -1 9\n-6 7\n-6 7 9\n-6 9\n-2\n-2 -1\n-2 -1 7\n-2 -1 7 9\n-2 -1 9\n-2 7\n-2 7 9\n-2 9\n-1\n-1 7\n-1 7 9\n-1 9\n7\n7 9\n9\n"
+      },
+      {
+        "input": "6\n-7 -5 2 -8 8 5\n",
+        "output": "-8\n-8 -7\n-8 -7 -5\n-8 -7 -5 2\n-8 -7 -5 2 5\n-8 -7 -5 2 5 8\n-8 -7 -5 2 8\n-8 -7 -5 5\n-8 -7 -5 5 8\n-8 -7 -5 8\n-8 -7 2\n-8 -7 2 5\n-8 -7 2 5 8\n-8 -7 2 8\n-8 -7 5\n-8 -7 5 8\n-8 -7 8\n-8 -5\n-8 -5 2\n-8 -5 2 5\n-8 -5 2 5 8\n-8 -5 2 8\n-8 -5 5\n-8 -5 5 8\n-8 -5 8\n-8 2\n-8 2 5\n-8 2 5 8\n-8 2 8\n-8 5\n-8 5 8\n-8 8\n-7\n-7 -5\n-7 -5 2\n-7 -5 2 5\n-7 -5 2 5 8\n-7 -5 2 8\n-7 -5 5\n-7 -5 5 8\n-7 -5 8\n-7 2\n-7 2 5\n-7 2 5 8\n-7 2 8\n-7 5\n-7 5 8\n-7 8\n-5\n-5 2\n-5 2 5\n-5 2 5 8\n-5 2 8\n-5 5\n-5 5 8\n-5 8\n2\n2 5\n2 5 8\n2 8\n5\n5 8\n8\n"
+      },
+      {
+        "input": "1\n-7\n",
+        "output": "-7\n"
+      },
+      {
+        "input": "4\n-3 2 5 -1\n",
+        "output": "-3\n-3 -1\n-3 -1 2\n-3 -1 2 5\n-3 -1 5\n-3 2\n-3 2 5\n-3 5\n-1\n-1 2\n-1 2 5\n-1 5\n2\n2 5\n5\n"
+      },
+      {
+        "input": "3\n10 3 -9\n",
+        "output": "-9\n-9 3\n-9 3 10\n-9 10\n3\n3 10\n10\n"
+      }
+    ]
+  },
+  {
+    "slug": "combination-sum",
+    "title": "Combination Sum",
+    "difficulty": "Medium",
+    "description": "Given an array nums of distinct integers and an integer target, return all combinations of nums that add up to target. The same number may be used any number of times.\n\nInput\n\nthe length of nums on one line, then its values on the next line\ntarget on one line\n\nOutput\n\none combination per line, each in non-decreasing order, combinations sorted, or none\n\nConstraints\n\n1 <= nums.length <= 20\n2 <= nums[i] <= 40\n1 <= target <= 40",
+    "samples": 2,
+    "tests": [
+      {
+        "input": "3\n2 5 3\n8\n",
+        "output": "2 2 2 2\n2 3 3\n3 5\n"
+      },
+      {
+        "input": "1\n4\n6\n",
+        "output": "none\n"
+      },
+      {
+        "input": "1\n14\n6\n",
+        "output": "none\n"
+      },
+      {
+        "input": "2\n11 12\n10\n",
+        "output": "none\n"
+      },
+      {
+        "input": "1\n17\n7\n",
+        "output": "none\n"
+      },
+      {
+        "input": "2\n3 7\n4\n",
+        "output": "none\n"
+      },
+      {
+        "input": "4\n5 15 2 12\n10\n",
+        "output": "2 2 2 2 2\n5 5\n"
+      },
+      {
+        "input": "4\n2 13 5 11\n10\n",
+        "output": "2 2 2 2 2\n5 5\n"
+      },
+      {
+        "input": "2\n18 3\n8\n",
+        "output": "none\n"
+      },
+      {
+        "input": "4\n3 14 7 9\n21\n",
+        "output": "3 3 3 3 3 3 3\n3 3 3 3 9\n3 9 9\n7 7 7\n7 14\n"
+      },
+      {
+        "input": "1\n2\n8\n",
+        "output": "2 2 2 2\n"
+      },
+      {
+        "input": "5\n12 7 13 19 6\n12\n",
+        "output": "6 6\n12\n"
+      }
+    ]
+  },
+  {
+    "slug": "permutations",
+    "title": "Permutations",
+    "difficulty": "Medium",
+    "description": "Given an array nums of distinct integers, return all of its permutations.\n\nInput\n\nthe length of nums on one line, then its values on the next line\n\nOutput\n\none permutation per line, sorted\n\nConstraints\n\n1 <= nums.length <= 5\n-10 <= nums[i] <= 10",
+    "samples": 2,
+    "tests": [
+      {
+        "input": "3\n2 5 1\n",
+        "output": "1 2 5\n1 5 2\n2 1 5\n2 5 1\n5 1 2\n5 2 1\n"
+      },
+      {
+        "input": "1\n8\n",
+        "output": "8\n"
+      },
+      {
+        "input": "1\n7\n",
+        "output": "7\n"
+      },
+      {
+        "input": "2\n-9 -1\n",
+        "output": "-9 -1\n-1 -9\n"
+      },
+      {
+        "input": "2\n8 9\n",
+        "output": "8 9\n9 8\n"
+      },
+      {
+        "input": "4\n-3 0 -2 -10\n",
+        "output": "-10 -3 -2 0\n-10 -3 0 -2\n-10 -2 -3 0\n-10 -2 0 -3\n-10 0 -3 -2\n-10 0 -2 -3\n-3 -10 -2 0\n-3 -10 0 -2\n-3 -2 -10 0\n-3 -2 0 -10\n-3 0 -10 -2\n-3 0 -2 -10\n-2 -10 -3 0\n-2 -10 0 -3\n-2 -3 -10 0\n-2 -3 0 -10\n-2 0 -10 -3\n-2 0 -3 -10\n0 -10 -3 -2\n0 -10 -2 -3\n0 -3 -10 -2\n0 -3 -2 -10\n0 -2 -10 -3\n0 -2 -3 -10\n"
+      },
+      {
+        "input": "4\n-1 2 -5 -9\n",
+        "output": "-9 -5 -1 2\n-9 -5 2 -1\n-9 -1 -5 2\n-9 -1 2 -5\n-9 2 -5 -1\n-9 2 -1 -5\n-5 -9 -1 2\n-5 -9 2 -1\n-5 -1 -9 2\n-5 -1 2 -9\n-5 2 -9 -1\n-5 2 -1 -9\n-1 -9 -5 2\n-1 -9 2 -5\n-1 -5 -9 2\n-1 -5 2 -9\n-1 2 -9 -5\n-1 2 -5 -9\n2 -9 -5 -1\n2 -9 -1 -5\n2 -5 -9 -1\n2 -5 -1 -9\n2 -1 -9 -5\n2 -1 -5 -9\n"
+      },
+      {
+        "input": "2\n-2 2\n",
+        "output": "-2 2\n2 -2\n"
+      },
+      {
+        "input": "1\n-4\n",
+        "output": "-4\n"
+      },
+      {
+        "input": "4\n-3 8 -6 -8\n",
+        "output": "-8 -6 -3 8\n-8 -6 8 -3\n-8 -3 -6 8\n-8 -3 8 -6\n-8 8 -6 -3\n-8 8 -3 -6\n-6 -8 -3 8\n-6 -8 8 -3\n-6 -3 -8 8\n-6 -3 8 -8\n-6 8 -8 -3\n-6 8 -3 -8\n-3 -8 -6 8\n-3 -8 8 -6\n-3 -6 -8 8\n-3 -6 8 -8\n-3 8 -8 -6\n-3 8 -6 -8\n8 -8 -6 -3\n8 -8 -3 -6\n8 -6 -8 -3\n8 -6 -3 -8\n8 -3 -8 -6\n8 -3 -6 -8\n"
+      },
+      {
+        "input": "1\n0\n",
+        "output": "0\n"
+      },
+      {
+        "input": "3\n-6 0 8\n",
+        "output": "-6 0 8\n-6 8 0\n0 -6 8\n0 8 -6\n8 -6 0\n8 0 -6\n"
+      }
+    ]
+  },
+  {
+    "slug": "subsets-ii",
+    "title": "Subsets II",
+    "difficulty": "Medium",
+    "description": "Given an integer array nums that may contain duplicates, return all of its distinct non-empty subsets.\n\nInput\n\nthe length of nums on one line, then its values on the next line\n\nOutput\n\none subset per line, each in non-decreasing order, subsets sorted\n\nConstraints\n\n1 <= nums.length <= 6\n-10 <= nums[i] <= 10",
+    "samples": 2,
+    "tests": [
+      {
+        "input": "3\n3 1 3\n",
+        "output": "1\n1 3\n1 3 3\n3\n3 3\n"
+      },
+      {
+        "input": "1\n5\n",
+        "output": "5\n"
+      },
+      {
+        "input": "1\n1\n",
+        "output": "1\n"
+      },
+      {
+        "input": "2\n3 -2\n",
+        "output": "-2\n-2 3\n3\n"
+      },
+      {
+        "input": "2\n3 -1\n",
+        "output": "-1\n-1 3\n3\n"
+      },
+      {
+        "input": "4\n-1 1 -1 -1\n",
+        "output": "-1\n-1 -1\n-1 -1 -1\n-1 -1 -1 1\n-1 -1 1\n-1 1\n1\n"
+      },
+      {
+        "input": "5\n-1 0 -2 2 2\n",
+        "output": "-2\n-2 -1\n-2 -1 0\n-2 -1 0 2\n-2 -1 0 2 2\n-2 -1 2\n-2 -1 2 2\n-2 0\n-2 0 2\n-2 0 2 2\n-2 2\n-2 2 2\n-1\n-1 0\n-1 0 2\n-1 0 2 2\n-1 2\n-1 2 2\n0\n0 2\n0 2 2\n2\n2 2\n"
+      },
+      {
+        "input": "3\n2 2 -2\n",
+        "output": "-2\n-2 2\n-2 2 2\n2\n2 2\n"
+      },
+      {
+        "input": "4\n3 3 3 3\n",
+        "output": "3\n3 3\n3 3 3\n3 3 3 3\n"
+      },
+      {
+        "input": "4\n1 2 0 -2\n",
+        "output": "-2\n-2 0\n-2 0 1\n-2 0 1 2\n-2 0 2\n-2 1\n-2 1 2\n-2 2\n0\n0 1\n0 1 2\n0 2\n1\n1 2\n2\n"
+      },
+      {
+        "input": "4\n3 -2 -1 0\n",
+        "output": "-2\n-2 -1\n-2 -1 0\n-2 -1 0 3\n-2 -1 3\n-2 0\n-2 0 3\n-2 3\n-1\n-1 0\n-1 0 3\n-1 3\n0\n0 3\n3\n"
+      },
+      {
+        "input": "6\n2 -1 3 -1 -2 0\n",
+        "output": "-2\n-2 -1\n-2 -1 -1\n-2 -1 -1 0\n-2 -1 -1 0 2\n-2 -1 -1 0 2 3\n-2 -1 -1 0 3\n-2 -1 -1 2\n-2 -1 -1 2 3\n-2 -1 -1 3\n-2 -1 0\n-2 -1 0 2\n-2 -1 0 2 3\n-2 -1 0 3\n-2 -1 2\n-2 -1 2 3\n-2 -1 3\n-2 0\n-2 0 2\n-2 0 2 3\n-2 0 3\n-2 2\n-2 2 3\n-2 3\n-1\n-1 -1\n-1 -1 0\n-1 -1 0 2\n-1 -1 0 2 3\n-1 -1 0 3\n-1 -1 2\n-1 -1 2 3\n-1 -1 3\n-1 0\n-1 0 2\n-1 0 2 3\n-1 0 3\n-1 2\n-1 2 3\n-1 3\n0\n0 2\n0 2 3\n0 3\n2\n2 3\n3\n"
+      }
+    ]
+  },
+  {
+    "slug": "combination-sum-ii",
+    "title": "Combination Sum II",
+    "difficulty": "Medium",
+    "description": "Given an array candidates and an integer target, return all distinct combinations that add up to target. Each element may be used at most once, but the array can contain duplicates.\n\nInput\n\nthe length of candidates on one line, then its values on the next line\ntarget on one line\n\nOutput\n\none combination per line, each in non-decreasing order, combinations sorted, or none\n\nConstraints\n\n1 <= candidates.length <= 12\n1 <= candidates[i] <= 50\n1 <= target <= 30",
+    "samples": 2,
+    "tests": [
+      {
+        "input": "5\n4 1 3 1 2\n5\n",
+        "output": "1 1 3\n1 4\n2 3\n"
+      },
+      {
+        "input": "1\n6\n2\n",
+        "output": "none\n"
+      },
+      {
+        "input": "2\n1 2\n7\n",
+        "output": "none\n"
+      },
+      {
+        "input": "3\n4 7 2\n7\n",
+        "output": "7\n"
+      },
+      {
+        "input": "4\n8 4 5 2\n3\n",
+        "output": "none\n"
+      },
+      {
+        "input": "3\n9 5 2\n6\n",
+        "output": "none\n"
+      },
+      {
+        "input": "2\n9 2\n2\n",
+        "output": "2\n"
+      },
+      {
+        "input": "7\n5 3 4 1 4 4 2\n8\n",
+        "output": "1 2 5\n1 3 4\n3 5\n4 4\n"
+      },
+      {
+        "input": "2\n4 2\n12\n",
+        "output": "none\n"
+      },
+      {
+        "input": "3\n8 7 2\n14\n",
+        "output": "none\n"
+      },
+      {
+        "input": "2\n3 2\n4\n",
+        "output": "none\n"
+      },
+      {
+        "input": "9\n4 9 1 8 7 7 8 1 2\n2\n",
+        "output": "1 1\n2\n"
+      }
+    ]
+  },
+  {
+    "slug": "palindrome-partitioning",
+    "title": "Palindrome Partitioning",
+    "difficulty": "Medium",
+    "description": "Given a string s, split it into pieces so that every piece is a palindrome. Return all the ways to do it.\n\nInput\n\ns on one line\n\nOutput\n\none split per line with the pieces separated by spaces, splits sorted as lists of strings\n\nConstraints\n\n1 <= s.length <= 9\ns contains only lowercase English letters.",
+    "samples": 2,
+    "tests": [
+      {
+        "input": "noon\n",
+        "output": "n o o n\nn oo n\nnoon\n"
+      },
+      {
+        "input": "ab\n",
+        "output": "a b\n"
+      },
+      {
+        "input": "ac\n",
+        "output": "a c\n"
+      },
+      {
+        "input": "aa\n",
+        "output": "a a\naa\n"
+      },
+      {
+        "input": "bca\n",
+        "output": "b c a\n"
+      },
+      {
+        "input": "bbaaa\n",
+        "output": "b b a a a\nb b a aa\nb b aa a\nb b aaa\nbb a a a\nbb a aa\nbb aa a\nbb aaa\n"
+      },
+      {
+        "input": "abccb\n",
+        "output": "a b c c b\na b cc b\na bccb\n"
+      },
+      {
+        "input": "abba\n",
+        "output": "a b b a\na bb a\nabba\n"
+      },
+      {
+        "input": "bbbb\n",
+        "output": "b b b b\nb b bb\nb bb b\nb bbb\nbb b b\nbb bb\nbbb b\nbbbb\n"
+      },
+      {
+        "input": "abbabba\n",
+        "output": "a b b a b b a\na b b a bb a\na b b abba\na b bab b a\na bb a b b a\na bb a bb a\na bb abba\na bbabb a\nabba b b a\nabba bb a\nabbabba\n"
+      },
+      {
+        "input": "abbcccb\n",
+        "output": "a b b c c c b\na b b c cc b\na b b cc c b\na b b ccc b\na b bcccb\na bb c c c b\na bb c cc b\na bb cc c b\na bb ccc b\n"
+      },
+      {
+        "input": "baaaab\n",
+        "output": "b a a a a b\nb a a aa b\nb a aa a b\nb a aaa b\nb aa a a b\nb aa aa b\nb aaa a b\nb aaaa b\nbaaaab\n"
+      }
+    ]
+  },
+  {
+    "slug": "letter-combinations-of-a-phone-number",
+    "title": "Letter Combinations of a Phone Number",
+    "difficulty": "Medium",
+    "description": "Given a string of digits from 2 to 9, return all letter combinations it could stand for on a phone keypad: 2 abc, 3 def, 4 ghi, 5 jkl, 6 mno, 7 pqrs, 8 tuv, 9 wxyz.\n\nInput\n\ndigits on one line\n\nOutput\n\none combination per line, sorted\n\nConstraints\n\n1 <= digits.length <= 4",
+    "samples": 2,
+    "tests": [
+      {
+        "input": "34\n",
+        "output": "dg\ndh\ndi\neg\neh\nei\nfg\nfh\nfi\n"
+      },
+      {
+        "input": "8\n",
+        "output": "t\nu\nv\n"
+      },
+      {
+        "input": "269\n",
+        "output": "amw\namx\namy\namz\nanw\nanx\nany\nanz\naow\naox\naoy\naoz\nbmw\nbmx\nbmy\nbmz\nbnw\nbnx\nbny\nbnz\nbow\nbox\nboy\nboz\ncmw\ncmx\ncmy\ncmz\ncnw\ncnx\ncny\ncnz\ncow\ncox\ncoy\ncoz\n"
+      },
+      {
+        "input": "69\n",
+        "output": "mw\nmx\nmy\nmz\nnw\nnx\nny\nnz\now\nox\noy\noz\n"
+      },
+      {
+        "input": "245\n",
+        "output": "agj\nagk\nagl\nahj\nahk\nahl\naij\naik\nail\nbgj\nbgk\nbgl\nbhj\nbhk\nbhl\nbij\nbik\nbil\ncgj\ncgk\ncgl\nchj\nchk\nchl\ncij\ncik\ncil\n"
+      },
+      {
+        "input": "9\n",
+        "output": "w\nx\ny\nz\n"
+      },
+      {
+        "input": "44\n",
+        "output": "gg\ngh\ngi\nhg\nhh\nhi\nig\nih\nii\n"
+      },
+      {
+        "input": "7599\n",
+        "output": "pjww\npjwx\npjwy\npjwz\npjxw\npjxx\npjxy\npjxz\npjyw\npjyx\npjyy\npjyz\npjzw\npjzx\npjzy\npjzz\npkww\npkwx\npkwy\npkwz\npkxw\npkxx\npkxy\npkxz\npkyw\npkyx\npkyy\npkyz\npkzw\npkzx\npkzy\npkzz\nplww\nplwx\nplwy\nplwz\nplxw\nplxx\nplxy\nplxz\nplyw\nplyx\nplyy\nplyz\nplzw\nplzx\nplzy\nplzz\nqjww\nqjwx\nqjwy\nqjwz\nqjxw\nqjxx\nqjxy\nqjxz\nqjyw\nqjyx\nqjyy\nqjyz\nqjzw\nqjzx\nqjzy\nqjzz\nqkww\nqkwx\nqkwy\nqkwz\nqkxw\nqkxx\nqkxy\nqkxz\nqkyw\nqkyx\nqkyy\nqkyz\nqkzw\nqkzx\nqkzy\nqkzz\nqlww\nqlwx\nqlwy\nqlwz\nqlxw\nqlxx\nqlxy\nqlxz\nqlyw\nqlyx\nqlyy\nqlyz\nqlzw\nqlzx\nqlzy\nqlzz\nrjww\nrjwx\nrjwy\nrjwz\nrjxw\nrjxx\nrjxy\nrjxz\nrjyw\nrjyx\nrjyy\nrjyz\nrjzw\nrjzx\nrjzy\nrjzz\nrkww\nrkwx\nrkwy\nrkwz\nrkxw\nrkxx\nrkxy\nrkxz\nrkyw\nrkyx\nrkyy\nrkyz\nrkzw\nrkzx\nrkzy\nrkzz\nrlww\nrlwx\nrlwy\nrlwz\nrlxw\nrlxx\nrlxy\nrlxz\nrlyw\nrlyx\nrlyy\nrlyz\nrlzw\nrlzx\nrlzy\nrlzz\nsjww\nsjwx\nsjwy\nsjwz\nsjxw\nsjxx\nsjxy\nsjxz\nsjyw\nsjyx\nsjyy\nsjyz\nsjzw\nsjzx\nsjzy\nsjzz\nskww\nskwx\nskwy\nskwz\nskxw\nskxx\nskxy\nskxz\nskyw\nskyx\nskyy\nskyz\nskzw\nskzx\nskzy\nskzz\nslww\nslwx\nslwy\nslwz\nslxw\nslxx\nslxy\nslxz\nslyw\nslyx\nslyy\nslyz\nslzw\nslzx\nslzy\nslzz\n"
+      },
+      {
+        "input": "85\n",
+        "output": "tj\ntk\ntl\nuj\nuk\nul\nvj\nvk\nvl\n"
+      },
+      {
+        "input": "92\n",
+        "output": "wa\nwb\nwc\nxa\nxb\nxc\nya\nyb\nyc\nza\nzb\nzc\n"
+      },
+      {
+        "input": "7482\n",
+        "output": "pgta\npgtb\npgtc\npgua\npgub\npguc\npgva\npgvb\npgvc\nphta\nphtb\nphtc\nphua\nphub\nphuc\nphva\nphvb\nphvc\npita\npitb\npitc\npiua\npiub\npiuc\npiva\npivb\npivc\nqgta\nqgtb\nqgtc\nqgua\nqgub\nqguc\nqgva\nqgvb\nqgvc\nqhta\nqhtb\nqhtc\nqhua\nqhub\nqhuc\nqhva\nqhvb\nqhvc\nqita\nqitb\nqitc\nqiua\nqiub\nqiuc\nqiva\nqivb\nqivc\nrgta\nrgtb\nrgtc\nrgua\nrgub\nrguc\nrgva\nrgvb\nrgvc\nrhta\nrhtb\nrhtc\nrhua\nrhub\nrhuc\nrhva\nrhvb\nrhvc\nrita\nritb\nritc\nriua\nriub\nriuc\nriva\nrivb\nrivc\nsgta\nsgtb\nsgtc\nsgua\nsgub\nsguc\nsgva\nsgvb\nsgvc\nshta\nshtb\nshtc\nshua\nshub\nshuc\nshva\nshvb\nshvc\nsita\nsitb\nsitc\nsiua\nsiub\nsiuc\nsiva\nsivb\nsivc\n"
+      },
+      {
+        "input": "522\n",
+        "output": "jaa\njab\njac\njba\njbb\njbc\njca\njcb\njcc\nkaa\nkab\nkac\nkba\nkbb\nkbc\nkca\nkcb\nkcc\nlaa\nlab\nlac\nlba\nlbb\nlbc\nlca\nlcb\nlcc\n"
+      }
+    ]
+  },
+  {
+    "slug": "n-queens",
+    "title": "N Queens",
+    "difficulty": "Hard",
+    "description": "Place n queens on an n x n board so that no two share a row, column or diagonal. Return all solutions. Write a solution as n numbers, where the ith number is the column (from 0) of the queen in row i.\n\nInput\n\nn on one line\n\nOutput\n\none solution per line, sorted, or none\n\nConstraints\n\n1 <= n <= 7",
+    "samples": 2,
+    "tests": [
+      {
+        "input": "4\n",
+        "output": "1 3 0 2\n2 0 3 1\n"
+      },
+      {
+        "input": "1\n",
+        "output": "0\n"
+      },
+      {
+        "input": "7\n",
+        "output": "0 2 4 6 1 3 5\n0 3 6 2 5 1 4\n0 4 1 5 2 6 3\n0 5 3 1 6 4 2\n1 3 0 6 4 2 5\n1 3 5 0 2 4 6\n1 4 0 3 6 2 5\n1 4 2 0 6 3 5\n1 4 6 3 0 2 5\n1 5 2 6 3 0 4\n1 6 4 2 0 5 3\n2 0 5 1 4 6 3\n2 0 5 3 1 6 4\n2 4 6 1 3 5 0\n2 5 1 4 0 3 6\n2 6 1 3 5 0 4\n2 6 3 0 4 1 5\n3 0 2 5 1 6 4\n3 0 4 1 5 2 6\n3 1 6 4 2 0 5\n3 5 0 2 4 6 1\n3 6 2 5 1 4 0\n3 6 4 1 5 0 2\n4 0 3 6 2 5 1\n4 0 5 3 1 6 2\n4 1 5 2 6 3 0\n4 2 0 5 3 1 6\n4 6 1 3 5 0 2\n4 6 1 5 2 0 3\n5 0 2 4 6 1 3\n5 1 4 0 3 6 2\n5 2 0 3 6 4 1\n5 2 4 6 0 3 1\n5 2 6 3 0 4 1\n5 3 1 6 4 2 0\n5 3 6 0 2 4 1\n6 1 3 5 0 2 4\n6 2 5 1 4 0 3\n6 3 0 4 1 5 2\n6 4 2 0 5 3 1\n"
+      },
+      {
+        "input": "6\n",
+        "output": "1 3 5 0 2 4\n2 5 1 4 0 3\n3 0 4 1 5 2\n4 2 0 5 3 1\n"
+      },
+      {
+        "input": "5\n",
+        "output": "0 2 4 1 3\n0 3 1 4 2\n1 3 0 2 4\n1 4 2 0 3\n2 0 3 1 4\n2 4 1 3 0\n3 0 2 4 1\n3 1 4 2 0\n4 1 3 0 2\n4 2 0 3 1\n"
+      },
+      {
+        "input": "2\n",
+        "output": "none\n"
+      },
+      {
+        "input": "3\n",
+        "output": "none\n"
+      }
+    ]
+  },
+  {
     "slug": "binary-search",
     "title": "Binary Search",
     "difficulty": "Easy",
@@ -2801,6 +3579,690 @@
       {
         "input": "120\n-200 -199 -195 -185 -171 -170 -162 -160 -157 -149 -148 -136 -132 -130 -130 -129 -128 -127 -125 -125 -124 -118 -118 -117 -116 -111 -111 -110 -104 -102 -97 -97 -95 -94 -94 -88 -81 -76 -74 -74 -74 -73 -67 -65 -57 -55 -46 -37 -30 -27 -25 -18 -12 -3 1 8 9 9 15 16 18 18 27 33 35 41 43 46 46 48 48 52 53 63 64 67 67 70 71 73 73 73 78 85 92 93 95 99 102 103 105 106 115 121 123 135 135 141 142 146 149 149 154 156 158 158 158 160 162 163 164 167 175 177 183 185 188 189 193 197\n3\n60 77 176\n",
         "output": "18.0\n"
+      }
+    ]
+  },
+  {
+    "slug": "number-of-islands",
+    "title": "Number of Islands",
+    "difficulty": "Medium",
+    "description": "Given a grid where 1 is land and 0 is water, return the number of islands. An island is a group of land cells connected horizontally or vertically.\n\nInput\n\nthe rows and columns of grid on one line, then one row per line\n\nOutput\n\nthe number of islands\n\nConstraints\n\n1 <= rows, columns <= 100",
+    "samples": 2,
+    "tests": [
+      {
+        "input": "3 3\n1 1 0\n0 0 1\n1 0 1\n",
+        "output": "3\n"
+      },
+      {
+        "input": "1 1\n0\n",
+        "output": "0\n"
+      },
+      {
+        "input": "1 1\n1\n",
+        "output": "1\n"
+      },
+      {
+        "input": "3 2\n0 1\n1 1\n1 1\n",
+        "output": "1\n"
+      },
+      {
+        "input": "3 3\n1 1 1\n0 0 0\n1 0 1\n",
+        "output": "3\n"
+      },
+      {
+        "input": "2 1\n0\n1\n",
+        "output": "1\n"
+      },
+      {
+        "input": "2 3\n1 0 0\n1 0 0\n",
+        "output": "1\n"
+      },
+      {
+        "input": "2 2\n0 0\n0 0\n",
+        "output": "0\n"
+      },
+      {
+        "input": "5 3\n1 0 0\n0 0 1\n1 1 0\n0 1 0\n1 0 0\n",
+        "output": "4\n"
+      },
+      {
+        "input": "7 4\n0 0 1 0\n1 0 1 1\n1 1 1 1\n1 0 1 1\n1 0 1 0\n1 1 1 1\n0 0 1 0\n",
+        "output": "1\n"
+      },
+      {
+        "input": "2 4\n1 0 0 1\n1 0 0 1\n",
+        "output": "2\n"
+      },
+      {
+        "input": "6 4\n0 0 0 0\n1 0 0 1\n1 1 1 0\n1 1 0 1\n1 1 1 1\n1 1 0 0\n",
+        "output": "2\n"
+      }
+    ]
+  },
+  {
+    "slug": "max-area-of-island",
+    "title": "Max Area of Island",
+    "difficulty": "Medium",
+    "description": "Given a grid where 1 is land and 0 is water, return the number of cells in the largest island, or 0 if there is no land. Cells connect horizontally and vertically.\n\nInput\n\nthe rows and columns of grid on one line, then one row per line\n\nOutput\n\nthe largest area\n\nConstraints\n\n1 <= rows, columns <= 100",
+    "samples": 2,
+    "tests": [
+      {
+        "input": "3 3\n1 0 1\n1 0 1\n0 0 1\n",
+        "output": "3\n"
+      },
+      {
+        "input": "1 2\n0 0\n",
+        "output": "0\n"
+      },
+      {
+        "input": "2 1\n1\n1\n",
+        "output": "2\n"
+      },
+      {
+        "input": "1 3\n1 0 0\n",
+        "output": "1\n"
+      },
+      {
+        "input": "4 1\n0\n1\n1\n1\n",
+        "output": "3\n"
+      },
+      {
+        "input": "4 3\n1 1 0\n1 1 1\n1 0 0\n1 0 0\n",
+        "output": "7\n"
+      },
+      {
+        "input": "5 4\n0 0 0 0\n0 1 0 0\n1 1 0 0\n0 1 0 0\n0 1 0 1\n",
+        "output": "5\n"
+      },
+      {
+        "input": "7 3\n0 0 1\n0 0 0\n1 1 0\n0 1 1\n0 0 0\n0 1 0\n0 0 0\n",
+        "output": "4\n"
+      },
+      {
+        "input": "2 5\n0 0 0 1 0\n1 1 1 0 1\n",
+        "output": "3\n"
+      },
+      {
+        "input": "1 5\n0 0 0 0 1\n",
+        "output": "1\n"
+      },
+      {
+        "input": "6 10\n1 0 1 0 1 0 1 1 1 0\n1 1 0 0 1 0 1 1 0 0\n1 1 0 1 1 0 1 0 0 0\n0 1 0 0 0 0 1 1 1 1\n0 0 1 1 1 1 1 0 1 1\n1 1 0 0 1 1 1 1 0 0\n",
+        "output": "21\n"
+      },
+      {
+        "input": "9 9\n1 0 1 1 0 1 0 0 0\n0 0 0 1 1 1 0 0 0\n0 1 1 1 0 1 0 0 0\n0 1 0 0 0 1 0 1 1\n0 0 0 1 0 0 0 1 0\n0 1 1 1 1 1 0 1 1\n0 0 1 1 1 0 1 1 0\n0 1 1 1 0 1 1 0 1\n0 0 1 0 1 1 0 0 0\n",
+        "output": "13\n"
+      }
+    ]
+  },
+  {
+    "slug": "pacific-atlantic-water-flow",
+    "title": "Pacific Atlantic Water Flow",
+    "difficulty": "Medium",
+    "description": "heights[r][c] is the height of a cell on an island. The Pacific touches the top and left edges and the Atlantic touches the bottom and right edges. Water flows from a cell to a neighbour (up, down, left, right) of equal or lower height, and from an edge cell into its ocean. Return all cells from which water can reach both oceans.\n\nInput\n\nthe rows and columns of heights on one line, then one row per line\n\nOutput\n\none cell per line as row column (from 0), sorted\n\nConstraints\n\n1 <= rows, columns <= 100\n0 <= heights[r][c] <= 10^5",
+    "samples": 2,
+    "tests": [
+      {
+        "input": "3 3\n1 2 3\n8 9 4\n7 6 5\n",
+        "output": "0 2\n1 0\n1 1\n1 2\n2 0\n2 1\n2 2\n"
+      },
+      {
+        "input": "1 1\n4\n",
+        "output": "0 0\n"
+      },
+      {
+        "input": "1 1\n5\n",
+        "output": "0 0\n"
+      },
+      {
+        "input": "1 1\n0\n",
+        "output": "0 0\n"
+      },
+      {
+        "input": "2 2\n3 2\n3 0\n",
+        "output": "0 0\n0 1\n1 0\n"
+      },
+      {
+        "input": "2 5\n6 5 5 4 4\n8 8 4 4 3\n",
+        "output": "0 0\n0 1\n0 2\n0 3\n0 4\n1 0\n1 1\n1 2\n1 3\n"
+      },
+      {
+        "input": "1 2\n0 0\n",
+        "output": "0 0\n0 1\n"
+      },
+      {
+        "input": "4 3\n8 7 4\n0 3 1\n3 5 3\n7 6 7\n",
+        "output": "0 0\n0 1\n0 2\n1 1\n2 1\n3 0\n3 1\n3 2\n"
+      },
+      {
+        "input": "4 5\n4 6 1 2 7\n4 2 4 7 2\n4 3 5 0 0\n1 7 6 6 3\n",
+        "output": "0 0\n0 1\n0 4\n1 0\n1 3\n2 0\n2 2\n3 0\n3 1\n3 2\n3 3\n"
+      },
+      {
+        "input": "5 3\n7 4 8\n7 6 7\n3 4 6\n7 7 8\n1 5 1\n",
+        "output": "0 2\n1 2\n2 2\n3 0\n3 1\n3 2\n4 0\n4 1\n"
+      },
+      {
+        "input": "8 10\n0 6 6 4 2 8 4 4 1 0\n2 0 0 6 0 1 4 6 0 1\n5 3 4 1 7 5 8 5 4 3\n0 8 0 5 7 2 0 0 2 0\n2 4 5 1 3 2 0 6 4 0\n3 0 1 1 4 8 2 8 6 6\n0 6 1 1 2 6 1 5 0 5\n3 3 6 1 6 5 1 4 3 6\n",
+        "output": "0 5\n0 6\n0 7\n0 8\n0 9\n1 6\n1 7\n1 9\n2 6\n2 7\n2 8\n2 9\n4 2\n6 1\n7 0\n7 1\n7 2\n"
+      },
+      {
+        "input": "2 10\n6 7 3 0 3 5 3 1 3 4\n4 6 4 3 2 7 0 0 4 4\n",
+        "output": "0 0\n0 1\n0 4\n0 5\n0 6\n0 7\n0 8\n0 9\n1 0\n1 1\n1 2\n1 3\n1 5\n1 8\n1 9\n"
+      }
+    ]
+  },
+  {
+    "slug": "surrounded-regions",
+    "title": "Surrounded Regions",
+    "difficulty": "Medium",
+    "description": "Given a board of 'X' and 'O', capture every region of connected 'O' cells that does not touch the border by turning it into 'X'. Cells connect horizontally and vertically.\n\nInput\n\nthe rows and columns of board on one line, then one row per line without spaces\n\nOutput\n\nthe board after capturing, one row per line\n\nConstraints\n\n1 <= rows, columns <= 100",
+    "samples": 2,
+    "tests": [
+      {
+        "input": "3 4\nXXXX\nXOOX\nXXXO\n",
+        "output": "XXXX\nXXXX\nXXXO\n"
+      },
+      {
+        "input": "1 1\nO\n",
+        "output": "O\n"
+      },
+      {
+        "input": "1 3\nXXX\n",
+        "output": "XXX\n"
+      },
+      {
+        "input": "1 4\nOOOO\n",
+        "output": "OOOO\n"
+      },
+      {
+        "input": "3 5\nXXOXX\nOXXOX\nXXOXX\n",
+        "output": "XXOXX\nOXXXX\nXXOXX\n"
+      },
+      {
+        "input": "2 6\nXOOXOO\nOXOOXX\n",
+        "output": "XOOXOO\nOXOOXX\n"
+      },
+      {
+        "input": "4 7\nXXXOXOX\nOXOOXXX\nXXXXOOX\nXXXXXOX\n",
+        "output": "XXXOXOX\nOXOOXXX\nXXXXOOX\nXXXXXOX\n"
+      },
+      {
+        "input": "3 8\nOOOOXOOX\nOXOOOOXO\nXOXOOOOO\n",
+        "output": "OOOOXOOX\nOXOOOOXO\nXOXOOOOO\n"
+      },
+      {
+        "input": "5 9\nOXXOXOXXO\nXXOXOXOOX\nXXOOXXXXX\nXOOXXXXXX\nOXOOXXOXX\n",
+        "output": "OXXOXOXXO\nXXOXXXXXX\nXXOOXXXXX\nXOOXXXXXX\nOXOOXXOXX\n"
+      },
+      {
+        "input": "2 10\nXXOOXOOXOO\nOXOOOOOXOX\n",
+        "output": "XXOOXOOXOO\nOXOOOOOXOX\n"
+      },
+      {
+        "input": "1 11\nXOOOOXXXXOX\n",
+        "output": "XOOOOXXXXOX\n"
+      },
+      {
+        "input": "10 12\nOOXOOOXOOXXX\nXOOOOOXOXOOO\nOXOXOOXXOXOX\nOXOOOXXOOOXO\nOOOOOXOXOXOO\nOOOOOOOOXOOO\nOXOOOOXXXOXO\nOOOXOXOOOOOO\nOOOOOOOOXXOX\nOOOXXOXXOXXO\n",
+        "output": "OOXOOOXOOXXX\nXOOOOOXOXOOO\nOXOXOOXXXXOX\nOXOOOXXXXXXO\nOOOOOXOXXXOO\nOOOOOOOOXOOO\nOXOOOOXXXOXO\nOOOXOXOOOOOO\nOOOOOOOOXXOX\nOOOXXOXXOXXO\n"
+      }
+    ]
+  },
+  {
+    "slug": "rotting-oranges",
+    "title": "Rotting Oranges",
+    "difficulty": "Medium",
+    "description": "In a grid, 0 is an empty cell, 1 is a fresh orange and 2 is a rotten orange. Every minute, fresh oranges next to a rotten one (up, down, left, right) rot too. Return the minutes until no fresh orange is left, or -1 if that never happens.\n\nInput\n\nthe rows and columns of grid on one line, then one row per line\n\nOutput\n\nthe minutes or -1\n\nConstraints\n\n1 <= rows, columns <= 100",
+    "samples": 2,
+    "tests": [
+      {
+        "input": "2 3\n2 1 0\n1 1 1\n",
+        "output": "3\n"
+      },
+      {
+        "input": "1 3\n2 0 1\n",
+        "output": "-1\n"
+      },
+      {
+        "input": "2 2\n1 1\n1 1\n",
+        "output": "-1\n"
+      },
+      {
+        "input": "3 3\n1 1 0\n1 1 1\n0 1 1\n",
+        "output": "-1\n"
+      },
+      {
+        "input": "2 4\n1 1 1 2\n1 1 2 1\n",
+        "output": "3\n"
+      },
+      {
+        "input": "4 5\n1 1 1 1 2\n1 1 2 0 1\n1 0 1 1 0\n0 2 1 1 2\n",
+        "output": "3\n"
+      },
+      {
+        "input": "5 6\n1 1 1 1 1 1\n1 2 1 1 0 1\n0 1 1 0 2 1\n1 1 0 1 2 2\n1 1 1 1 1 1\n",
+        "output": "4\n"
+      },
+      {
+        "input": "2 7\n1 0 1 1 1 1 1\n1 1 1 2 2 1 1\n",
+        "output": "4\n"
+      },
+      {
+        "input": "1 8\n1 0 1 1 1 1 1 1\n",
+        "output": "-1\n"
+      },
+      {
+        "input": "7 9\n1 2 2 1 1 1 1 1 0\n0 1 0 1 1 1 1 1 0\n1 2 1 2 1 2 1 1 1\n0 0 1 1 1 1 1 1 1\n1 1 0 1 1 1 1 2 1\n0 1 1 1 1 1 0 1 1\n1 0 1 2 2 0 1 1 1\n",
+        "output": "-1\n"
+      },
+      {
+        "input": "5 10\n1 2 2 1 1 1 1 1 0 1\n2 1 1 1 1 0 1 2 1 2\n2 1 1 0 2 2 0 1 1 1\n1 1 1 1 1 2 1 1 1 1\n0 1 1 1 1 2 1 1 1 1\n",
+        "output": "3\n"
+      },
+      {
+        "input": "5 11\n1 1 1 1 1 2 1 2 1 1 1\n0 1 1 0 1 1 1 1 1 1 1\n1 1 1 1 1 1 2 1 1 1 1\n0 1 0 1 1 1 1 1 2 1 2\n1 1 2 1 1 1 1 0 1 2 1\n",
+        "output": "5\n"
+      }
+    ]
+  },
+  {
+    "slug": "walls-and-gates",
+    "title": "Walls And Gates",
+    "difficulty": "Medium",
+    "description": "In a grid, -1 is a wall, 0 is a gate and 2147483647 is an empty room. Fill each empty room with the distance to its nearest gate, moving up, down, left and right. Rooms that cannot reach a gate keep their value.\n\nInput\n\nthe rows and columns of rooms on one line, then one row per line\n\nOutput\n\nthe filled grid, one row per line\n\nConstraints\n\n1 <= rows, columns <= 100",
+    "samples": 2,
+    "tests": [
+      {
+        "input": "2 3\n2147483647 -1 0\n2147483647 2147483647 2147483647\n",
+        "output": "4 -1 0\n3 2 1\n"
+      },
+      {
+        "input": "1 1\n-1\n",
+        "output": "-1\n"
+      },
+      {
+        "input": "1 2\n2147483647 2147483647\n",
+        "output": "2147483647 2147483647\n"
+      },
+      {
+        "input": "1 3\n2147483647 -1 2147483647\n",
+        "output": "2147483647 -1 2147483647\n"
+      },
+      {
+        "input": "4 4\n-1 2147483647 2147483647 2147483647\n2147483647 2147483647 2147483647 2147483647\n2147483647 -1 2147483647 2147483647\n0 2147483647 2147483647 2147483647\n",
+        "output": "-1 4 5 6\n2 3 4 5\n1 -1 3 4\n0 1 2 3\n"
+      },
+      {
+        "input": "5 5\n2147483647 2147483647 -1 -1 2147483647\n2147483647 2147483647 2147483647 2147483647 2147483647\n2147483647 2147483647 2147483647 2147483647 2147483647\n2147483647 2147483647 -1 2147483647 2147483647\n2147483647 -1 -1 -1 -1\n",
+        "output": "2147483647 2147483647 -1 -1 2147483647\n2147483647 2147483647 2147483647 2147483647 2147483647\n2147483647 2147483647 2147483647 2147483647 2147483647\n2147483647 2147483647 -1 2147483647 2147483647\n2147483647 -1 -1 -1 -1\n"
+      },
+      {
+        "input": "3 6\n-1 2147483647 -1 2147483647 2147483647 2147483647\n2147483647 -1 -1 0 2147483647 2147483647\n2147483647 2147483647 0 2147483647 2147483647 -1\n",
+        "output": "-1 2147483647 -1 1 2 3\n3 -1 -1 0 1 2\n2 1 0 1 2 -1\n"
+      },
+      {
+        "input": "4 7\n2147483647 -1 2147483647 -1 2147483647 2147483647 -1\n2147483647 -1 2147483647 2147483647 2147483647 2147483647 2147483647\n2147483647 2147483647 -1 2147483647 2147483647 -1 -1\n-1 2147483647 2147483647 2147483647 2147483647 2147483647 2147483647\n",
+        "output": "2147483647 -1 2147483647 -1 2147483647 2147483647 -1\n2147483647 -1 2147483647 2147483647 2147483647 2147483647 2147483647\n2147483647 2147483647 -1 2147483647 2147483647 -1 -1\n-1 2147483647 2147483647 2147483647 2147483647 2147483647 2147483647\n"
+      },
+      {
+        "input": "7 8\n-1 -1 2147483647 2147483647 2147483647 2147483647 -1 0\n2147483647 0 -1 2147483647 -1 2147483647 0 2147483647\n2147483647 2147483647 0 2147483647 2147483647 2147483647 2147483647 2147483647\n-1 2147483647 2147483647 2147483647 2147483647 -1 2147483647 2147483647\n2147483647 2147483647 -1 2147483647 2147483647 2147483647 -1 2147483647\n2147483647 2147483647 2147483647 2147483647 -1 2147483647 2147483647 2147483647\n-1 -1 -1 2147483647 2147483647 -1 0 2147483647\n",
+        "output": "-1 -1 4 3 3 2 -1 0\n1 0 -1 2 -1 1 0 1\n2 1 0 1 2 2 1 2\n-1 2 1 2 3 -1 2 3\n4 3 -1 3 4 3 -1 3\n5 4 5 4 -1 2 1 2\n-1 -1 -1 5 6 -1 0 1\n"
+      },
+      {
+        "input": "1 9\n2147483647 2147483647 -1 2147483647 2147483647 2147483647 -1 2147483647 -1\n",
+        "output": "2147483647 2147483647 -1 2147483647 2147483647 2147483647 -1 2147483647 -1\n"
+      },
+      {
+        "input": "6 10\n2147483647 -1 2147483647 2147483647 2147483647 -1 0 -1 0 2147483647\n-1 -1 2147483647 2147483647 2147483647 2147483647 2147483647 2147483647 2147483647 2147483647\n0 2147483647 2147483647 2147483647 2147483647 2147483647 -1 2147483647 2147483647 0\n2147483647 2147483647 2147483647 2147483647 2147483647 0 2147483647 2147483647 -1 2147483647\n-1 -1 2147483647 2147483647 0 -1 2147483647 2147483647 2147483647 2147483647\n0 2147483647 -1 -1 2147483647 2147483647 0 0 0 2147483647\n",
+        "output": "2147483647 -1 4 5 4 -1 0 -1 0 1\n-1 -1 3 4 3 2 1 2 1 1\n0 1 2 3 2 1 -1 2 1 0\n1 2 3 2 1 0 1 2 -1 1\n-1 -1 2 1 0 -1 1 1 1 2\n0 1 -1 -1 1 1 0 0 0 1\n"
+      },
+      {
+        "input": "10 10\n0 2147483647 -1 2147483647 -1 2147483647 -1 2147483647 2147483647 2147483647\n2147483647 2147483647 -1 -1 2147483647 -1 2147483647 2147483647 2147483647 2147483647\n2147483647 2147483647 2147483647 -1 2147483647 -1 -1 -1 2147483647 2147483647\n2147483647 2147483647 -1 -1 2147483647 2147483647 2147483647 2147483647 -1 2147483647\n2147483647 2147483647 2147483647 2147483647 2147483647 -1 2147483647 2147483647 2147483647 2147483647\n-1 -1 -1 2147483647 2147483647 -1 2147483647 2147483647 2147483647 2147483647\n2147483647 2147483647 2147483647 2147483647 -1 2147483647 0 2147483647 0 2147483647\n2147483647 2147483647 -1 2147483647 2147483647 2147483647 2147483647 2147483647 2147483647 2147483647\n2147483647 2147483647 2147483647 2147483647 2147483647 2147483647 2147483647 -1 2147483647 2147483647\n2147483647 2147483647 2147483647 0 2147483647 2147483647 2147483647 2147483647 2147483647 2147483647\n",
+        "output": "0 1 -1 2147483647 -1 2147483647 -1 9 8 7\n1 2 -1 -1 7 -1 9 8 7 6\n2 3 4 -1 6 -1 -1 -1 6 5\n3 4 -1 -1 5 4 3 4 -1 4\n4 5 6 5 6 -1 2 3 2 3\n-1 -1 -1 4 5 -1 1 2 1 2\n6 5 4 3 -1 1 0 1 0 1\n5 4 -1 2 3 2 1 2 1 2\n4 3 2 1 2 3 2 -1 2 3\n3 2 1 0 1 2 3 4 3 4\n"
+      }
+    ]
+  },
+  {
+    "slug": "course-schedule",
+    "title": "Course Schedule",
+    "difficulty": "Medium",
+    "description": "There are numCourses courses numbered from 0. Each entry a b of prerequisites means you must finish course b before course a. Return true if you can finish all courses.\n\nInput\n\nnumCourses on one line\nthe length of prerequisites on one line, then one entry per line\n\nOutput\n\ntrue or false\n\nConstraints\n\n1 <= numCourses <= 1000\n1 <= prerequisites.length <= 2000\nAll entries are distinct.",
+    "samples": 2,
+    "tests": [
+      {
+        "input": "3\n2\n1 0\n2 1\n",
+        "output": "true\n"
+      },
+      {
+        "input": "2\n2\n0 1\n1 0\n",
+        "output": "false\n"
+      },
+      {
+        "input": "2\n2\n1 0\n0 1\n",
+        "output": "false\n"
+      },
+      {
+        "input": "3\n3\n2 0\n0 2\n1 2\n",
+        "output": "false\n"
+      },
+      {
+        "input": "5\n5\n0 4\n3 0\n3 1\n0 3\n2 4\n",
+        "output": "false\n"
+      },
+      {
+        "input": "8\n7\n5 4\n5 7\n0 5\n4 3\n6 2\n2 4\n2 5\n",
+        "output": "true\n"
+      },
+      {
+        "input": "15\n14\n4 9\n8 4\n2 0\n3 0\n0 4\n11 10\n3 14\n13 4\n0 5\n3 7\n11 1\n13 7\n3 5\n10 5\n",
+        "output": "true\n"
+      },
+      {
+        "input": "30\n8\n21 10\n18 17\n22 23\n19 13\n27 9\n25 9\n5 22\n1 17\n",
+        "output": "true\n"
+      },
+      {
+        "input": "40\n30\n11 31\n33 26\n34 12\n31 25\n5 34\n32 34\n31 4\n35 24\n27 24\n23 3\n37 21\n18 6\n24 28\n16 39\n36 4\n25 18\n28 39\n23 22\n19 39\n26 22\n30 5\n23 26\n18 28\n15 2\n38 1\n15 19\n19 26\n33 0\n3 34\n17 1\n",
+        "output": "true\n"
+      },
+      {
+        "input": "40\n75\n22 19\n11 31\n9 30\n32 35\n36 2\n3 34\n33 34\n10 6\n17 1\n26 9\n23 25\n36 7\n12 24\n18 9\n26 24\n37 5\n38 34\n39 28\n27 12\n13 2\n12 11\n39 10\n21 34\n23 37\n21 28\n1 2\n36 30\n30 1\n38 33\n27 35\n12 5\n13 1\n2 19\n23 19\n5 10\n3 15\n5 0\n33 9\n16 25\n33 35\n22 35\n14 2\n10 19\n13 34\n24 17\n13 7\n7 16\n13 24\n7 5\n23 5\n33 19\n28 31\n11 25\n28 2\n22 17\n29 15\n23 15\n23 21\n13 15\n11 17\n3 0\n33 22\n7 1\n33 32\n10 2\n7 2\n37 39\n36 34\n23 6\n34 1\n39 26\n22 2\n12 18\n26 5\n37 31\n",
+        "output": "true\n"
+      },
+      {
+        "input": "40\n27\n18 16\n35 17\n12 13\n11 38\n35 12\n18 20\n14 15\n35 38\n31 1\n13 29\n11 31\n4 2\n7 4\n20 32\n36 28\n7 15\n35 39\n21 38\n11 14\n0 25\n13 5\n31 26\n30 5\n35 25\n25 1\n21 26\n18 33\n",
+        "output": "true\n"
+      },
+      {
+        "input": "2\n1\n0 1\n",
+        "output": "true\n"
+      }
+    ]
+  },
+  {
+    "slug": "course-schedule-ii",
+    "title": "Course Schedule II",
+    "difficulty": "Medium",
+    "description": "There are numCourses courses numbered from 0. Each entry a b of prerequisites means you must finish course b before course a. Return an order in which you can finish all courses. Whenever several courses are available, take the one with the smallest number.\n\nInput\n\nnumCourses on one line\nthe length of prerequisites on one line, then one entry per line\n\nOutput\n\nthe order of the courses, or none if it is impossible\n\nConstraints\n\n1 <= numCourses <= 1000\n1 <= prerequisites.length <= 2000\nAll entries are distinct.",
+    "samples": 2,
+    "tests": [
+      {
+        "input": "4\n2\n0 3\n2 0\n",
+        "output": "1 3 0 2\n"
+      },
+      {
+        "input": "2\n2\n0 1\n1 0\n",
+        "output": "none\n"
+      },
+      {
+        "input": "2\n2\n1 0\n0 1\n",
+        "output": "none\n"
+      },
+      {
+        "input": "2\n1\n1 0\n",
+        "output": "0 1\n"
+      },
+      {
+        "input": "3\n3\n2 0\n0 1\n2 1\n",
+        "output": "1 0 2\n"
+      },
+      {
+        "input": "5\n6\n2 1\n1 4\n3 2\n4 0\n1 2\n1 0\n",
+        "output": "none\n"
+      },
+      {
+        "input": "8\n1\n4 7\n",
+        "output": "0 1 2 3 5 6 7 4\n"
+      },
+      {
+        "input": "15\n22\n10 6\n12 4\n6 12\n14 3\n1 6\n11 7\n10 4\n3 12\n5 11\n13 7\n10 7\n8 11\n2 3\n5 13\n9 4\n14 9\n9 3\n14 7\n2 1\n0 13\n10 3\n3 6\n",
+        "output": "4 7 11 8 12 6 1 3 2 9 10 13 0 5 14\n"
+      },
+      {
+        "input": "30\n46\n17 27\n2 25\n9 1\n16 22\n16 25\n6 14\n19 5\n17 1\n21 20\n19 18\n1 29\n26 24\n22 14\n17 14\n1 14\n24 4\n23 20\n21 5\n2 18\n17 28\n1 15\n12 5\n21 13\n21 29\n9 27\n17 22\n12 2\n6 4\n9 0\n6 25\n26 19\n7 19\n0 23\n17 23\n17 21\n7 11\n5 4\n26 6\n21 18\n22 4\n9 25\n17 29\n5 20\n25 20\n6 18\n24 28\n",
+        "output": "3 4 8 10 11 13 14 15 18 20 5 19 7 22 23 0 25 2 6 12 16 27 28 24 26 29 1 9 21 17\n"
+      },
+      {
+        "input": "40\n70\n25 32\n21 9\n0 31\n28 21\n4 32\n32 34\n15 8\n22 13\n23 26\n25 0\n35 21\n35 39\n38 30\n17 2\n35 37\n34 10\n34 18\n37 14\n5 7\n9 36\n0 13\n38 27\n38 23\n5 18\n33 9\n16 0\n12 39\n35 18\n20 36\n10 26\n3 22\n16 3\n20 2\n19 6\n7 33\n6 39\n5 6\n27 8\n28 22\n22 3\n30 18\n0 27\n15 0\n14 21\n5 28\n38 29\n19 28\n37 7\n37 18\n25 18\n38 26\n20 28\n30 27\n16 2\n38 0\n33 13\n19 34\n20 4\n16 39\n28 15\n30 36\n28 24\n35 7\n34 14\n20 15\n38 3\n38 7\n25 2\n32 1\n14 22\n",
+        "output": "none\n"
+      },
+      {
+        "input": "40\n57\n30 4\n7 39\n6 27\n13 16\n33 37\n30 35\n13 4\n0 25\n30 8\n20 19\n13 2\n22 35\n11 9\n35 19\n6 9\n26 17\n35 18\n24 3\n6 23\n35 10\n30 27\n26 35\n38 23\n10 39\n23 37\n31 5\n13 17\n24 23\n32 8\n23 6\n37 27\n4 31\n9 3\n21 0\n13 28\n20 3\n11 17\n7 14\n35 17\n28 27\n24 38\n22 21\n14 29\n1 2\n14 27\n1 39\n35 9\n26 19\n28 31\n22 16\n32 22\n20 5\n12 23\n10 3\n13 31\n13 20\n11 12\n",
+        "output": "none\n"
+      },
+      {
+        "input": "40\n14\n7 38\n29 4\n38 26\n17 1\n2 12\n37 15\n37 7\n38 7\n28 29\n9 4\n28 6\n23 17\n17 12\n28 21\n",
+        "output": "none\n"
+      }
+    ]
+  },
+  {
+    "slug": "redundant-connection",
+    "title": "Redundant Connection",
+    "difficulty": "Medium",
+    "description": "A tree with n nodes numbered from 1 to n had one extra edge added to it. Given all the edges, return the edge that can be removed to get a tree again. If there are several, return the one that comes last in the input.\n\nInput\n\nthe length of edges on one line, then one entry per line\n\nOutput\n\nthe two ends of the edge as given\n\nConstraints\n\n3 <= n <= 1000\nedges.length == n",
+    "samples": 2,
+    "tests": [
+      {
+        "input": "3\n1 2\n2 3\n1 3\n",
+        "output": "1 3\n"
+      },
+      {
+        "input": "4\n1 4\n2 4\n3 4\n2 3\n",
+        "output": "2 3\n"
+      },
+      {
+        "input": "3\n1 2\n1 3\n2 3\n",
+        "output": "2 3\n"
+      },
+      {
+        "input": "5\n3 5\n2 4\n3 4\n4 5\n1 3\n",
+        "output": "4 5\n"
+      },
+      {
+        "input": "8\n1 7\n2 8\n3 5\n2 3\n1 6\n3 6\n3 4\n1 3\n",
+        "output": "1 3\n"
+      },
+      {
+        "input": "15\n1 8\n12 14\n13 14\n7 10\n6 14\n8 10\n4 8\n4 6\n11 14\n9 14\n1 3\n4 15\n2 7\n5 8\n1 10\n",
+        "output": "1 10\n"
+      },
+      {
+        "input": "30\n10 12\n3 13\n5 12\n14 16\n1 13\n9 27\n3 9\n6 25\n10 11\n13 23\n8 30\n1 20\n8 18\n3 17\n11 16\n4 26\n16 28\n8 16\n2 29\n16 22\n24 29\n6 10\n11 21\n19 21\n26 27\n11 15\n14 24\n13 28\n14 29\n7 23\n",
+        "output": "14 29\n"
+      },
+      {
+        "input": "50\n4 17\n3 50\n28 39\n20 41\n22 48\n9 40\n11 18\n8 31\n48 50\n35 43\n14 25\n15 27\n13 46\n33 45\n17 34\n41 44\n25 50\n21 38\n15 42\n45 49\n4 37\n9 18\n9 24\n2 4\n5 34\n1 34\n19 25\n25 32\n13 44\n25 34\n9 21\n33 34\n7 21\n13 31\n14 23\n35 36\n17 39\n38 44\n15 17\n4 10\n9 26\n1 30\n27 47\n5 13\n18 29\n16 18\n33 43\n4 6\n9 34\n2 12\n",
+        "output": "9 34\n"
+      },
+      {
+        "input": "60\n31 46\n50 55\n16 32\n28 60\n20 45\n30 40\n23 38\n10 55\n6 26\n6 43\n14 18\n4 53\n44 58\n20 59\n6 47\n3 18\n17 55\n6 55\n38 49\n24 53\n6 13\n27 37\n8 48\n22 44\n7 36\n34 35\n18 20\n1 59\n51 53\n9 12\n6 52\n28 39\n18 60\n30 56\n24 42\n30 54\n12 22\n22 57\n12 41\n5 33\n18 33\n22 38\n10 29\n30 44\n6 53\n19 46\n32 43\n34 40\n6 58\n27 46\n2 54\n12 27\n18 30\n21 53\n8 56\n10 11\n25 53\n46 58\n36 48\n15 43\n",
+        "output": "46 58\n"
+      },
+      {
+        "input": "60\n44 59\n25 37\n28 49\n12 29\n30 53\n4 9\n48 55\n15 27\n4 38\n2 13\n1 12\n15 39\n17 52\n9 19\n40 46\n4 21\n9 43\n8 60\n23 56\n10 11\n9 41\n1 9\n34 40\n4 27\n40 52\n38 47\n1 36\n26 54\n13 16\n4 50\n32 60\n43 44\n23 38\n20 36\n9 10\n14 26\n18 36\n16 48\n58 60\n11 24\n45 60\n10 26\n38 40\n20 57\n10 42\n6 41\n11 53\n3 23\n21 22\n19 31\n17 20\n19 37\n18 51\n4 13\n4 35\n13 60\n12 49\n7 25\n5 41\n33 39\n",
+        "output": "17 20\n"
+      },
+      {
+        "input": "3\n2 3\n1 2\n1 3\n",
+        "output": "1 3\n"
+      },
+      {
+        "input": "5\n2 4\n2 3\n3 4\n3 5\n1 4\n",
+        "output": "3 4\n"
+      }
+    ]
+  },
+  {
+    "slug": "number-of-connected-components-in-an-undirected-graph",
+    "title": "Number of Connected Components In An Undirected Graph",
+    "difficulty": "Medium",
+    "description": "Given an undirected graph with n nodes numbered from 0 and a list of edges, return the number of connected components.\n\nInput\n\nn on one line\nthe length of edges on one line, then one entry per line\n\nOutput\n\nthe number of components\n\nConstraints\n\n1 <= n <= 1000\n1 <= edges.length <= 2000\nThere are no repeated edges or self loops.",
+    "samples": 2,
+    "tests": [
+      {
+        "input": "5\n2\n0 1\n3 4\n",
+        "output": "3\n"
+      },
+      {
+        "input": "2\n1\n0 1\n",
+        "output": "1\n"
+      },
+      {
+        "input": "3\n2\n0 2\n1 2\n",
+        "output": "1\n"
+      },
+      {
+        "input": "5\n1\n1 2\n",
+        "output": "4\n"
+      },
+      {
+        "input": "8\n5\n3 4\n1 4\n2 5\n6 7\n4 6\n",
+        "output": "3\n"
+      },
+      {
+        "input": "15\n3\n1 9\n7 11\n9 12\n",
+        "output": "12\n"
+      },
+      {
+        "input": "30\n17\n21 29\n8 29\n5 18\n20 23\n4 26\n15 18\n2 23\n5 19\n10 26\n5 17\n6 11\n0 29\n13 14\n8 24\n8 10\n14 29\n8 22\n",
+        "output": "13\n"
+      },
+      {
+        "input": "50\n34\n30 44\n9 49\n6 8\n1 11\n11 28\n27 36\n14 34\n7 25\n13 21\n0 26\n13 49\n30 37\n24 36\n3 16\n17 41\n42 44\n7 35\n28 38\n14 25\n18 24\n4 47\n15 24\n0 18\n27 31\n32 43\n1 37\n3 21\n9 20\n14 49\n20 32\n35 37\n4 43\n5 36\n15 27\n",
+        "output": "17\n"
+      },
+      {
+        "input": "60\n1\n8 28\n",
+        "output": "59\n"
+      },
+      {
+        "input": "60\n6\n11 21\n23 52\n46 59\n13 50\n49 59\n22 48\n",
+        "output": "54\n"
+      },
+      {
+        "input": "3\n1\n0 1\n",
+        "output": "2\n"
+      },
+      {
+        "input": "5\n5\n1 4\n3 4\n1 2\n2 3\n0 4\n",
+        "output": "1\n"
+      }
+    ]
+  },
+  {
+    "slug": "graph-valid-tree",
+    "title": "Graph Valid Tree",
+    "difficulty": "Medium",
+    "description": "Given an undirected graph with n nodes numbered from 0 and a list of edges, return true if the graph is a tree.\n\nInput\n\nn on one line\nthe length of edges on one line, then one entry per line\n\nOutput\n\ntrue or false\n\nConstraints\n\n1 <= n <= 1000\n1 <= edges.length <= 2000\nThere are no repeated edges or self loops.",
+    "samples": 2,
+    "tests": [
+      {
+        "input": "4\n3\n0 1\n1 2\n1 3\n",
+        "output": "true\n"
+      },
+      {
+        "input": "3\n3\n0 1\n1 2\n0 2\n",
+        "output": "false\n"
+      },
+      {
+        "input": "2\n1\n0 1\n",
+        "output": "true\n"
+      },
+      {
+        "input": "3\n1\n0 1\n",
+        "output": "false\n"
+      },
+      {
+        "input": "5\n4\n1 2\n0 1\n2 3\n3 4\n",
+        "output": "true\n"
+      },
+      {
+        "input": "8\n4\n2 4\n2 7\n2 3\n0 3\n",
+        "output": "false\n"
+      },
+      {
+        "input": "15\n14\n4 5\n1 8\n0 2\n0 4\n4 14\n3 9\n5 6\n1 7\n10 12\n1 3\n9 13\n5 11\n0 1\n6 10\n",
+        "output": "true\n"
+      },
+      {
+        "input": "30\n7\n11 28\n17 28\n6 28\n18 25\n20 22\n13 18\n6 27\n",
+        "output": "false\n"
+      },
+      {
+        "input": "50\n49\n7 8\n14 16\n0 3\n21 22\n16 18\n10 29\n0 21\n26 38\n18 36\n39 43\n5 49\n23 47\n3 37\n29 39\n17 34\n1 2\n0 24\n2 5\n3 4\n38 41\n30 31\n15 26\n3 11\n1 20\n29 35\n5 48\n8 19\n5 7\n12 14\n18 28\n1 15\n8 23\n4 27\n11 40\n0 44\n13 30\n1 9\n42 45\n4 6\n22 25\n9 12\n6 17\n6 10\n29 33\n11 32\n0 46\n18 42\n0 1\n3 13\n",
+        "output": "true\n"
+      },
+      {
+        "input": "60\n23\n45 58\n9 14\n46 57\n7 19\n20 35\n16 36\n26 48\n26 27\n24 46\n0 4\n35 43\n40 53\n10 22\n26 29\n0 55\n38 53\n32 49\n15 39\n36 43\n1 45\n32 34\n4 37\n3 59\n",
+        "output": "false\n"
+      },
+      {
+        "input": "60\n59\n14 17\n32 46\n29 35\n4 22\n16 34\n53 59\n17 21\n2 8\n15 33\n32 38\n13 32\n3 37\n12 53\n1 20\n19 28\n15 18\n3 30\n18 39\n4 27\n8 14\n2 10\n12 31\n19 45\n6 16\n1 9\n1 54\n9 44\n32 42\n21 47\n48 58\n17 29\n0 41\n11 52\n2 4\n0 2\n13 23\n12 36\n29 43\n10 48\n2 3\n3 7\n0 1\n2 6\n10 26\n6 13\n0 5\n21 57\n43 51\n33 40\n20 25\n13 19\n1 24\n20 55\n7 56\n6 12\n7 11\n16 50\n14 49\n11 15\n",
+        "output": "true\n"
+      },
+      {
+        "input": "5\n4\n1 2\n2 3\n2 4\n0 1\n",
+        "output": "true\n"
+      }
+    ]
+  },
+  {
+    "slug": "word-ladder",
+    "title": "Word Ladder",
+    "difficulty": "Hard",
+    "description": "A transformation changes exactly one letter, and every word after beginWord must be in wordList. Return the number of words in the shortest sequence from beginWord to endWord, counting both, or 0 if there is none.\n\nInput\n\nbeginWord on one line\nendWord on one line\nthe length of wordList on one line, then one string per line\n\nOutput\n\nthe number of words, or 0\n\nConstraints\n\n1 <= word length <= 10\n1 <= wordList.length <= 500\nbeginWord != endWord\nAll words have the same length.",
+    "samples": 2,
+    "tests": [
+      {
+        "input": "cold\nwarm\n5\ncord\ncard\nward\nwarm\nbold\n",
+        "output": "5\n"
+      },
+      {
+        "input": "ab\ncd\n1\nad\n",
+        "output": "0\n"
+      },
+      {
+        "input": "cd\nca\n2\nca\ncb\n",
+        "output": "2\n"
+      },
+      {
+        "input": "ca\naa\n2\naa\ncc\n",
+        "output": "2\n"
+      },
+      {
+        "input": "bdb\ncbc\n3\nacd\nbca\ncbc\n",
+        "output": "0\n"
+      },
+      {
+        "input": "dcb\ncca\n5\nadc\nbdd\ncba\ncca\ndba\n",
+        "output": "0\n"
+      },
+      {
+        "input": "dd\nad\n8\naa\nad\nba\nbd\nca\ncb\ndc\ndd\n",
+        "output": "2\n"
+      },
+      {
+        "input": "ca\nbc\n11\naa\nab\nba\nbc\nbd\nca\ncb\ncc\ncd\nda\ndd\n",
+        "output": "3\n"
+      },
+      {
+        "input": "ac\nbb\n14\naa\nab\nba\nbb\nbc\nbd\nca\ncb\ncc\ncd\nda\ndb\ndc\ndd\n",
+        "output": "3\n"
+      },
+      {
+        "input": "cd\nad\n13\naa\nab\nac\nad\nba\nbb\nbc\nbd\ncc\ncd\nda\ndb\ndc\n",
+        "output": "2\n"
+      },
+      {
+        "input": "aaa\nbab\n37\naaa\naab\naac\naba\nacd\nada\nadb\nadc\nbab\nbba\nbbb\nbbd\nbca\nbcb\nbcd\nbdd\ncac\ncad\ncba\ncbc\nccb\nccc\nccd\ncdc\ncdd\ndaa\ndab\ndac\ndad\ndba\ndbb\ndbc\ndca\ndcb\ndcc\ndda\nddd\n",
+        "output": "3\n"
+      },
+      {
+        "input": "cdd\nddc\n38\naaa\naac\naad\naba\nabc\naca\nacb\nacc\nacd\nadb\nadc\nbaa\nbab\nbad\nbbc\nbbd\nbca\nbcb\nbcc\nbda\ncaa\ncab\ncac\ncba\ncbb\ncbc\nccd\ncda\ncdc\ndaa\ndac\ndba\ndbb\ndcb\ndcc\ndda\nddb\nddc\n",
+        "output": "3\n"
       }
     ]
   },
