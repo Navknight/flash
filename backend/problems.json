@@ -3583,6 +3583,1317 @@
     ]
   },
   {
+    "slug": "climbing-stairs",
+    "title": "Climbing Stairs",
+    "difficulty": "Easy",
+    "description": "You climb a staircase of n steps, taking 1 or 2 steps at a time. Return the number of different ways to reach the top.\n\nInput\n\nn on one line\n\nOutput\n\nthe number of ways\n\nConstraints\n\n1 <= n <= 45",
+    "samples": 2,
+    "tests": [
+      {
+        "input": "4\n",
+        "output": "5\n"
+      },
+      {
+        "input": "1\n",
+        "output": "1\n"
+      },
+      {
+        "input": "35\n",
+        "output": "14930352\n"
+      },
+      {
+        "input": "31\n",
+        "output": "2178309\n"
+      },
+      {
+        "input": "37\n",
+        "output": "39088169\n"
+      },
+      {
+        "input": "38\n",
+        "output": "63245986\n"
+      },
+      {
+        "input": "2\n",
+        "output": "2\n"
+      },
+      {
+        "input": "21\n",
+        "output": "17711\n"
+      },
+      {
+        "input": "3\n",
+        "output": "3\n"
+      },
+      {
+        "input": "6\n",
+        "output": "13\n"
+      },
+      {
+        "input": "13\n",
+        "output": "377\n"
+      },
+      {
+        "input": "43\n",
+        "output": "701408733\n"
+      }
+    ]
+  },
+  {
+    "slug": "min-cost-climbing-stairs",
+    "title": "Min Cost Climbing Stairs",
+    "difficulty": "Easy",
+    "description": "cost[i] is the price of stepping on stair i. After paying, you can climb one or two stairs. You may start on stair 0 or stair 1. Return the least cost to get past the last stair.\n\nInput\n\nthe length of cost on one line, then its values on the next line\n\nOutput\n\nthe least cost\n\nConstraints\n\n2 <= cost.length <= 1000\n0 <= cost[i] <= 999",
+    "samples": 2,
+    "tests": [
+      {
+        "input": "4\n8 3 10 2\n",
+        "output": "5\n"
+      },
+      {
+        "input": "2\n5 9\n",
+        "output": "5\n"
+      },
+      {
+        "input": "2\n57 81\n",
+        "output": "57\n"
+      },
+      {
+        "input": "3\n38 45 65\n",
+        "output": "45\n"
+      },
+      {
+        "input": "4\n1 72 39 9\n",
+        "output": "40\n"
+      },
+      {
+        "input": "6\n37 16 98 61 14 6\n",
+        "output": "83\n"
+      },
+      {
+        "input": "9\n10 26 48 86 8 73 97 0 97\n",
+        "output": "139\n"
+      },
+      {
+        "input": "16\n72 85 79 2 36 32 46 90 78 47 45 73 91 33 22 20\n",
+        "output": "382\n"
+      },
+      {
+        "input": "31\n75 4 3 27 27 51 65 81 36 2 7 64 77 46 26 5 80 1 13 61 35 83 6 72 99 89 88 14 18 10 59\n",
+        "output": "490\n"
+      },
+      {
+        "input": "51\n60 40 21 34 66 73 29 19 8 6 44 93 13 78 52 91 97 55 4 68 78 3 31 99 55 3 63 50 15 98 71 52 17 73 69 41 62 11 73 22 20 52 72 18 32 66 63 56 81 44 9\n",
+        "output": "1066\n"
+      },
+      {
+        "input": "81\n14 42 95 91 73 60 10 16 54 46 6 17 82 54 14 38 66 14 87 72 31 13 26 5 38 6 94 15 27 44 42 51 13 4 94 30 68 26 85 14 82 64 62 82 42 27 86 0 75 48 58 69 16 41 82 2 49 90 39 94 85 70 89 6 87 65 74 53 63 15 47 65 43 23 11 81 61 12 75 51 97\n",
+        "output": "1580\n"
+      },
+      {
+        "input": "121\n1 74 23 55 46 89 91 57 8 82 30 35 48 1 20 20 99 25 41 33 72 25 58 52 97 94 79 19 72 98 83 78 12 83 82 3 53 57 47 47 63 86 99 20 50 72 89 54 18 50 67 15 88 78 62 15 3 0 40 71 79 83 63 16 83 79 57 44 82 81 77 12 26 99 42 85 52 90 96 21 90 51 30 97 84 22 7 25 84 97 32 5 65 9 15 10 76 50 29 60 78 42 62 37 27 9 68 25 15 79 83 75 51 50 87 98 17 73 19 24 20\n",
+        "output": "2693\n"
+      }
+    ]
+  },
+  {
+    "slug": "house-robber",
+    "title": "House Robber",
+    "difficulty": "Medium",
+    "description": "nums[i] is the money in house i along a street. You cannot rob two neighbouring houses. Return the most money you can take.\n\nInput\n\nthe length of nums on one line, then its values on the next line\n\nOutput\n\nthe most money\n\nConstraints\n\n1 <= nums.length <= 1000\n0 <= nums[i] <= 400",
+    "samples": 2,
+    "tests": [
+      {
+        "input": "5\n6 2 3 9 4\n",
+        "output": "15\n"
+      },
+      {
+        "input": "1\n7\n",
+        "output": "7\n"
+      },
+      {
+        "input": "1\n262\n",
+        "output": "262\n"
+      },
+      {
+        "input": "2\n29 167\n",
+        "output": "167\n"
+      },
+      {
+        "input": "3\n201 76 122\n",
+        "output": "323\n"
+      },
+      {
+        "input": "5\n153 303 386 372 242\n",
+        "output": "781\n"
+      },
+      {
+        "input": "8\n275 101 94 229 361 47 191 298\n",
+        "output": "1028\n"
+      },
+      {
+        "input": "15\n39 193 142 383 351 389 172 131 215 345 89 252 88 368 258\n",
+        "output": "2061\n"
+      },
+      {
+        "input": "30\n142 180 80 295 393 207 100 77 55 319 73 306 94 225 287 51 269 35 380 294 274 319 346 124 112 387 375 62 76 51\n",
+        "output": "3503\n"
+      },
+      {
+        "input": "50\n261 52 350 157 299 220 361 46 117 400 261 70 149 139 121 201 370 176 354 276 77 116 11 338 2 115 155 74 281 54 148 155 180 260 56 276 135 189 143 307 183 385 138 65 107 343 392 283 240 322\n",
+        "output": "6140\n"
+      },
+      {
+        "input": "80\n74 231 49 56 46 177 12 320 209 98 294 197 368 77 388 364 162 285 101 312 83 168 276 399 126 257 335 319 270 216 261 2 20 361 126 154 190 301 400 386 63 102 13 21 350 37 96 161 106 141 29 385 115 221 0 17 151 143 392 74 220 157 65 374 148 224 189 118 44 296 164 12 61 311 82 42 99 92 384 68\n",
+        "output": "9007\n"
+      },
+      {
+        "input": "120\n192 216 240 146 12 89 123 337 364 136 390 2 304 278 371 284 343 97 171 339 131 311 212 308 183 1 147 255 312 28 293 6 252 59 395 217 396 29 228 203 320 61 199 205 300 163 312 83 215 274 392 375 108 319 236 372 367 230 29 59 367 76 333 165 374 272 298 39 138 192 68 386 393 316 274 139 309 275 66 302 372 258 170 221 117 114 272 122 368 99 90 180 158 173 245 215 18 199 361 367 115 79 276 309 121 124 111 95 44 312 215 141 368 0 115 357 268 271 6 9\n",
+        "output": "15180\n"
+      }
+    ]
+  },
+  {
+    "slug": "house-robber-ii",
+    "title": "House Robber II",
+    "difficulty": "Medium",
+    "description": "nums[i] is the money in house i around a circle, so the first and last houses are neighbours. You cannot rob two neighbouring houses. Return the most money you can take.\n\nInput\n\nthe length of nums on one line, then its values on the next line\n\nOutput\n\nthe most money\n\nConstraints\n\n1 <= nums.length <= 1000\n0 <= nums[i] <= 1000",
+    "samples": 2,
+    "tests": [
+      {
+        "input": "3\n5 8 5\n",
+        "output": "8\n"
+      },
+      {
+        "input": "4\n4 1 6 2\n",
+        "output": "10\n"
+      },
+      {
+        "input": "1\n178\n",
+        "output": "178\n"
+      },
+      {
+        "input": "2\n19 355\n",
+        "output": "355\n"
+      },
+      {
+        "input": "3\n249 156 41\n",
+        "output": "249\n"
+      },
+      {
+        "input": "5\n117 37 392 331 13\n",
+        "output": "509\n"
+      },
+      {
+        "input": "8\n353 241 177 119 296 311 213 388\n",
+        "output": "1059\n"
+      },
+      {
+        "input": "15\n329 390 20 212 362 186 147 378 181 201 79 117 68 211 164\n",
+        "output": "1695\n"
+      },
+      {
+        "input": "30\n104 267 383 239 247 362 108 339 285 177 310 238 86 365 281 378 87 366 147 147 191 369 253 395 19 298 359 251 75 200\n",
+        "output": "4391\n"
+      },
+      {
+        "input": "50\n237 396 176 256 361 278 338 225 200 315 53 223 10 380 234 138 31 383 226 216 359 380 318 7 347 372 396 303 267 24 85 68 166 226 372 269 132 138 80 48 244 202 108 107 320 145 64 317 49 115\n",
+        "output": "6220\n"
+      },
+      {
+        "input": "80\n76 368 386 293 205 116 307 323 70 96 32 68 217 100 216 134 242 265 39 211 283 384 391 109 174 131 186 186 383 127 373 206 183 127 26 51 58 205 307 334 203 272 95 111 29 230 58 192 108 164 377 395 371 197 31 344 217 346 338 88 322 169 383 268 365 300 71 359 27 149 98 164 254 99 282 352 21 44 246 234\n",
+        "output": "9195\n"
+      },
+      {
+        "input": "120\n271 341 112 269 297 201 73 156 213 76 188 332 176 379 182 62 111 213 253 199 233 341 66 45 264 158 309 295 258 287 350 169 117 72 280 395 109 274 287 229 386 161 154 181 399 307 15 325 354 228 93 242 209 272 58 267 119 257 194 226 95 44 258 147 134 22 15 63 272 176 172 106 266 59 257 278 198 68 170 327 85 125 193 338 96 345 30 76 106 88 286 219 182 281 170 116 60 23 217 63 172 41 29 359 13 215 243 62 96 44 165 154 316 198 83 69 87 39 45 25\n",
+        "output": "12599\n"
+      }
+    ]
+  },
+  {
+    "slug": "longest-palindromic-substring",
+    "title": "Longest Palindromic Substring",
+    "difficulty": "Medium",
+    "description": "Given a string s, return its longest palindromic substring. If several have the same length, return the leftmost.\n\nInput\n\ns on one line\n\nOutput\n\nthe substring\n\nConstraints\n\n1 <= s.length <= 1000\ns contains letters and digits.",
+    "samples": 2,
+    "tests": [
+      {
+        "input": "xracecarz\n",
+        "output": "racecar\n"
+      },
+      {
+        "input": "abcd\n",
+        "output": "a\n"
+      },
+      {
+        "input": "a\n",
+        "output": "a\n"
+      },
+      {
+        "input": "bb\n",
+        "output": "bb\n"
+      },
+      {
+        "input": "bbb\n",
+        "output": "bbb\n"
+      },
+      {
+        "input": "abaaa\n",
+        "output": "aba\n"
+      },
+      {
+        "input": "bacbbccc\n",
+        "output": "cbbc\n"
+      },
+      {
+        "input": "baababbababbbab\n",
+        "output": "ababbaba\n"
+      },
+      {
+        "input": "baacbcacaacabaaaaabaacacbaccaa\n",
+        "output": "abaaaaaba\n"
+      },
+      {
+        "input": "bbbbbbabaaabbbabbabbbbbbbbbababaababaabbaaabbaaaaa\n",
+        "output": "babbbbbbbbbab\n"
+      },
+      {
+        "input": "bbcccbababcbccccbabaccbbbbaaabacbbbbccaabcccabbbcacbaacacabbabcaacacccaccacbbbab\n",
+        "output": "cbababc\n"
+      },
+      {
+        "input": "babaabbbbbaaabbbaabbaaaabaabaaabbaaababaaabaababaabbabbaabaaabbabbaabaaaabababaabbbababbbabbaaaabbbbbbaabbabbbababaaabbb\n",
+        "output": "abaabbabbaaba\n"
+      }
+    ]
+  },
+  {
+    "slug": "palindromic-substrings",
+    "title": "Palindromic Substrings",
+    "difficulty": "Medium",
+    "description": "Given a string s, return how many of its substrings are palindromes. Substrings at different positions count separately.\n\nInput\n\ns on one line\n\nOutput\n\nthe number of palindromes\n\nConstraints\n\n1 <= s.length <= 1000\ns contains only lowercase English letters.",
+    "samples": 2,
+    "tests": [
+      {
+        "input": "level\n",
+        "output": "7\n"
+      },
+      {
+        "input": "aaa\n",
+        "output": "6\n"
+      },
+      {
+        "input": "a\n",
+        "output": "1\n"
+      },
+      {
+        "input": "ba\n",
+        "output": "2\n"
+      },
+      {
+        "input": "abc\n",
+        "output": "3\n"
+      },
+      {
+        "input": "babbb\n",
+        "output": "9\n"
+      },
+      {
+        "input": "acacccba\n",
+        "output": "13\n"
+      },
+      {
+        "input": "ababbbaabaaabba\n",
+        "output": "31\n"
+      },
+      {
+        "input": "abcbbcaabcabaccaabccabbabcabcb\n",
+        "output": "44\n"
+      },
+      {
+        "input": "bbbabbbabbbbaabaaababbababbbbaaabaaabaabbaaababaab\n",
+        "output": "132\n"
+      },
+      {
+        "input": "cbaaacbbbcccacbcabcacaccccabcaccabbbcbbbacccacbbbcbccbbbcabcbbaaaaccbcaaaaabbabb\n",
+        "output": "161\n"
+      },
+      {
+        "input": "babaaaaabbbbbababbbaaababbbbbbbbbaaabbabbbaaabbaaabbbababababaabbabababaabbabbabaaaababbababbabbbbabbbbababbaabaaaababba\n",
+        "output": "357\n"
+      }
+    ]
+  },
+  {
+    "slug": "decode-ways",
+    "title": "Decode Ways",
+    "difficulty": "Medium",
+    "description": "Letters are encoded as numbers: A is 1, B is 2, up to Z is 26. Given a string of digits s, return the number of ways to decode it. Codes with leading zeros such as 06 are not valid. The answer fits in a 32-bit integer.\n\nInput\n\ns on one line\n\nOutput\n\nthe number of ways\n\nConstraints\n\n1 <= s.length <= 100",
+    "samples": 2,
+    "tests": [
+      {
+        "input": "1225\n",
+        "output": "5\n"
+      },
+      {
+        "input": "30\n",
+        "output": "0\n"
+      },
+      {
+        "input": "8\n",
+        "output": "1\n"
+      },
+      {
+        "input": "54\n",
+        "output": "1\n"
+      },
+      {
+        "input": "251\n",
+        "output": "2\n"
+      },
+      {
+        "input": "65647\n",
+        "output": "1\n"
+      },
+      {
+        "input": "11332233\n",
+        "output": "9\n"
+      },
+      {
+        "input": "515133121141212\n",
+        "output": "160\n"
+      },
+      {
+        "input": "335783483222480763757723758437\n",
+        "output": "0\n"
+      },
+      {
+        "input": "631216222155152116265522264144\n",
+        "output": "8000\n"
+      },
+      {
+        "input": "231512265365231145215222126116\n",
+        "output": "14040\n"
+      },
+      {
+        "input": "410120617326283835990903807418\n",
+        "output": "0\n"
+      }
+    ]
+  },
+  {
+    "slug": "coin-change",
+    "title": "Coin Change",
+    "difficulty": "Medium",
+    "description": "Given coin values coins and an integer amount, return the fewest coins that add up to amount, or -1 if it is impossible. You have as many of each coin as you need.\n\nInput\n\nthe length of coins on one line, then its values on the next line\namount on one line\n\nOutput\n\nthe number of coins or -1\n\nConstraints\n\n1 <= coins.length <= 12\n1 <= coins[i] <= 10^4\n0 <= amount <= 10^4",
+    "samples": 2,
+    "tests": [
+      {
+        "input": "3\n2 5 9\n13\n",
+        "output": "3\n"
+      },
+      {
+        "input": "1\n4\n7\n",
+        "output": "-1\n"
+      },
+      {
+        "input": "2\n26 22\n28\n",
+        "output": "-1\n"
+      },
+      {
+        "input": "5\n15 22 18 33 36\n39\n",
+        "output": "-1\n"
+      },
+      {
+        "input": "3\n9 30 35\n10\n",
+        "output": "-1\n"
+      },
+      {
+        "input": "5\n16 7 9 3 31\n71\n",
+        "output": "3\n"
+      },
+      {
+        "input": "2\n11 31\n100\n",
+        "output": "-1\n"
+      },
+      {
+        "input": "3\n37 33 18\n127\n",
+        "output": "6\n"
+      },
+      {
+        "input": "1\n33\n209\n",
+        "output": "-1\n"
+      },
+      {
+        "input": "2\n37 4\n197\n",
+        "output": "8\n"
+      },
+      {
+        "input": "2\n26 8\n125\n",
+        "output": "-1\n"
+      },
+      {
+        "input": "2\n24 20\n106\n",
+        "output": "-1\n"
+      }
+    ]
+  },
+  {
+    "slug": "maximum-product-subarray",
+    "title": "Maximum Product Subarray",
+    "difficulty": "Medium",
+    "description": "Given an integer array nums, return the largest product of a non-empty contiguous subarray. Every product fits in a 32-bit integer.\n\nInput\n\nthe length of nums on one line, then its values on the next line\n\nOutput\n\nthe largest product\n\nConstraints\n\n1 <= nums.length <= 1000\n-10 <= nums[i] <= 10",
+    "samples": 2,
+    "tests": [
+      {
+        "input": "4\n3 -2 -4 1\n",
+        "output": "24\n"
+      },
+      {
+        "input": "1\n-5\n",
+        "output": "-5\n"
+      },
+      {
+        "input": "1\n-1\n",
+        "output": "-1\n"
+      },
+      {
+        "input": "2\n0 1\n",
+        "output": "1\n"
+      },
+      {
+        "input": "3\n1 1 -1\n",
+        "output": "1\n"
+      },
+      {
+        "input": "5\n-2 -1 -1 1 -1\n",
+        "output": "2\n"
+      },
+      {
+        "input": "8\n-2 1 1 -1 1 1 1 -1\n",
+        "output": "2\n"
+      },
+      {
+        "input": "15\n-1 -1 1 1 1 -1 0 -1 -1 -1 1 -1 1 1 -1\n",
+        "output": "1\n"
+      },
+      {
+        "input": "30\n1 -1 1 1 -1 -1 -1 1 -1 1 1 -1 -2 -1 1 1 1 -1 -1 1 1 1 -1 -1 1 -1 -1 1 -1 -1\n",
+        "output": "2\n"
+      },
+      {
+        "input": "50\n1 -1 -1 -1 -1 -1 -1 1 -1 1 1 -1 -1 -1 1 1 -1 1 1 1 -1 -1 -1 1 3 1 1 1 1 -1 -2 1 1 1 1 1 1 -1 -1 -1 -1 1 -1 1 -1 1 1 -1 -1 -1\n",
+        "output": "6\n"
+      },
+      {
+        "input": "80\n-1 -1 -1 -1 1 -1 0 1 -1 1 -1 1 0 -1 1 -1 -1 1 -1 1 1 -1 1 1 3 -1 1 1 -1 -1 0 -1 1 1 -1 -1 1 1 -1 1 -1 1 2 -1 -1 1 1 -1 1 -1 -1 -1 1 1 2 1 1 1 -1 1 -1 1 1 -1 1 1 -1 -1 1 -1 1 -1 3 -1 -1 -1 1 -1 -1 1\n",
+        "output": "12\n"
+      },
+      {
+        "input": "120\n-1 -1 -1 1 -1 -1 -1 1 -1 -1 -1 1 3 -1 -1 -1 -1 -1 3 1 -1 1 -1 1 1 1 1 1 1 1 2 -1 1 -1 -1 -1 -1 -1 -1 -1 -1 1 0 1 1 1 -1 -1 3 -1 1 1 1 1 1 1 1 -1 -1 -1 1 -1 -1 -1 -1 1 1 -1 1 1 1 1 1 -1 -1 1 -1 1 1 -1 1 1 -1 1 -2 -1 -1 1 -1 -1 0 1 1 1 -1 -1 0 -1 -1 -1 1 1 3 -1 1 1 1 -1 -1 -1 1 1 1 -1 -1 1 1 -1 -1 -1\n",
+        "output": "18\n"
+      }
+    ]
+  },
+  {
+    "slug": "word-break",
+    "title": "Word Break",
+    "difficulty": "Medium",
+    "description": "Given a string s and a list of words wordDict, return true if s can be split into words from wordDict. A word may be used several times.\n\nInput\n\ns on one line\nthe length of wordDict on one line, then one string per line\n\nOutput\n\ntrue or false\n\nConstraints\n\n1 <= s.length <= 300\n1 <= wordDict.length <= 500\n1 <= wordDict[i].length <= 20",
+    "samples": 2,
+    "tests": [
+      {
+        "input": "flashcards\n3\nflash\ncard\ncards\n",
+        "output": "true\n"
+      },
+      {
+        "input": "rooms\n1\nroom\n",
+        "output": "false\n"
+      },
+      {
+        "input": "acacb\n2\nac\nb\n",
+        "output": "true\n"
+      },
+      {
+        "input": "bccacbca\n3\nbaca\nbcca\ncbca\n",
+        "output": "true\n"
+      },
+      {
+        "input": "cbcaabcacbca\n4\nca\ncb\ncbca\nccab\n",
+        "output": "false\n"
+      },
+      {
+        "input": "ac\n5\naa\nb\nbaa\nbbcb\ncb\n",
+        "output": "false\n"
+      },
+      {
+        "input": "aabccba\n6\na\nacab\nba\ncaaa\ncba\ncbb\n",
+        "output": "false\n"
+      },
+      {
+        "input": "bbcabbccbbacb\n6\na\nb\nbb\nc\nca\ncc\n",
+        "output": "true\n"
+      },
+      {
+        "input": "cccabbcbbcbbccc\n6\nbbc\nc\nca\ncb\ncc\nccc\n",
+        "output": "true\n"
+      },
+      {
+        "input": "cacbbccccccbbacabbbcbbc\n8\na\nbab\nbb\nbbcc\nc\ncabb\ncba\ncc\n",
+        "output": "false\n"
+      },
+      {
+        "input": "cbcbcabcaabcaa\n10\na\nac\naca\nb\nbcaa\nca\ncb\ncbab\ncc\nccbc\n",
+        "output": "true\n"
+      },
+      {
+        "input": "caaaaabbbaabbaaaaacbacaaaaabacaaccbacaacbbaacaaccaacaaab\n10\na\naa\naaa\naaab\nbaac\nbbaa\nc\ncaa\ncaac\ncba\n",
+        "output": "true\n"
+      }
+    ]
+  },
+  {
+    "slug": "longest-increasing-subsequence",
+    "title": "Longest Increasing Subsequence",
+    "difficulty": "Medium",
+    "description": "Given an integer array nums, return the length of its longest strictly increasing subsequence.\n\nInput\n\nthe length of nums on one line, then its values on the next line\n\nOutput\n\nthe length\n\nConstraints\n\n1 <= nums.length <= 1000\n-10^4 <= nums[i] <= 10^4",
+    "samples": 2,
+    "tests": [
+      {
+        "input": "6\n4 1 6 2 8 3\n",
+        "output": "3\n"
+      },
+      {
+        "input": "2\n5 5\n",
+        "output": "1\n"
+      },
+      {
+        "input": "1\n-86\n",
+        "output": "1\n"
+      },
+      {
+        "input": "2\n-64 66\n",
+        "output": "2\n"
+      },
+      {
+        "input": "3\n17 -45 55\n",
+        "output": "2\n"
+      },
+      {
+        "input": "5\n-14 43 60 42 -40\n",
+        "output": "3\n"
+      },
+      {
+        "input": "8\n68 83 18 7 -31 9 73 -52\n",
+        "output": "3\n"
+      },
+      {
+        "input": "15\n-90 -46 -20 -47 -80 98 76 -37 -33 -46 39 -79 -77 12 91\n",
+        "output": "6\n"
+      },
+      {
+        "input": "30\n-78 -75 30 -23 -89 -90 63 0 -29 47 -40 90 75 -54 -41 -91 -82 90 12 47 -13 -95 74 -7 -18 18 84 82 8 -41\n",
+        "output": "8\n"
+      },
+      {
+        "input": "50\n92 -97 -77 -61 40 43 -11 97 78 -33 64 -86 -58 -44 1 49 -17 84 -62 86 -5 -54 54 27 53 -54 -28 4 -80 91 -79 -80 27 -69 66 -56 30 -55 54 21 21 -5 -97 -37 -96 -62 -45 10 -71 23\n",
+        "output": "11\n"
+      },
+      {
+        "input": "80\n4 84 95 -87 88 -63 95 25 78 82 -74 -3 11 -37 17 7 -59 -63 48 46 -76 -9 38 96 66 -77 42 22 58 -63 -86 14 -22 -33 -11 70 -66 -77 20 -65 -1 78 -58 58 -60 72 26 -52 67 -39 91 -88 -16 82 50 -78 -81 -64 19 -94 11 -73 72 11 22 -55 -35 47 -28 58 32 27 -91 -27 73 -67 -8 -97 51 -22\n",
+        "output": "13\n"
+      },
+      {
+        "input": "120\n-92 99 -59 29 -55 58 9 -92 -23 32 -96 91 -23 69 75 -83 66 19 76 88 -31 -18 41 40 -2 19 -3 -81 -6 -49 -42 21 -68 51 82 -88 -20 42 92 -2 6 -12 68 -61 -19 -19 70 21 -55 -96 -70 45 68 -43 2 -37 -8 14 -81 15 -43 48 95 -46 50 -8 7 63 41 40 39 94 -61 70 46 70 1 92 72 63 -45 -48 -69 38 74 -60 -27 -56 -98 67 17 78 82 99 36 81 -14 -85 20 94 -6 -97 95 62 50 29 -2 -14 -30 -99 -89 31 5 54 -82 -31 96 -24 -51 90\n",
+        "output": "22\n"
+      }
+    ]
+  },
+  {
+    "slug": "partition-equal-subset-sum",
+    "title": "Partition Equal Subset Sum",
+    "difficulty": "Medium",
+    "description": "Given an array nums of positive integers, return true if it can be split into two groups with the same sum.\n\nInput\n\nthe length of nums on one line, then its values on the next line\n\nOutput\n\ntrue or false\n\nConstraints\n\n1 <= nums.length <= 200\n1 <= nums[i] <= 100",
+    "samples": 2,
+    "tests": [
+      {
+        "input": "4\n2 6 5 3\n",
+        "output": "true\n"
+      },
+      {
+        "input": "2\n1 4\n",
+        "output": "false\n"
+      },
+      {
+        "input": "3\n5 8 3\n",
+        "output": "true\n"
+      },
+      {
+        "input": "4\n7 5 2 8\n",
+        "output": "false\n"
+      },
+      {
+        "input": "5\n8 6 4 2 4\n",
+        "output": "true\n"
+      },
+      {
+        "input": "6\n5 8 3 1 6 5\n",
+        "output": "true\n"
+      },
+      {
+        "input": "8\n31 19 31 45 43 33 12 17\n",
+        "output": "false\n"
+      },
+      {
+        "input": "15\n26 50 27 24 12 52 3 16 45 11 17 44 6 30 12\n",
+        "output": "false\n"
+      },
+      {
+        "input": "30\n24 24 38 52 18 53 26 47 12 47 43 51 5 18 59 35 19 5 4 25 31 21 27 12 34 50 24 2 21 56\n",
+        "output": "false\n"
+      },
+      {
+        "input": "50\n48 15 4 8 42 23 50 55 26 59 54 44 39 43 40 46 50 53 30 45 55 48 58 60 25 43 51 13 34 48 55 24 51 46 11 20 3 44 60 21 28 19 22 41 5 31 7 23 2 34\n",
+        "output": "true\n"
+      },
+      {
+        "input": "80\n39 26 37 45 11 46 5 3 54 44 51 15 55 54 48 54 14 31 45 17 9 52 17 51 23 21 27 30 34 45 24 57 24 50 6 14 13 29 28 45 23 32 46 51 27 2 52 54 6 9 39 51 45 24 55 10 43 50 37 34 45 51 49 17 42 28 23 40 50 45 52 6 17 49 13 20 43 29 19 54\n",
+        "output": "false\n"
+      },
+      {
+        "input": "120\n26 52 38 1 51 56 31 42 21 46 31 33 46 52 26 22 8 49 14 54 3 42 5 22 3 28 15 21 40 56 58 45 55 24 58 13 59 26 46 3 42 20 5 49 14 51 5 60 29 26 31 10 11 13 1 60 13 33 32 26 31 55 24 31 16 25 44 25 18 20 17 28 11 17 21 54 7 17 56 1 39 47 50 10 57 31 33 21 37 34 43 23 46 43 27 45 9 34 54 56 55 19 11 44 50 23 11 59 10 44 44 59 2 14 15 14 13 33 10 10\n",
+        "output": "false\n"
+      }
+    ]
+  },
+  {
+    "slug": "unique-paths",
+    "title": "Unique Paths",
+    "difficulty": "Medium",
+    "description": "A robot starts in the top left cell of an m x n grid and can only move right or down. Return the number of different paths to the bottom right cell. The answer is at most 2 * 10^9.\n\nInput\n\nm on one line\nn on one line\n\nOutput\n\nthe number of paths\n\nConstraints\n\n1 <= m, n <= 100",
+    "samples": 2,
+    "tests": [
+      {
+        "input": "3\n4\n",
+        "output": "10\n"
+      },
+      {
+        "input": "1\n5\n",
+        "output": "1\n"
+      },
+      {
+        "input": "1\n4\n",
+        "output": "1\n"
+      },
+      {
+        "input": "2\n2\n",
+        "output": "2\n"
+      },
+      {
+        "input": "6\n5\n",
+        "output": "126\n"
+      },
+      {
+        "input": "3\n3\n",
+        "output": "6\n"
+      },
+      {
+        "input": "5\n2\n",
+        "output": "5\n"
+      },
+      {
+        "input": "5\n6\n",
+        "output": "126\n"
+      },
+      {
+        "input": "1\n2\n",
+        "output": "1\n"
+      },
+      {
+        "input": "12\n7\n",
+        "output": "12376\n"
+      },
+      {
+        "input": "6\n8\n",
+        "output": "792\n"
+      },
+      {
+        "input": "3\n2\n",
+        "output": "3\n"
+      }
+    ]
+  },
+  {
+    "slug": "longest-common-subsequence",
+    "title": "Longest Common Subsequence",
+    "difficulty": "Medium",
+    "description": "Given two strings text1 and text2, return the length of their longest common subsequence, or 0 if they have none.\n\nInput\n\ntext1 on one line\ntext2 on one line\n\nOutput\n\nthe length\n\nConstraints\n\n1 <= text1.length, text2.length <= 1000\nBoth contain only lowercase English letters.",
+    "samples": 2,
+    "tests": [
+      {
+        "input": "planet\nplate\n",
+        "output": "4\n"
+      },
+      {
+        "input": "abc\nxyz\n",
+        "output": "0\n"
+      },
+      {
+        "input": "a\ndaababab\n",
+        "output": "1\n"
+      },
+      {
+        "input": "aa\ndcbadcbbbcaccdcbddbbddaacacaaaaadabdacbaabbdcaacdbccdbddbabddcbdaaacbdddbaddcdcb\n",
+        "output": "2\n"
+      },
+      {
+        "input": "cba\ncccaddcddacacbbbdddaaacdccadbd\n",
+        "output": "3\n"
+      },
+      {
+        "input": "badbc\na\n",
+        "output": "1\n"
+      },
+      {
+        "input": "baaddaba\nbcccccadbaaddbbaabccacbcaacbaababdccbababcacaabbcbddadddddcbacbdccbdbcabdcddbacddacddcddaccadadbcbbabdaababbdbbbcacbcdab\n",
+        "output": "8\n"
+      },
+      {
+        "input": "abcbdabadadcdbc\naccddbbabcbadccadadcbaabddaddcccccacbcdbbacddcabcd\n",
+        "output": "15\n"
+      },
+      {
+        "input": "dbbdddbbcacddacadbccbdbbadcacc\ndabac\n",
+        "output": "5\n"
+      },
+      {
+        "input": "bdbabbaaacbbabaabddbcaddcddacabccddbacadddcdcaccac\nbdbcd\n",
+        "output": "5\n"
+      },
+      {
+        "input": "adbcdacdbcaccabbbcbcadbaaddbbabcdbcccbcbdacdbaacdbadbcabcacbbbadccdabcbbdcdbcdda\ncdcaaaca\n",
+        "output": "8\n"
+      },
+      {
+        "input": "accadaddadbdaababdbdaabacbccddcdabddadbacabbabbbdaaacdbdbdddbaacdddababaacaddddbdddccbdacbcbddcaccbcaaddabdacdddacaacbcd\nddaaddcddbdadacddbddbbadcbddbcabcbbbbabcdaacdbacdcdbbadadbdabcbcdcdbaacdadcdbdacdaaddadcbaddaacbdcbabacaabadcdbaddcaadbc\n",
+        "output": "79\n"
+      }
+    ]
+  },
+  {
+    "slug": "best-time-to-buy-and-sell-stock-with-cooldown",
+    "title": "Best Time to Buy And Sell Stock With Cooldown",
+    "difficulty": "Medium",
+    "description": "prices[i] is the price of a stock on day i. You may buy and sell as often as you like, holding at most one share at a time. After you sell, you cannot buy on the next day. Return the best total profit.\n\nInput\n\nthe length of prices on one line, then its values on the next line\n\nOutput\n\nthe best profit\n\nConstraints\n\n1 <= prices.length <= 1000\n0 <= prices[i] <= 1000",
+    "samples": 2,
+    "tests": [
+      {
+        "input": "5\n2 5 1 4 8\n",
+        "output": "7\n"
+      },
+      {
+        "input": "2\n9 3\n",
+        "output": "0\n"
+      },
+      {
+        "input": "1\n62\n",
+        "output": "0\n"
+      },
+      {
+        "input": "2\n101 120\n",
+        "output": "19\n"
+      },
+      {
+        "input": "3\n48 76 29\n",
+        "output": "28\n"
+      },
+      {
+        "input": "5\n177 141 120 72 68\n",
+        "output": "0\n"
+      },
+      {
+        "input": "8\n108 188 57 111 199 31 22 75\n",
+        "output": "221\n"
+      },
+      {
+        "input": "15\n59 38 123 5 4 85 78 170 142 84 46 136 90 36 163\n",
+        "output": "468\n"
+      },
+      {
+        "input": "30\n45 132 156 48 123 140 31 196 149 57 16 57 173 178 163 131 113 150 23 148 165 91 152 24 2 14 0 142 100 129\n",
+        "output": "817\n"
+      },
+      {
+        "input": "50\n11 117 96 148 165 172 134 35 174 83 9 191 81 132 0 88 10 38 43 13 149 26 159 181 22 113 145 29 83 194 50 165 129 62 96 54 121 131 8 23 33 22 99 182 9 175 151 175 69 5\n",
+        "output": "1301\n"
+      },
+      {
+        "input": "80\n176 190 132 4 55 154 5 125 59 186 49 5 196 183 138 110 175 24 174 132 170 170 157 114 53 59 108 103 71 95 49 200 124 48 135 125 180 160 10 138 186 190 117 50 184 96 109 17 10 140 178 39 13 68 17 160 121 74 95 35 40 103 178 180 81 155 84 123 80 120 185 126 107 169 30 124 45 10 87 119\n",
+        "output": "2140\n"
+      },
+      {
+        "input": "120\n182 53 13 35 81 131 8 1 84 151 190 185 40 145 76 134 72 67 91 47 174 129 176 141 14 200 48 3 104 144 10 67 53 100 89 196 24 69 2 145 143 162 191 63 13 142 9 199 42 200 35 72 130 9 108 17 88 177 116 45 177 105 131 154 155 130 118 63 96 141 104 62 102 70 37 8 99 164 143 5 120 155 97 87 8 79 87 36 74 90 177 163 23 9 31 50 93 47 27 106 133 77 108 165 142 24 184 74 2 151 126 167 46 163 19 13 183 35 3 20\n",
+        "output": "3364\n"
+      }
+    ]
+  },
+  {
+    "slug": "coin-change-ii",
+    "title": "Coin Change II",
+    "difficulty": "Medium",
+    "description": "Given coin values coins and an integer amount, return the number of combinations of coins that add up to amount. You have as many of each coin as you need. The answer fits in a 32-bit integer.\n\nInput\n\namount on one line\nthe length of coins on one line, then its values on the next line\n\nOutput\n\nthe number of combinations\n\nConstraints\n\n0 <= amount <= 1000\n1 <= coins.length <= 20\nAll coin values are distinct.",
+    "samples": 2,
+    "tests": [
+      {
+        "input": "6\n3\n1 2 5\n",
+        "output": "5\n"
+      },
+      {
+        "input": "3\n1\n2\n",
+        "output": "0\n"
+      },
+      {
+        "input": "0\n2\n12 5\n",
+        "output": "1\n"
+      },
+      {
+        "input": "3\n5\n8 4 10 1 5\n",
+        "output": "1\n"
+      },
+      {
+        "input": "21\n4\n8 9 1 11\n",
+        "output": "9\n"
+      },
+      {
+        "input": "46\n3\n10 8 13\n",
+        "output": "2\n"
+      },
+      {
+        "input": "28\n3\n14 6 11\n",
+        "output": "2\n"
+      },
+      {
+        "input": "51\n4\n9 14 6 8\n",
+        "output": "8\n"
+      },
+      {
+        "input": "34\n1\n10\n",
+        "output": "0\n"
+      },
+      {
+        "input": "14\n1\n10\n",
+        "output": "0\n"
+      },
+      {
+        "input": "32\n4\n8 1 6 7\n",
+        "output": "39\n"
+      },
+      {
+        "input": "16\n2\n9 6\n",
+        "output": "0\n"
+      }
+    ]
+  },
+  {
+    "slug": "target-sum",
+    "title": "Target Sum",
+    "difficulty": "Medium",
+    "description": "Put a + or a - in front of every value in nums and add everything up. Return the number of ways to reach target.\n\nInput\n\nthe length of nums on one line, then its values on the next line\ntarget on one line\n\nOutput\n\nthe number of ways\n\nConstraints\n\n1 <= nums.length <= 20\n0 <= nums[i] <= 100\n-1000 <= target <= 1000",
+    "samples": 2,
+    "tests": [
+      {
+        "input": "4\n2 1 3 2\n2\n",
+        "output": "3\n"
+      },
+      {
+        "input": "1\n5\n4\n",
+        "output": "0\n"
+      },
+      {
+        "input": "1\n5\n-4\n",
+        "output": "0\n"
+      },
+      {
+        "input": "3\n6 2 2\n4\n",
+        "output": "0\n"
+      },
+      {
+        "input": "5\n3 4 3 6 1\n8\n",
+        "output": "0\n"
+      },
+      {
+        "input": "7\n2 4 1 6 6 3 3\n-8\n",
+        "output": "0\n"
+      },
+      {
+        "input": "9\n3 0 0 3 6 5 5 5 5\n0\n",
+        "output": "48\n"
+      },
+      {
+        "input": "11\n2 0 5 2 5 1 1 5 6 0 1\n-6\n",
+        "output": "104\n"
+      },
+      {
+        "input": "13\n3 4 6 3 3 5 1 3 0 6 5 1 3\n-5\n",
+        "output": "446\n"
+      },
+      {
+        "input": "15\n5 2 1 5 1 4 0 4 1 0 0 5 6 6 0\n-5\n",
+        "output": "0\n"
+      },
+      {
+        "input": "17\n1 3 4 1 4 1 6 2 4 2 3 2 6 0 6 1 0\n-1\n",
+        "output": "0\n"
+      },
+      {
+        "input": "19\n5 1 4 1 0 6 2 0 3 3 5 1 3 4 2 0 2 6 0\n6\n",
+        "output": "26736\n"
+      }
+    ]
+  },
+  {
+    "slug": "interleaving-string",
+    "title": "Interleaving String",
+    "difficulty": "Medium",
+    "description": "Given strings s1, s2 and s3, return true if s3 can be formed by mixing s1 and s2 while keeping the letters of each in order.\n\nInput\n\ns1 on one line\ns2 on one line\ns3 on one line\n\nOutput\n\ntrue or false\n\nConstraints\n\n1 <= s1.length, s2.length <= 100\n1 <= s3.length <= 200",
+    "samples": 2,
+    "tests": [
+      {
+        "input": "ace\nbd\nabcde\n",
+        "output": "true\n"
+      },
+      {
+        "input": "ab\ncd\nacdbx\n",
+        "output": "false\n"
+      },
+      {
+        "input": "b\nb\nbb\n",
+        "output": "true\n"
+      },
+      {
+        "input": "ccaaba\naccaac\ncacccaaaacba\n",
+        "output": "true\n"
+      },
+      {
+        "input": "a\nacbaaacbacb\nacaacbbaabca\n",
+        "output": "false\n"
+      },
+      {
+        "input": "cbaaaccccacaccaaa\naacaaabbccacacba\nacabaacaaaacbcbccccaacaccacaacaba\n",
+        "output": "true\n"
+      },
+      {
+        "input": "a\nbbbcacacbbcaa\nbbbcacaacbbcaa\n",
+        "output": "true\n"
+      },
+      {
+        "input": "aabcbbcca\nbaccacbc\nabaaccacbcbcbbcca\n",
+        "output": "true\n"
+      },
+      {
+        "input": "bbcbcaccabbccbcba\naaacaabbcbcbabbbcbbbaabaccbbaccc\nabbcaabccaccabbcaabbcbccbbcababbbcbbbaabaccbbaccc\n",
+        "output": "true\n"
+      },
+      {
+        "input": "caaaaaabbababaabcbcababbbbaaacab\nabacccababccbbccaacaaaccbcbbaabcccac\nacbacacaaaacaababbcbcbababccbaabacbaccabaaaacbbcbbbcbbaaaaacbabcccac\n",
+        "output": "true\n"
+      },
+      {
+        "input": "bccacbbabbaaacba\nbcacabbabbaacabbbbbaca\nbcbaacabcaabababbabbcbbcabbaaacbaacbbc\n",
+        "output": "false\n"
+      },
+      {
+        "input": "aabbbbcbaaaabbaccaab\nccbbbbbaccbbabcacaaabaccbba\nbccbbaaabacbcaaaacbcbcbbbaabaabbcaabcabacbbbcba\n",
+        "output": "false\n"
+      }
+    ]
+  },
+  {
+    "slug": "longest-increasing-path-in-a-matrix",
+    "title": "Longest Increasing Path In a Matrix",
+    "difficulty": "Hard",
+    "description": "Given a matrix of integers, return the length of the longest strictly increasing path. You can move up, down, left and right.\n\nInput\n\nthe rows and columns of matrix on one line, then one row per line\n\nOutput\n\nthe length\n\nConstraints\n\n1 <= rows, columns <= 100\n0 <= matrix[i][j] <= 10^6",
+    "samples": 2,
+    "tests": [
+      {
+        "input": "3 3\n7 8 1\n6 2 3\n5 4 9\n",
+        "output": "6\n"
+      },
+      {
+        "input": "1 2\n2 2\n",
+        "output": "1\n"
+      },
+      {
+        "input": "1 1\n19\n",
+        "output": "1\n"
+      },
+      {
+        "input": "1 3\n4 27 25\n",
+        "output": "2\n"
+      },
+      {
+        "input": "3 4\n9 32 36 35\n27 6 20 7\n33 39 5 34\n",
+        "output": "4\n"
+      },
+      {
+        "input": "2 3\n15 4 35\n30 11 13\n",
+        "output": "4\n"
+      },
+      {
+        "input": "5 3\n18 11 40\n16 29 5\n13 20 9\n35 40 5\n40 39 6\n",
+        "output": "4\n"
+      },
+      {
+        "input": "3 2\n10 21\n23 5\n20 18\n",
+        "output": "4\n"
+      },
+      {
+        "input": "3 1\n15\n29\n32\n",
+        "output": "3\n"
+      },
+      {
+        "input": "2 4\n32 39 24 1\n3 24 3 20\n",
+        "output": "3\n"
+      },
+      {
+        "input": "7 4\n15 29 32 26\n10 5 28 30\n15 5 17 25\n21 17 32 9\n14 24 34 37\n5 26 34 24\n14 19 33 10\n",
+        "output": "5\n"
+      },
+      {
+        "input": "7 3\n4 29 17\n7 28 34\n23 40 39\n2 33 2\n23 33 35\n23 8 8\n28 13 37\n",
+        "output": "6\n"
+      }
+    ]
+  },
+  {
+    "slug": "distinct-subsequences",
+    "title": "Distinct Subsequences",
+    "difficulty": "Hard",
+    "description": "Given two strings s and t, return the number of different subsequences of s that equal t. The answer fits in a 32-bit integer.\n\nInput\n\ns on one line\nt on one line\n\nOutput\n\nthe number of subsequences\n\nConstraints\n\n1 <= s.length, t.length <= 1000\nBoth contain only letters.",
+    "samples": 2,
+    "tests": [
+      {
+        "input": "decks\ndks\n",
+        "output": "1\n"
+      },
+      {
+        "input": "aaa\naa\n",
+        "output": "3\n"
+      },
+      {
+        "input": "c\nb\n",
+        "output": "0\n"
+      },
+      {
+        "input": "bb\nabc\n",
+        "output": "0\n"
+      },
+      {
+        "input": "cbb\nb\n",
+        "output": "2\n"
+      },
+      {
+        "input": "aabcc\nabb\n",
+        "output": "0\n"
+      },
+      {
+        "input": "bbcacabc\nab\n",
+        "output": "2\n"
+      },
+      {
+        "input": "babcaaaaaaacccc\ncb\n",
+        "output": "0\n"
+      },
+      {
+        "input": "bbcacccaabbcbcbccbcaacaabaacbb\nab\n",
+        "output": "40\n"
+      },
+      {
+        "input": "bbcaaacbcabaccababbabcaabcabab\ncaacc\n",
+        "output": "141\n"
+      },
+      {
+        "input": "ccbcbabaaaacacccbcbacbabbbcacc\nbbcac\n",
+        "output": "308\n"
+      },
+      {
+        "input": "cbbaabbabacaccbbbacbcacabcacaa\nabba\n",
+        "output": "460\n"
+      }
+    ]
+  },
+  {
+    "slug": "edit-distance",
+    "title": "Edit Distance",
+    "difficulty": "Medium",
+    "description": "Given two strings word1 and word2, return the least number of operations that turn word1 into word2. An operation inserts, deletes or replaces one character.\n\nInput\n\nword1 on one line\nword2 on one line\n\nOutput\n\nthe number of operations\n\nConstraints\n\n1 <= word1.length, word2.length <= 500\nBoth contain only lowercase English letters.",
+    "samples": 2,
+    "tests": [
+      {
+        "input": "flask\nflash\n",
+        "output": "1\n"
+      },
+      {
+        "input": "ab\nxyz\n",
+        "output": "3\n"
+      },
+      {
+        "input": "a\ncbccdabc\n",
+        "output": "7\n"
+      },
+      {
+        "input": "ab\ncaccddaaaddcdaadbbdacdababbcbdaabdacbccabccddaabbb\n",
+        "output": "48\n"
+      },
+      {
+        "input": "bca\nabbbdddaddbbdddadcdabdbddaadcddcdabaddacaadcdaaccdabcbabdbbcddcacdaadbbdccacbccc\n",
+        "output": "77\n"
+      },
+      {
+        "input": "bbcdb\ncca\n",
+        "output": "4\n"
+      },
+      {
+        "input": "adbadbac\naacaddab\n",
+        "output": "4\n"
+      },
+      {
+        "input": "dcbadddbdcaaabc\ncccddadddcbcdbbcabdacdcdcddbaccdcdacdcbdbdadbaadda\n",
+        "output": "37\n"
+      },
+      {
+        "input": "adcdcabbdbcbaacaccdbaaddaddacb\ncbdbaadaabccdbadadcbaaabacbcbb\n",
+        "output": "20\n"
+      },
+      {
+        "input": "bdaadbacbcdddadbdaaabcacaadcbbddcdadcbdcadbbbbcdbb\nccddabcbdcdbabbcadcdccabbdcdacdbdccadbacbbacacbbbd\n",
+        "output": "28\n"
+      },
+      {
+        "input": "abddadbbbbccbdadadbcbbdbabcaddadaccdbbcabbcacdadacaccdaddcddaacdcaddbcadadabcdab\ncdcacccd\n",
+        "output": "72\n"
+      },
+      {
+        "input": "bbbababdabbdcdbbadbdaabcdcccbdddbabbbacdccadccbdcabddcacdaabccccbddccccadccabcbbabddbaacbbabdbbcddbdacbccdbdcadcabacaadb\naba\n",
+        "output": "117\n"
+      }
+    ]
+  },
+  {
+    "slug": "burst-balloons",
+    "title": "Burst Balloons",
+    "difficulty": "Hard",
+    "description": "nums[i] is the number on balloon i. Bursting a balloon earns left * number * right coins, where left and right are the numbers on its current neighbours, or 1 if there is none. Return the most coins you can earn by bursting all balloons.\n\nInput\n\nthe length of nums on one line, then its values on the next line\n\nOutput\n\nthe most coins\n\nConstraints\n\n1 <= nums.length <= 100\n0 <= nums[i] <= 100",
+    "samples": 2,
+    "tests": [
+      {
+        "input": "3\n4 2 6\n",
+        "output": "78\n"
+      },
+      {
+        "input": "1\n7\n",
+        "output": "7\n"
+      },
+      {
+        "input": "1\n19\n",
+        "output": "19\n"
+      },
+      {
+        "input": "2\n21 11\n",
+        "output": "252\n"
+      },
+      {
+        "input": "3\n17 12 7\n",
+        "output": "1564\n"
+      },
+      {
+        "input": "5\n21 29 27 29 2\n",
+        "output": "41649\n"
+      },
+      {
+        "input": "8\n8 26 0 18 5 9 29 15\n",
+        "output": "33645\n"
+      },
+      {
+        "input": "15\n28 15 28 27 3 13 24 7 11 14 25 2 11 14 15\n",
+        "output": "112047\n"
+      },
+      {
+        "input": "30\n30 15 11 14 16 14 12 8 18 7 16 30 10 7 14 11 13 30 22 17 23 12 19 11 12 4 1 26 23 26\n",
+        "output": "245440\n"
+      },
+      {
+        "input": "40\n24 26 27 0 6 28 15 29 23 9 2 12 13 22 7 11 16 22 12 14 17 8 13 23 9 0 2 8 16 22 11 15 23 18 2 5 5 15 17 13\n",
+        "output": "271130\n"
+      },
+      {
+        "input": "40\n12 9 0 13 23 21 21 26 27 24 28 2 2 9 20 20 30 19 0 10 12 13 13 0 3 13 5 9 3 23 15 28 23 19 11 14 12 16 17 10\n",
+        "output": "293762\n"
+      },
+      {
+        "input": "40\n11 10 11 14 16 6 20 6 9 2 29 5 3 15 17 5 1 11 28 19 2 11 10 12 23 0 21 24 19 0 5 3 12 6 23 3 13 26 2 18\n",
+        "output": "216733\n"
+      }
+    ]
+  },
+  {
+    "slug": "regular-expression-matching",
+    "title": "Regular Expression Matching",
+    "difficulty": "Hard",
+    "description": "Given a string s and a pattern p, return true if p matches all of s. In the pattern, '.' matches any one character and '*' matches zero or more of the character before it.\n\nInput\n\ns on one line\np on one line\n\nOutput\n\ntrue or false\n\nConstraints\n\n1 <= s.length, p.length <= 20\ns contains only lowercase English letters.\nEvery '*' follows a letter or '.'.",
+    "samples": 2,
+    "tests": [
+      {
+        "input": "cards\nca.*s\n",
+        "output": "true\n"
+      },
+      {
+        "input": "ab\na*\n",
+        "output": "false\n"
+      },
+      {
+        "input": "b\nb*\n",
+        "output": "true\n"
+      },
+      {
+        "input": "bb\nbb*\n",
+        "output": "true\n"
+      },
+      {
+        "input": "aab\naba*.\n",
+        "output": "false\n"
+      },
+      {
+        "input": "bbba\nb*.a*\n",
+        "output": "true\n"
+      },
+      {
+        "input": "aaaabab\na.aabab\n",
+        "output": "true\n"
+      },
+      {
+        "input": "b\nb\n",
+        "output": "true\n"
+      },
+      {
+        "input": "ab\nbb*\n",
+        "output": "false\n"
+      },
+      {
+        "input": "aab\n.a*b\n",
+        "output": "true\n"
+      },
+      {
+        "input": "bbaabbabbaaaaabbba\n..aa*b*..ba*aa*bb*.\n",
+        "output": "true\n"
+      },
+      {
+        "input": "bbbbbaba\nbbbb*b.ba\n",
+        "output": "true\n"
+      }
+    ]
+  },
+  {
     "slug": "number-of-islands",
     "title": "Number of Islands",
     "difficulty": "Medium",
