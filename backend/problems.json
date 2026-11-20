@@ -3583,6 +3583,405 @@
     ]
   },
   {
+    "slug": "single-number",
+    "title": "Single Number",
+    "difficulty": "Easy",
+    "description": "Every value in nums appears exactly twice, except for one that appears once. Return that one. Try to use O(1) extra space.\n\nInput\n\nthe length of nums on one line, then its values on the next line\n\nOutput\n\nthe single value\n\nConstraints\n\n1 <= nums.length <= 1000\n-30000 <= nums[i] <= 30000",
+    "samples": 2,
+    "tests": [
+      {
+        "input": "3\n5 3 5\n",
+        "output": "3\n"
+      },
+      {
+        "input": "1\n8\n",
+        "output": "8\n"
+      },
+      {
+        "input": "1\n-85\n",
+        "output": "-85\n"
+      },
+      {
+        "input": "3\n68 68 -14\n",
+        "output": "-14\n"
+      },
+      {
+        "input": "5\n-271 182 9 182 9\n",
+        "output": "-271\n"
+      },
+      {
+        "input": "9\n136 -144 177 -98 -98 -144 -238 -238 177\n",
+        "output": "136\n"
+      },
+      {
+        "input": "15\n-88 49 195 22 -49 -152 -233 49 -233 -88 16 195 -152 16 22\n",
+        "output": "-49\n"
+      },
+      {
+        "input": "29\n220 183 -118 183 67 209 -118 143 -114 -114 290 290 143 259 -287 67 259 46 155 243 -48 -287 -48 -37 220 -37 46 243 209\n",
+        "output": "155\n"
+      },
+      {
+        "input": "59\n115 -150 -195 -59 130 149 -262 289 -9 -12 -217 -16 111 -262 111 -198 -195 -150 -196 -111 115 -249 50 50 -16 -217 244 289 -224 231 244 214 216 170 130 -267 -267 -292 149 225 216 170 -111 -224 173 173 225 -226 214 93 -292 -196 -226 -198 -9 -249 231 -59 93\n",
+        "output": "-12\n"
+      },
+      {
+        "input": "99\n48 -295 -54 85 79 85 37 -185 55 87 -218 231 -295 75 30 44 91 -185 -19 -146 229 -155 36 282 -265 231 165 -106 -10 282 75 123 83 -125 15 79 -20 -196 55 206 -155 76 37 90 15 -89 30 123 191 76 -146 -10 58 -89 -203 87 180 162 -265 91 58 182 -184 -53 36 90 -106 229 -12 -54 162 182 180 -196 48 83 281 -125 208 -184 44 -218 -32 -20 -12 -53 191 193 -203 -136 -32 281 -19 -46 193 165 206 -46 208\n",
+        "output": "-136\n"
+      },
+      {
+        "input": "119\n258 80 -47 -210 7 290 181 -145 37 65 35 59 7 258 -182 123 117 -292 65 162 79 42 154 -199 -240 -211 -247 59 -145 -8 -292 163 -47 277 15 174 37 257 -210 -25 -258 -97 -75 294 -8 -170 -182 80 42 -77 -34 -107 35 123 162 254 163 -132 -172 2 68 143 15 254 -275 -134 -170 -295 154 -25 -35 -92 -134 181 143 -275 -126 159 239 -72 -77 -208 36 -107 -294 -247 117 -161 -235 68 36 294 -161 -172 239 -97 2 -267 -126 174 -211 -35 -132 -208 -294 -72 -240 257 277 -34 -199 -235 -267 -92 -295 290 -258 79 -75\n",
+        "output": "159\n"
+      },
+      {
+        "input": "119\n3 -10 272 -239 120 -8 -246 240 -162 201 -44 34 159 -250 203 -21 71 -50 186 19 117 -197 117 -162 46 77 -114 30 -79 8 -46 205 159 33 19 -282 -134 77 297 -89 -73 46 240 -237 -79 -21 -239 125 201 272 297 -88 -229 205 -61 251 -118 -61 98 81 216 129 295 120 -50 158 -237 247 -163 -114 216 245 -174 -110 8 186 124 -246 -94 203 33 247 -19 -197 254 245 -10 254 158 71 -229 -93 -110 295 251 -44 -89 -163 129 -174 -73 30 139 81 -8 -250 139 98 3 -118 -19 -94 -88 124 -282 -134 34 -46 125\n",
+        "output": "-93\n"
+      }
+    ]
+  },
+  {
+    "slug": "number-of-1-bits",
+    "title": "Number of 1 Bits",
+    "difficulty": "Easy",
+    "description": "Given a positive integer n, return the number of 1 bits in its binary form.\n\nInput\n\nn on one line\n\nOutput\n\nthe number of 1 bits\n\nConstraints\n\n1 <= n <= 2^31 - 1",
+    "samples": 2,
+    "tests": [
+      {
+        "input": "13\n",
+        "output": "3\n"
+      },
+      {
+        "input": "64\n",
+        "output": "1\n"
+      },
+      {
+        "input": "10\n",
+        "output": "2\n"
+      },
+      {
+        "input": "2\n",
+        "output": "1\n"
+      },
+      {
+        "input": "525\n",
+        "output": "4\n"
+      },
+      {
+        "input": "1434\n",
+        "output": "6\n"
+      },
+      {
+        "input": "30239\n",
+        "output": "10\n"
+      },
+      {
+        "input": "1257\n",
+        "output": "6\n"
+      },
+      {
+        "input": "3425046\n",
+        "output": "9\n"
+      },
+      {
+        "input": "26358688\n",
+        "output": "10\n"
+      },
+      {
+        "input": "130339372\n",
+        "output": "13\n"
+      },
+      {
+        "input": "689801685\n",
+        "output": "15\n"
+      }
+    ]
+  },
+  {
+    "slug": "counting-bits",
+    "title": "Counting Bits",
+    "difficulty": "Easy",
+    "description": "Given an integer n, return the number of 1 bits of every integer from 0 to n.\n\nInput\n\nn on one line\n\nOutput\n\nn + 1 values\n\nConstraints\n\n0 <= n <= 1000",
+    "samples": 2,
+    "tests": [
+      {
+        "input": "4\n",
+        "output": "0 1 1 2 1\n"
+      },
+      {
+        "input": "0\n",
+        "output": "0\n"
+      },
+      {
+        "input": "3\n",
+        "output": "0 1 1 2\n"
+      },
+      {
+        "input": "54\n",
+        "output": "0 1 1 2 1 2 2 3 1 2 2 3 2 3 3 4 1 2 2 3 2 3 3 4 2 3 3 4 3 4 4 5 1 2 2 3 2 3 3 4 2 3 3 4 3 4 4 5 2 3 3 4 3 4 4\n"
+      },
+      {
+        "input": "31\n",
+        "output": "0 1 1 2 1 2 2 3 1 2 2 3 2 3 3 4 1 2 2 3 2 3 3 4 2 3 3 4 3 4 4 5\n"
+      },
+      {
+        "input": "161\n",
+        "output": "0 1 1 2 1 2 2 3 1 2 2 3 2 3 3 4 1 2 2 3 2 3 3 4 2 3 3 4 3 4 4 5 1 2 2 3 2 3 3 4 2 3 3 4 3 4 4 5 2 3 3 4 3 4 4 5 3 4 4 5 4 5 5 6 1 2 2 3 2 3 3 4 2 3 3 4 3 4 4 5 2 3 3 4 3 4 4 5 3 4 4 5 4 5 5 6 2 3 3 4 3 4 4 5 3 4 4 5 4 5 5 6 3 4 4 5 4 5 5 6 4 5 5 6 5 6 6 7 1 2 2 3 2 3 3 4 2 3 3 4 3 4 4 5 2 3 3 4 3 4 4 5 3 4 4 5 4 5 5 6 2 3\n"
+      },
+      {
+        "input": "65\n",
+        "output": "0 1 1 2 1 2 2 3 1 2 2 3 2 3 3 4 1 2 2 3 2 3 3 4 2 3 3 4 3 4 4 5 1 2 2 3 2 3 3 4 2 3 3 4 3 4 4 5 2 3 3 4 3 4 4 5 3 4 4 5 4 5 5 6 1 2\n"
+      },
+      {
+        "input": "253\n",
+        "output": "0 1 1 2 1 2 2 3 1 2 2 3 2 3 3 4 1 2 2 3 2 3 3 4 2 3 3 4 3 4 4 5 1 2 2 3 2 3 3 4 2 3 3 4 3 4 4 5 2 3 3 4 3 4 4 5 3 4 4 5 4 5 5 6 1 2 2 3 2 3 3 4 2 3 3 4 3 4 4 5 2 3 3 4 3 4 4 5 3 4 4 5 4 5 5 6 2 3 3 4 3 4 4 5 3 4 4 5 4 5 5 6 3 4 4 5 4 5 5 6 4 5 5 6 5 6 6 7 1 2 2 3 2 3 3 4 2 3 3 4 3 4 4 5 2 3 3 4 3 4 4 5 3 4 4 5 4 5 5 6 2 3 3 4 3 4 4 5 3 4 4 5 4 5 5 6 3 4 4 5 4 5 5 6 4 5 5 6 5 6 6 7 2 3 3 4 3 4 4 5 3 4 4 5 4 5 5 6 3 4 4 5 4 5 5 6 4 5 5 6 5 6 6 7 3 4 4 5 4 5 5 6 4 5 5 6 5 6 6 7 4 5 5 6 5 6 6 7 5 6 6 7 6 7\n"
+      },
+      {
+        "input": "363\n",
+        "output": "0 1 1 2 1 2 2 3 1 2 2 3 2 3 3 4 1 2 2 3 2 3 3 4 2 3 3 4 3 4 4 5 1 2 2 3 2 3 3 4 2 3 3 4 3 4 4 5 2 3 3 4 3 4 4 5 3 4 4 5 4 5 5 6 1 2 2 3 2 3 3 4 2 3 3 4 3 4 4 5 2 3 3 4 3 4 4 5 3 4 4 5 4 5 5 6 2 3 3 4 3 4 4 5 3 4 4 5 4 5 5 6 3 4 4 5 4 5 5 6 4 5 5 6 5 6 6 7 1 2 2 3 2 3 3 4 2 3 3 4 3 4 4 5 2 3 3 4 3 4 4 5 3 4 4 5 4 5 5 6 2 3 3 4 3 4 4 5 3 4 4 5 4 5 5 6 3 4 4 5 4 5 5 6 4 5 5 6 5 6 6 7 2 3 3 4 3 4 4 5 3 4 4 5 4 5 5 6 3 4 4 5 4 5 5 6 4 5 5 6 5 6 6 7 3 4 4 5 4 5 5 6 4 5 5 6 5 6 6 7 4 5 5 6 5 6 6 7 5 6 6 7 6 7 7 8 1 2 2 3 2 3 3 4 2 3 3 4 3 4 4 5 2 3 3 4 3 4 4 5 3 4 4 5 4 5 5 6 2 3 3 4 3 4 4 5 3 4 4 5 4 5 5 6 3 4 4 5 4 5 5 6 4 5 5 6 5 6 6 7 2 3 3 4 3 4 4 5 3 4 4 5 4 5 5 6 3 4 4 5 4 5 5 6 4 5 5 6 5 6 6 7 3 4 4 5 4 5 5 6 4 5 5 6\n"
+      },
+      {
+        "input": "164\n",
+        "output": "0 1 1 2 1 2 2 3 1 2 2 3 2 3 3 4 1 2 2 3 2 3 3 4 2 3 3 4 3 4 4 5 1 2 2 3 2 3 3 4 2 3 3 4 3 4 4 5 2 3 3 4 3 4 4 5 3 4 4 5 4 5 5 6 1 2 2 3 2 3 3 4 2 3 3 4 3 4 4 5 2 3 3 4 3 4 4 5 3 4 4 5 4 5 5 6 2 3 3 4 3 4 4 5 3 4 4 5 4 5 5 6 3 4 4 5 4 5 5 6 4 5 5 6 5 6 6 7 1 2 2 3 2 3 3 4 2 3 3 4 3 4 4 5 2 3 3 4 3 4 4 5 3 4 4 5 4 5 5 6 2 3 3 4 3\n"
+      },
+      {
+        "input": "138\n",
+        "output": "0 1 1 2 1 2 2 3 1 2 2 3 2 3 3 4 1 2 2 3 2 3 3 4 2 3 3 4 3 4 4 5 1 2 2 3 2 3 3 4 2 3 3 4 3 4 4 5 2 3 3 4 3 4 4 5 3 4 4 5 4 5 5 6 1 2 2 3 2 3 3 4 2 3 3 4 3 4 4 5 2 3 3 4 3 4 4 5 3 4 4 5 4 5 5 6 2 3 3 4 3 4 4 5 3 4 4 5 4 5 5 6 3 4 4 5 4 5 5 6 4 5 5 6 5 6 6 7 1 2 2 3 2 3 3 4 2 3 3\n"
+      },
+      {
+        "input": "10\n",
+        "output": "0 1 1 2 1 2 2 3 1 2 2\n"
+      }
+    ]
+  },
+  {
+    "slug": "reverse-bits",
+    "title": "Reverse Bits",
+    "difficulty": "Easy",
+    "description": "Given a 32-bit unsigned integer n, reverse its bits and return the result as an unsigned integer.\n\nInput\n\nn on one line\n\nOutput\n\nthe reversed value\n\nConstraints\n\n0 <= n <= 2^32 - 1",
+    "samples": 2,
+    "tests": [
+      {
+        "input": "6\n",
+        "output": "1610612736\n"
+      },
+      {
+        "input": "1\n",
+        "output": "2147483648\n"
+      },
+      {
+        "input": "1382776723\n",
+        "output": "3388921418\n"
+      },
+      {
+        "input": "2397201734\n",
+        "output": "1655064433\n"
+      },
+      {
+        "input": "1768970932\n",
+        "output": "760876694\n"
+      },
+      {
+        "input": "1072586811\n",
+        "output": "3691411452\n"
+      },
+      {
+        "input": "1219516850\n",
+        "output": "1301941522\n"
+      },
+      {
+        "input": "10411814\n",
+        "output": "1694202112\n"
+      },
+      {
+        "input": "2993279655\n",
+        "output": "3846936141\n"
+      },
+      {
+        "input": "3932091552\n",
+        "output": "86997591\n"
+      },
+      {
+        "input": "2974035061\n",
+        "output": "2922652301\n"
+      },
+      {
+        "input": "3477066054\n",
+        "output": "1653341427\n"
+      }
+    ]
+  },
+  {
+    "slug": "missing-number",
+    "title": "Missing Number",
+    "difficulty": "Easy",
+    "description": "nums has n distinct values from the range 0 to n. Return the only value of the range that is missing.\n\nInput\n\nthe length of nums on one line, then its values on the next line\n\nOutput\n\nthe missing value\n\nConstraints\n\n1 <= n <= 1000",
+    "samples": 2,
+    "tests": [
+      {
+        "input": "3\n3 0 1\n",
+        "output": "2\n"
+      },
+      {
+        "input": "1\n0\n",
+        "output": "1\n"
+      },
+      {
+        "input": "2\n2 0\n",
+        "output": "1\n"
+      },
+      {
+        "input": "3\n2 1 3\n",
+        "output": "0\n"
+      },
+      {
+        "input": "5\n4 3 1 2 5\n",
+        "output": "0\n"
+      },
+      {
+        "input": "8\n1 3 0 7 8 5 6 2\n",
+        "output": "4\n"
+      },
+      {
+        "input": "15\n5 10 2 11 3 7 15 0 14 12 8 9 1 6 13\n",
+        "output": "4\n"
+      },
+      {
+        "input": "30\n8 2 0 21 23 18 7 24 17 1 28 15 30 13 29 16 11 20 19 25 27 12 10 5 22 26 3 14 4 6\n",
+        "output": "9\n"
+      },
+      {
+        "input": "50\n2 29 46 10 25 38 12 44 36 5 11 30 37 50 41 0 32 42 40 1 48 43 39 19 16 18 21 7 13 47 33 23 14 17 20 27 45 8 31 6 22 49 28 4 15 34 3 9 24 35\n",
+        "output": "26\n"
+      },
+      {
+        "input": "80\n54 80 50 72 38 22 39 37 57 49 4 34 20 2 64 55 62 15 51 8 30 43 31 33 67 18 40 13 5 44 76 71 58 52 36 26 53 35 3 74 56 61 10 7 73 70 60 0 1 27 77 12 75 28 24 32 42 79 11 66 45 16 69 17 78 23 9 59 25 48 63 29 14 46 6 19 65 41 68 21\n",
+        "output": "47\n"
+      },
+      {
+        "input": "120\n25 110 77 99 50 47 11 57 54 21 68 15 75 34 62 71 108 8 94 14 26 92 63 87 112 31 27 97 106 103 23 42 120 84 52 38 90 10 4 56 41 37 66 48 117 85 89 114 107 72 118 83 7 51 96 76 3 0 60 19 100 95 70 53 119 104 32 43 55 81 36 17 46 78 61 44 93 22 109 5 101 111 2 6 91 24 59 65 20 29 30 115 18 73 40 58 49 80 98 39 88 33 64 116 74 105 1 35 12 13 45 113 9 102 67 79 86 28 69 16\n",
+        "output": "82\n"
+      },
+      {
+        "input": "2\n2 1\n",
+        "output": "0\n"
+      }
+    ]
+  },
+  {
+    "slug": "sum-of-two-integers",
+    "title": "Sum of Two Integers",
+    "difficulty": "Medium",
+    "description": "Given two integers a and b, return their sum without using the operators + and -.\n\nInput\n\na on one line\nb on one line\n\nOutput\n\nthe sum\n\nConstraints\n\n-1000 <= a, b <= 1000",
+    "samples": 2,
+    "tests": [
+      {
+        "input": "7\n9\n",
+        "output": "16\n"
+      },
+      {
+        "input": "-4\n6\n",
+        "output": "2\n"
+      },
+      {
+        "input": "46\n-117\n",
+        "output": "-71\n"
+      },
+      {
+        "input": "-915\n220\n",
+        "output": "-695\n"
+      },
+      {
+        "input": "343\n578\n",
+        "output": "921\n"
+      },
+      {
+        "input": "-207\n184\n",
+        "output": "-23\n"
+      },
+      {
+        "input": "-406\n-793\n",
+        "output": "-1199\n"
+      },
+      {
+        "input": "171\n960\n",
+        "output": "1131\n"
+      },
+      {
+        "input": "531\n38\n",
+        "output": "569\n"
+      },
+      {
+        "input": "752\n-509\n",
+        "output": "243\n"
+      },
+      {
+        "input": "771\n11\n",
+        "output": "782\n"
+      },
+      {
+        "input": "-185\n-661\n",
+        "output": "-846\n"
+      }
+    ]
+  },
+  {
+    "slug": "reverse-integer",
+    "title": "Reverse Integer",
+    "difficulty": "Medium",
+    "description": "Given a 32-bit signed integer x, return x with its digits reversed, or 0 if the result does not fit in a 32-bit signed integer.\n\nInput\n\nx on one line\n\nOutput\n\nthe reversed value\n\nConstraints\n\n-2^31 <= x <= 2^31 - 1",
+    "samples": 2,
+    "tests": [
+      {
+        "input": "-380\n",
+        "output": "-83\n"
+      },
+      {
+        "input": "1999999999\n",
+        "output": "0\n"
+      },
+      {
+        "input": "-9\n",
+        "output": "-9\n"
+      },
+      {
+        "input": "-4\n",
+        "output": "-4\n"
+      },
+      {
+        "input": "950\n",
+        "output": "59\n"
+      },
+      {
+        "input": "-2193\n",
+        "output": "-3912\n"
+      },
+      {
+        "input": "47680\n",
+        "output": "8674\n"
+      },
+      {
+        "input": "679974\n",
+        "output": "479976\n"
+      },
+      {
+        "input": "-9902278\n",
+        "output": "-8722099\n"
+      },
+      {
+        "input": "-9365958\n",
+        "output": "-8595639\n"
+      },
+      {
+        "input": "126792010\n",
+        "output": "10297621\n"
+      },
+      {
+        "input": "-1584992475\n",
+        "output": "0\n"
+      }
+    ]
+  },
+  {
     "slug": "climbing-stairs",
     "title": "Climbing Stairs",
     "difficulty": "Easy",
@@ -5578,6 +5977,462 @@
     ]
   },
   {
+    "slug": "maximum-subarray",
+    "title": "Maximum Subarray",
+    "difficulty": "Medium",
+    "description": "Given an integer array nums, return the largest sum of a non-empty contiguous subarray.\n\nInput\n\nthe length of nums on one line, then its values on the next line\n\nOutput\n\nthe largest sum\n\nConstraints\n\n1 <= nums.length <= 1000\n-10^4 <= nums[i] <= 10^4",
+    "samples": 2,
+    "tests": [
+      {
+        "input": "6\n3 -5 4 2 -1 3\n",
+        "output": "8\n"
+      },
+      {
+        "input": "1\n-7\n",
+        "output": "-7\n"
+      },
+      {
+        "input": "1\n-57\n",
+        "output": "-57\n"
+      },
+      {
+        "input": "2\n-43 -4\n",
+        "output": "-4\n"
+      },
+      {
+        "input": "3\n-10 50 -6\n",
+        "output": "50\n"
+      },
+      {
+        "input": "5\n-43 10 24 -56 -16\n",
+        "output": "34\n"
+      },
+      {
+        "input": "8\n-29 -1 -8 6 -52 32 -54 15\n",
+        "output": "32\n"
+      },
+      {
+        "input": "15\n-30 -51 -26 -10 -11 44 -40 -57 36 -26 -37 7 10 39 -24\n",
+        "output": "56\n"
+      },
+      {
+        "input": "30\n-3 36 21 -14 -18 17 13 3 13 48 6 48 20 -10 -11 19 -48 -25 40 -49 9 7 30 -43 -25 -32 -22 4 34 0\n",
+        "output": "193\n"
+      },
+      {
+        "input": "50\n-4 28 -16 -19 30 41 7 -7 41 32 -39 -35 -3 -57 33 -27 -50 -15 3 -4 -44 -7 10 0 -54 42 42 7 -37 18 -58 -5 32 -31 23 -4 -47 43 23 -25 40 3 19 -26 -46 36 25 38 -58 22\n",
+        "output": "144\n"
+      },
+      {
+        "input": "80\n14 -48 10 -56 43 13 18 47 0 12 38 -52 21 -46 38 -38 43 11 -46 -48 -34 5 -9 -22 33 9 38 41 5 -59 10 29 39 15 -16 4 31 13 3 -22 -56 -23 -7 -26 36 -56 -58 -25 37 22 28 34 -49 -30 28 -36 -50 -2 -2 18 -5 14 -59 -34 -30 29 9 -40 -54 -35 33 -30 48 40 -29 -14 -6 -37 38 -42\n",
+        "output": "195\n"
+      },
+      {
+        "input": "120\n-12 48 -23 -41 -34 -19 -28 47 46 -24 -22 10 -10 46 35 -15 -32 29 -41 -37 44 -10 -16 -45 -58 -27 -10 -35 42 -53 -22 -33 31 -50 39 -36 -26 -13 36 1 -3 -5 12 -27 14 6 -28 -37 11 11 -36 22 10 6 -35 48 41 -54 -18 -42 35 -26 49 -54 4 -59 24 7 -52 30 -53 0 -60 35 5 -10 40 -13 -31 -18 -20 -8 -33 -22 -21 -10 -16 29 1 -46 11 38 -12 43 -25 8 7 3 -51 -40 26 -56 -7 33 -41 17 49 41 -47 45 36 -9 15 -31 -21 37 8 -13 41 -14\n",
+        "output": "168\n"
+      }
+    ]
+  },
+  {
+    "slug": "jump-game",
+    "title": "Jump Game",
+    "difficulty": "Medium",
+    "description": "You start at index 0 of nums, and nums[i] is the furthest you can jump forward from index i. Return true if you can reach the last index.\n\nInput\n\nthe length of nums on one line, then its values on the next line\n\nOutput\n\ntrue or false\n\nConstraints\n\n1 <= nums.length <= 1000\n0 <= nums[i] <= 10^5",
+    "samples": 2,
+    "tests": [
+      {
+        "input": "5\n1 3 0 0 2\n",
+        "output": "true\n"
+      },
+      {
+        "input": "4\n2 1 0 4\n",
+        "output": "false\n"
+      },
+      {
+        "input": "1\n2\n",
+        "output": "true\n"
+      },
+      {
+        "input": "2\n3 0\n",
+        "output": "true\n"
+      },
+      {
+        "input": "3\n1 0 0\n",
+        "output": "false\n"
+      },
+      {
+        "input": "5\n0 2 3 3 2\n",
+        "output": "false\n"
+      },
+      {
+        "input": "8\n4 3 8 1 2 1 6 3\n",
+        "output": "true\n"
+      },
+      {
+        "input": "15\n6 5 0 3 6 1 7 8 6 1 0 3 4 0 0\n",
+        "output": "true\n"
+      },
+      {
+        "input": "30\n2 2 8 1 6 0 3 1 7 2 6 5 0 3 8 8 6 1 1 8 6 7 4 5 3 1 1 0 0 1\n",
+        "output": "false\n"
+      },
+      {
+        "input": "50\n0 1 3 3 2 1 2 3 3 4 3 3 4 0 3 4 3 4 0 1 3 4 4 0 3 1 4 0 1 4 0 3 1 0 0 4 0 2 1 3 2 4 2 2 1 0 2 3 0 3\n",
+        "output": "false\n"
+      },
+      {
+        "input": "80\n1 3 1 8 6 8 5 6 1 0 3 2 0 2 4 7 7 8 1 3 2 3 0 1 7 5 6 1 0 2 0 8 3 1 3 7 0 6 6 1 6 5 1 3 8 0 6 6 5 7 5 6 7 2 1 4 4 0 7 7 0 0 8 7 8 5 6 6 6 6 4 3 6 2 2 7 8 6 8 3\n",
+        "output": "true\n"
+      },
+      {
+        "input": "120\n4 6 4 5 5 3 1 0 3 7 5 4 7 2 5 6 4 1 4 7 6 0 7 0 4 7 3 6 1 7 2 5 6 8 8 5 4 1 6 3 1 4 8 2 1 2 4 3 5 7 0 3 4 2 7 8 7 3 8 3 6 0 3 3 7 0 1 5 8 2 1 3 7 4 6 0 3 3 2 4 3 2 3 7 4 6 2 3 4 3 5 3 3 8 3 1 3 8 1 4 0 4 8 4 4 4 8 6 2 2 1 2 0 4 6 5 3 4 3 1\n",
+        "output": "true\n"
+      }
+    ]
+  },
+  {
+    "slug": "jump-game-ii",
+    "title": "Jump Game II",
+    "difficulty": "Medium",
+    "description": "You start at index 0 of nums, and nums[i] is the furthest you can jump forward from index i. Return the fewest jumps to reach the last index. It can always be reached.\n\nInput\n\nthe length of nums on one line, then its values on the next line\n\nOutput\n\nthe number of jumps\n\nConstraints\n\n1 <= nums.length <= 1000\n0 <= nums[i] <= 1000",
+    "samples": 2,
+    "tests": [
+      {
+        "input": "5\n2 4 1 1 1\n",
+        "output": "2\n"
+      },
+      {
+        "input": "1\n6\n",
+        "output": "0\n"
+      },
+      {
+        "input": "1\n4\n",
+        "output": "0\n"
+      },
+      {
+        "input": "2\n3 1\n",
+        "output": "1\n"
+      },
+      {
+        "input": "3\n1 3 6\n",
+        "output": "2\n"
+      },
+      {
+        "input": "5\n1 8 5 3 7\n",
+        "output": "2\n"
+      },
+      {
+        "input": "8\n1 5 4 8 2 8 5 4\n",
+        "output": "3\n"
+      },
+      {
+        "input": "15\n1 8 6 5 7 4 1 6 8 6 5 3 3 6 4\n",
+        "output": "3\n"
+      },
+      {
+        "input": "30\n8 4 5 8 5 2 7 6 3 8 6 2 3 6 4 3 5 5 3 2 6 2 4 6 3 6 3 4 7 6\n",
+        "output": "6\n"
+      },
+      {
+        "input": "50\n5 5 8 2 5 6 6 2 1 7 7 7 4 8 3 8 2 8 8 5 7 2 1 3 5 1 5 8 7 1 8 3 4 4 3 3 6 3 6 6 8 2 2 1 3 4 7 7 6 4\n",
+        "output": "9\n"
+      },
+      {
+        "input": "80\n3 1 2 1 2 1 1 2 2 3 1 1 2 3 1 3 3 1 3 1 1 2 2 3 3 3 1 1 2 2 2 3 2 2 1 1 1 2 1 2 3 2 1 1 3 1 2 1 3 3 2 2 1 3 3 3 3 3 3 3 2 1 1 1 1 1 1 1 3 1 2 3 2 3 1 1 3 2 2 1\n",
+        "output": "40\n"
+      },
+      {
+        "input": "120\n2 3 1 1 3 3 2 1 1 2 1 2 3 2 2 1 3 3 1 1 1 1 1 3 1 1 1 2 1 3 3 2 3 1 2 2 3 2 2 2 1 2 3 2 1 1 3 1 2 3 1 1 3 1 3 2 1 2 2 3 3 3 2 1 3 3 3 2 2 1 3 2 2 2 2 3 2 1 1 2 1 3 1 2 1 2 1 2 1 1 1 3 1 1 3 3 2 3 1 1 1 1 3 2 3 2 3 1 3 2 1 3 1 3 1 3 2 3 2 3\n",
+        "output": "59\n"
+      }
+    ]
+  },
+  {
+    "slug": "gas-station",
+    "title": "Gas Station",
+    "difficulty": "Medium",
+    "description": "There are n gas stations on a circular road. Station i has gas[i] units of fuel, and driving from it to the next one takes cost[i]. You start with an empty tank. Return the station from which you can drive around once, or -1 if there is none. If one exists, it is unique.\n\nInput\n\nthe length of gas on one line, then its values on the next line\nthe length of cost on one line, then its values on the next line\n\nOutput\n\nthe 0-based index or -1\n\nConstraints\n\n1 <= n <= 1000\n0 <= gas[i], cost[i] <= 10^5",
+    "samples": 2,
+    "tests": [
+      {
+        "input": "3\n2 6 1\n3\n4 2 3\n",
+        "output": "1\n"
+      },
+      {
+        "input": "2\n3 1\n2\n4 2\n",
+        "output": "-1\n"
+      },
+      {
+        "input": "1\n6\n1\n4\n",
+        "output": "0\n"
+      },
+      {
+        "input": "2\n13 20\n2\n24 1\n",
+        "output": "1\n"
+      },
+      {
+        "input": "3\n48 26 22\n3\n40 16 38\n",
+        "output": "0\n"
+      },
+      {
+        "input": "5\n16 38 29 26 38\n5\n31 21 33 35 27\n",
+        "output": "1\n"
+      },
+      {
+        "input": "8\n29 24 42 9 33 13 5 31\n8\n20 35 37 21 2 16 35 19\n",
+        "output": "7\n"
+      },
+      {
+        "input": "15\n40 39 31 6 6 7 0 32 61 9 6 22 28 8 15\n15\n27 27 30 15 4 18 5 36 25 39 24 12 14 12 22\n",
+        "output": "11\n"
+      },
+      {
+        "input": "30\n7 18 3 6 15 30 7 33 34 12 22 35 7 19 35 37 10 26 9 9 2 33 28 95 38 3 31 13 16 7\n30\n34 34 12 21 37 3 39 40 28 29 37 19 10 18 33 4 27 8 18 11 16 21 15 12 3 2 16 34 39 19\n",
+        "output": "11\n"
+      },
+      {
+        "input": "50\n36 12 18 27 10 36 36 0 20 21 35 32 33 33 14 13 14 17 39 5 7 36 3 0 31 15 34 40 25 35 33 13 22 13 15 8 13 27 21 12 20 19 28 8 7 1 1 18 8 10\n50\n13 23 38 37 24 17 37 12 8 29 2 25 40 20 9 22 19 34 30 12 16 11 30 15 10 26 14 6 7 20 6 17 1 19 26 20 40 22 39 32 37 11 7 3 20 7 38 1 17 35\n",
+        "output": "-1\n"
+      },
+      {
+        "input": "80\n5 14 12 37 29 5 15 3 18 39 7 28 28 25 3 38 33 35 0 38 17 8 10 16 19 20 31 22 21 27 0 12 16 22 37 9 16 12 10 21 1 6 8 25 10 17 22 7 23 1 20 17 19 38 10 10 33 27 418 8 8 6 10 36 8 19 13 25 11 23 28 8 2 18 26 3 30 2 18 13\n80\n19 5 28 30 26 18 15 5 30 36 16 7 30 6 26 7 29 29 31 31 38 24 30 13 15 38 2 35 36 12 21 29 27 18 17 39 20 9 38 7 12 28 11 39 7 3 18 6 38 21 36 33 26 31 11 35 1 4 17 35 37 26 27 23 30 38 9 12 36 40 20 15 32 18 7 25 30 34 21 0\n",
+        "output": "56\n"
+      },
+      {
+        "input": "120\n21 18 8 31 1 5 19 4 16 35 36 10 30 7 0 36 26 18 12 9 0 27 12 33 3 38 2 39 12 31 0 15 6 14 39 1 7 40 10 8 25 7 40 8 19 0 36 20 1 12 28 2 11 15 3 2 34 31 3 9 25 18 15 4 40 7 33 6 31 37 1 40 1 34 36 3 6 2 16 24 29 40 30 40 38 31 37 0 8 36 4 2 29 25 20 6 10 21 2 32 11 13 39 19 21 22 21 14 18 9 23 27 22 8 14 18 11 29 20 40\n120\n26 12 1 18 12 10 9 32 4 21 24 11 0 14 12 10 0 27 16 36 29 36 11 35 12 29 9 40 19 4 2 11 0 1 33 27 23 40 3 8 39 24 1 17 23 11 20 34 40 19 10 4 18 1 12 33 25 10 40 39 23 2 33 39 10 4 20 37 33 13 11 13 7 5 39 27 8 18 16 35 26 7 37 14 38 5 36 30 26 26 15 9 20 9 37 9 1 15 20 20 20 35 31 30 3 18 17 10 39 0 36 39 31 24 36 22 26 33 23 25\n",
+        "output": "-1\n"
+      }
+    ]
+  },
+  {
+    "slug": "hand-of-straights",
+    "title": "Hand of Straights",
+    "difficulty": "Medium",
+    "description": "Given the card values in hand, return true if they can be split into groups of groupSize cards where each group is consecutive values.\n\nInput\n\nthe length of hand on one line, then its values on the next line\ngroupSize on one line\n\nOutput\n\ntrue or false\n\nConstraints\n\n1 <= groupSize <= hand.length <= 1000\n0 <= hand[i] <= 10^9",
+    "samples": 2,
+    "tests": [
+      {
+        "input": "6\n4 2 3 3 5 4\n3\n",
+        "output": "true\n"
+      },
+      {
+        "input": "3\n1 2 4\n3\n",
+        "output": "false\n"
+      },
+      {
+        "input": "3\n20 18 19\n3\n",
+        "output": "true\n"
+      },
+      {
+        "input": "2\n0 1\n1\n",
+        "output": "true\n"
+      },
+      {
+        "input": "6\n0 9 8 1 2 1\n2\n",
+        "output": "true\n"
+      },
+      {
+        "input": "15\n12 6 7 14 14 11 1 10 7 2 12 3 8 8 9\n3\n",
+        "output": "false\n"
+      },
+      {
+        "input": "8\n6 14 18 14 5 18 1 13\n1\n",
+        "output": "true\n"
+      },
+      {
+        "input": "15\n15 18 7 6 7 6 12 3 19 3 6 19 13 15 8\n1\n",
+        "output": "true\n"
+      },
+      {
+        "input": "30\n5 6 2 18 6 11 20 15 10 6 3 2 3 9 17 9 4 20 14 14 1 20 16 15 3 4 3 16 12 2\n1\n",
+        "output": "true\n"
+      },
+      {
+        "input": "120\n10 7 3 3 7 9 10 10 2 0 18 6 12 18 12 20 6 20 1 7 4 19 17 16 13 15 19 3 9 12 11 17 15 19 5 1 18 16 7 1 14 2 21 17 11 21 17 11 18 19 9 11 4 5 17 8 3 6 16 1 8 18 5 16 8 11 2 16 6 18 6 19 18 2 10 15 4 18 12 6 8 10 17 20 8 0 14 9 18 19 20 13 4 16 11 0 17 2 21 15 8 18 7 3 9 17 9 2 15 5 16 5 0 9 5 10 4 8 3 3\n4\n",
+        "output": "false\n"
+      },
+      {
+        "input": "90\n17 12 21 15 14 14 21 16 4 6 4 10 3 13 3 19 3 12 5 16 14 16 13 13 2 9 5 13 18 11 8 17 9 2 19 7 12 13 3 14 14 8 7 18 13 15 4 16 14 1 10 2 4 9 12 4 14 20 15 9 10 13 10 20 3 20 11 2 17 21 15 15 12 9 14 19 14 5 8 6 16 12 8 1 17 8 19 16 15 15\n3\n",
+        "output": "true\n"
+      },
+      {
+        "input": "60\n2 18 3 15 18 5 14 9 17 17 9 10 8 11 16 16 3 12 10 8 20 19 3 1 15 19 3 10 15 9 18 19 18 13 4 5 16 20 17 4 19 4 15 11 19 14 10 8 9 5 9 18 14 14 17 6 18 6 13 11\n2\n",
+        "output": "false\n"
+      }
+    ]
+  },
+  {
+    "slug": "merge-triplets-to-form-target-triplet",
+    "title": "Merge Triplets to Form Target Triplet",
+    "difficulty": "Medium",
+    "description": "Each entry of triplets has three integers. An operation picks two entries and replaces one of them with the position-wise maximum of both. Return true if target can appear among the entries after any number of operations.\n\nInput\n\nthe length of triplets on one line, then one entry per line\nthe length of target on one line, then its values on the next line\n\nOutput\n\ntrue or false\n\nConstraints\n\n1 <= triplets.length <= 1000\ntarget.length == 3\n1 <= value <= 1000",
+    "samples": 2,
+    "tests": [
+      {
+        "input": "3\n2 5 3\n1 8 4\n1 7 5\n3\n2 7 5\n",
+        "output": "true\n"
+      },
+      {
+        "input": "1\n3 4 5\n3\n3 4 6\n",
+        "output": "false\n"
+      },
+      {
+        "input": "1\n2 6 2\n3\n4 4 4\n",
+        "output": "false\n"
+      },
+      {
+        "input": "2\n1 3 6\n6 1 5\n3\n4 3 5\n",
+        "output": "false\n"
+      },
+      {
+        "input": "3\n5 3 4\n2 5 4\n5 5 6\n3\n3 5 3\n",
+        "output": "false\n"
+      },
+      {
+        "input": "5\n6 1 2\n6 4 5\n6 6 1\n4 1 2\n4 1 4\n3\n4 4 6\n",
+        "output": "false\n"
+      },
+      {
+        "input": "8\n4 6 4\n4 5 2\n3 5 1\n2 4 2\n2 2 4\n1 2 4\n6 4 3\n6 1 5\n3\n4 4 5\n",
+        "output": "false\n"
+      },
+      {
+        "input": "15\n6 1 4\n5 5 3\n6 4 1\n6 5 4\n6 1 2\n2 4 3\n1 3 4\n4 5 4\n1 6 1\n3 3 5\n5 6 1\n3 3 6\n2 6 2\n6 2 6\n6 3 5\n3\n5 5 4\n",
+        "output": "true\n"
+      },
+      {
+        "input": "30\n5 2 6\n6 4 1\n2 4 5\n2 1 3\n6 6 2\n1 1 3\n2 3 2\n2 2 2\n1 3 1\n3 4 4\n3 1 6\n5 6 4\n1 4 5\n5 6 1\n4 2 6\n5 5 4\n6 2 1\n5 1 4\n6 6 3\n1 6 6\n3 6 1\n6 5 2\n3 6 6\n5 3 6\n6 2 5\n1 5 5\n3 5 4\n2 3 2\n3 3 5\n6 5 2\n3\n4 6 6\n",
+        "output": "true\n"
+      },
+      {
+        "input": "50\n4 4 3\n4 6 6\n4 6 6\n1 1 6\n4 1 1\n3 1 2\n6 4 1\n3 2 5\n1 5 6\n5 5 1\n4 4 1\n4 4 4\n5 3 6\n1 4 3\n6 6 3\n5 6 4\n3 2 3\n6 5 1\n5 1 1\n6 6 4\n6 4 4\n2 4 3\n2 1 3\n1 3 3\n4 6 2\n4 6 2\n4 5 5\n6 5 5\n2 2 1\n6 2 1\n6 4 2\n1 2 1\n2 1 6\n4 6 2\n5 6 5\n2 2 6\n3 3 1\n4 3 6\n1 4 1\n6 2 5\n3 3 1\n6 1 6\n2 3 1\n2 5 1\n3 1 4\n1 6 1\n2 1 5\n6 4 1\n2 2 2\n2 1 2\n3\n6 6 6\n",
+        "output": "true\n"
+      },
+      {
+        "input": "50\n1 2 4\n6 6 2\n2 1 1\n6 6 5\n6 4 6\n2 2 4\n1 6 4\n2 4 2\n4 3 3\n2 2 4\n2 5 4\n4 2 5\n6 2 3\n6 2 6\n2 6 6\n1 6 3\n6 4 5\n4 2 6\n2 4 2\n2 3 4\n5 2 2\n2 6 4\n3 4 6\n5 6 6\n6 1 1\n6 6 1\n6 3 4\n2 4 2\n1 6 6\n4 1 4\n6 3 5\n5 3 1\n6 5 2\n3 2 2\n2 5 3\n2 2 3\n4 5 5\n2 1 2\n6 5 2\n1 1 4\n4 2 2\n3 1 5\n1 6 1\n5 1 6\n5 1 1\n3 2 6\n2 4 5\n6 3 3\n2 5 5\n2 4 4\n3\n6 3 3\n",
+        "output": "true\n"
+      },
+      {
+        "input": "50\n6 1 1\n6 4 5\n6 1 4\n2 6 1\n1 1 5\n2 5 3\n5 1 2\n1 2 3\n5 4 1\n3 3 1\n6 3 3\n5 4 1\n5 4 3\n1 1 6\n3 1 5\n4 2 2\n1 4 6\n2 6 3\n2 2 5\n3 5 2\n6 4 2\n4 3 1\n6 6 1\n2 3 2\n3 4 5\n3 3 1\n1 5 4\n3 6 4\n3 4 1\n3 6 2\n6 5 5\n2 5 6\n1 4 6\n1 5 1\n4 3 6\n3 1 3\n1 2 6\n5 5 5\n6 2 4\n6 6 6\n5 6 2\n4 6 3\n6 3 5\n3 6 6\n2 4 4\n1 5 2\n5 5 4\n3 1 4\n1 6 5\n5 6 1\n3\n4 6 3\n",
+        "output": "true\n"
+      }
+    ]
+  },
+  {
+    "slug": "partition-labels",
+    "title": "Partition Labels",
+    "difficulty": "Medium",
+    "description": "Split the string s into as many parts as possible so that each letter appears in at most one part. Return the lengths of the parts in order.\n\nInput\n\ns on one line\n\nOutput\n\nthe lengths\n\nConstraints\n\n1 <= s.length <= 500\ns contains only lowercase English letters.",
+    "samples": 2,
+    "tests": [
+      {
+        "input": "abacdcef\n",
+        "output": "3 3 1 1\n"
+      },
+      {
+        "input": "xyzx\n",
+        "output": "4\n"
+      },
+      {
+        "input": "baba\n",
+        "output": "4\n"
+      },
+      {
+        "input": "bacca\n",
+        "output": "1 4\n"
+      },
+      {
+        "input": "aabbaad\n",
+        "output": "6 1\n"
+      },
+      {
+        "input": "cbfeffdfd\n",
+        "output": "1 1 7\n"
+      },
+      {
+        "input": "bbcdfhgggghg\n",
+        "output": "2 1 1 1 7\n"
+      },
+      {
+        "input": "ccaacaeeedddhhgh\n",
+        "output": "6 3 3 4\n"
+      },
+      {
+        "input": "bccaacbbffehghhliijklkkij\n",
+        "output": "8 2 1 4 10\n"
+      },
+      {
+        "input": "cccacbbaaaaffedddgghhhhhghi\n",
+        "output": "11 2 1 3 9 1\n"
+      },
+      {
+        "input": "bcbbaeeffefeegklnnmnnnnmmm\n",
+        "output": "4 1 8 1 1 1 10\n"
+      },
+      {
+        "input": "cacaefdfeeeeeeegghhghggggghhlmmnmnmmn\n",
+        "output": "4 11 13 1 8\n"
+      }
+    ]
+  },
+  {
+    "slug": "valid-parenthesis-string",
+    "title": "Valid Parenthesis String",
+    "difficulty": "Medium",
+    "description": "Given a string s of '(', ')' and '*', where each '*' can be '(', ')' or nothing, return true if s can be a valid parenthesis string.\n\nInput\n\ns on one line\n\nOutput\n\ntrue or false\n\nConstraints\n\n1 <= s.length <= 100",
+    "samples": 2,
+    "tests": [
+      {
+        "input": "(*))\n",
+        "output": "true\n"
+      },
+      {
+        "input": ")*(\n",
+        "output": "false\n"
+      },
+      {
+        "input": "()\n",
+        "output": "true\n"
+      },
+      {
+        "input": "*())\n",
+        "output": "true\n"
+      },
+      {
+        "input": "()((()\n",
+        "output": "false\n"
+      },
+      {
+        "input": "(()())()()\n",
+        "output": "true\n"
+      },
+      {
+        "input": "((*(*(()))((())(\n",
+        "output": "false\n"
+      },
+      {
+        "input": "((()()((*((()(()(())(*))(*))()\n",
+        "output": "false\n"
+      },
+      {
+        "input": "*)*(*)(*()()()()()(()*()()()()(())((())(())()()(*)(())(())()\n",
+        "output": "true\n"
+      },
+      {
+        "input": "(*(()((*)(())***()((*())()()()()((()())*((()()))((*())(()())\n",
+        "output": "true\n"
+      },
+      {
+        "input": "()**()(())()((()()()(())()((()(((())))()(()())()()(*()()()()\n",
+        "output": "false\n"
+      },
+      {
+        "input": "((((()(())())()(((((()(*)()(()(*))*()(((((())))())(((())(()*\n",
+        "output": "false\n"
+      }
+    ]
+  },
+  {
     "slug": "kth-largest-element-in-a-stream",
     "title": "Kth Largest Element In a Stream",
     "difficulty": "Easy",
@@ -5973,6 +6828,348 @@
       {
         "input": "120\n-33 279 -44 -260 -54 79 -89 94 84 -260 -210 -190 -164 -198 70 12 14 139 109 -182 205 129 -47 -242 298 -224 -272 -147 225 -29 -93 218 151 -269 220 -174 112 -157 236 -112 253 -90 -284 64 11 298 -4 247 175 207 -298 100 252 198 31 250 -283 -119 -263 65 -199 200 300 -241 -59 138 95 -130 -285 213 94 217 283 257 -286 193 -31 -100 270 -74 -144 102 209 -259 124 -169 -11 42 -105 -154 -13 -282 -293 -298 86 -269 -173 171 196 242 225 14 153 -131 -288 130 294 272 -201 -93 -21 -147 24 -204 -145 -148 250 101 -284 171\n",
         "output": "-33.0\n123.0\n-33.0\n-38.5\n-44.0\n-38.5\n-44.0\n-38.5\n-33.0\n-38.5\n-44.0\n-49.0\n-54.0\n-71.5\n-54.0\n-49.0\n-44.0\n-38.5\n-33.0\n-38.5\n-33.0\n-10.5\n-33.0\n-38.5\n-33.0\n-38.5\n-44.0\n-45.5\n-44.0\n-38.5\n-44.0\n-38.5\n-33.0\n-38.5\n-33.0\n-38.5\n-33.0\n-38.5\n-33.0\n-38.5\n-33.0\n-38.5\n-44.0\n-38.5\n-33.0\n-31.0\n-29.0\n-16.5\n-4.0\n3.5\n-4.0\n3.5\n11.0\n11.5\n12.0\n13.0\n12.0\n11.5\n11.0\n11.5\n11.0\n11.5\n12.0\n11.5\n11.0\n11.5\n12.0\n11.5\n11.0\n11.5\n12.0\n13.0\n14.0\n22.5\n14.0\n22.5\n14.0\n13.0\n14.0\n13.0\n12.0\n13.0\n14.0\n13.0\n14.0\n13.0\n12.0\n13.0\n12.0\n11.5\n11.0\n3.5\n-4.0\n-7.5\n-4.0\n-7.5\n-11.0\n-7.5\n-4.0\n3.5\n11.0\n11.5\n12.0\n11.5\n11.0\n11.5\n12.0\n13.0\n12.0\n11.5\n11.0\n3.5\n11.0\n3.5\n-4.0\n-7.5\n-4.0\n3.5\n-4.0\n3.5\n"
+      }
+    ]
+  },
+  {
+    "slug": "insert-interval",
+    "title": "Insert Interval",
+    "difficulty": "Medium",
+    "description": "intervals is sorted by start and its entries do not overlap. Insert newInterval, merging where needed. Intervals that share an end point count as overlapping.\n\nInput\n\nthe length of intervals on one line, then one entry per line\nthe length of newInterval on one line, then its values on the next line\n\nOutput\n\nthe resulting intervals, one per line, sorted\n\nConstraints\n\n1 <= intervals.length <= 1000\n0 <= start < end <= 10^6\nnewInterval.length == 2",
+    "samples": 2,
+    "tests": [
+      {
+        "input": "3\n1 3\n6 8\n10 12\n2\n7 10\n",
+        "output": "1 3\n6 12\n"
+      },
+      {
+        "input": "1\n4 5\n2\n1 2\n",
+        "output": "1 2\n4 5\n"
+      },
+      {
+        "input": "1\n83 94\n2\n17 51\n",
+        "output": "17 51\n83 94\n"
+      },
+      {
+        "input": "2\n174 184\n306 311\n2\n278 326\n",
+        "output": "174 184\n278 326\n"
+      },
+      {
+        "input": "3\n11 21\n233 239\n326 329\n2\n187 208\n",
+        "output": "11 21\n187 208\n233 239\n326 329\n"
+      },
+      {
+        "input": "5\n81 92\n125 127\n272 282\n391 398\n549 551\n2\n474 491\n",
+        "output": "81 92\n125 127\n272 282\n391 398\n474 491\n549 551\n"
+      },
+      {
+        "input": "8\n58 65\n142 143\n212 217\n291 298\n336 338\n350 352\n501 502\n599 611\n2\n512 554\n",
+        "output": "58 65\n142 143\n212 217\n291 298\n336 338\n350 352\n501 502\n512 554\n599 611\n"
+      },
+      {
+        "input": "14\n129 134\n145 150\n174 178\n188 200\n264 276\n294 305\n328 339\n391 394\n436 442\n531 534\n553 565\n568 580\n594 596\n597 603\n2\n140 172\n",
+        "output": "129 134\n140 172\n174 178\n188 200\n264 276\n294 305\n328 339\n391 394\n436 442\n531 534\n553 565\n568 580\n594 596\n597 603\n"
+      },
+      {
+        "input": "22\n15 19\n32 42\n53 61\n87 106\n129 138\n149 153\n163 166\n196 215\n217 231\n237 239\n250 257\n299 301\n327 329\n340 343\n421 430\n438 443\n452 459\n514 522\n526 538\n548 555\n563 577\n579 591\n2\n168 200\n",
+        "output": "15 19\n32 42\n53 61\n87 106\n129 138\n149 153\n163 166\n168 215\n217 231\n237 239\n250 257\n299 301\n327 329\n340 343\n421 430\n438 443\n452 459\n514 522\n526 538\n548 555\n563 577\n579 591\n"
+      },
+      {
+        "input": "30\n2 12\n15 37\n49 61\n62 64\n65 72\n89 95\n104 117\n121 145\n153 165\n172 175\n177 189\n191 193\n208 216\n226 238\n252 264\n295 304\n344 356\n365 367\n383 386\n387 388\n395 402\n416 417\n426 429\n434 446\n453 457\n470 482\n494 496\n527 549\n572 580\n589 601\n2\n433 443\n",
+        "output": "2 12\n15 37\n49 61\n62 64\n65 72\n89 95\n104 117\n121 145\n153 165\n172 175\n177 189\n191 193\n208 216\n226 238\n252 264\n295 304\n344 356\n365 367\n383 386\n387 388\n395 402\n416 417\n426 429\n433 446\n453 457\n470 482\n494 496\n527 549\n572 580\n589 601\n"
+      },
+      {
+        "input": "33\n6 18\n30 33\n41 46\n50 62\n64 71\n84 85\n90 99\n104 114\n118 132\n141 145\n154 173\n176 184\n191 202\n209 225\n228 236\n242 245\n251 257\n258 277\n284 295\n316 325\n336 356\n362 371\n383 391\n396 400\n420 428\n431 445\n451 458\n464 465\n472 490\n493 516\n534 558\n562 570\n571 576\n2\n51 104\n",
+        "output": "6 18\n30 33\n41 46\n50 114\n118 132\n141 145\n154 173\n176 184\n191 202\n209 225\n228 236\n242 245\n251 257\n258 277\n284 295\n316 325\n336 356\n362 371\n383 391\n396 400\n420 428\n431 445\n451 458\n464 465\n472 490\n493 516\n534 558\n562 570\n571 576\n"
+      },
+      {
+        "input": "40\n7 35\n38 39\n57 59\n70 87\n92 135\n156 161\n162 169\n174 184\n196 197\n198 210\n215 218\n227 228\n232 235\n240 242\n244 250\n254 261\n275 276\n285 290\n308 309\n319 330\n332 342\n347 360\n361 367\n372 375\n383 392\n414 425\n446 451\n456 468\n477 480\n485 488\n489 490\n502 504\n505 507\n513 515\n517 520\n530 537\n539 548\n549 578\n587 591\n592 604\n2\n539 596\n",
+        "output": "7 35\n38 39\n57 59\n70 87\n92 135\n156 161\n162 169\n174 184\n196 197\n198 210\n215 218\n227 228\n232 235\n240 242\n244 250\n254 261\n275 276\n285 290\n308 309\n319 330\n332 342\n347 360\n361 367\n372 375\n383 392\n414 425\n446 451\n456 468\n477 480\n485 488\n489 490\n502 504\n505 507\n513 515\n517 520\n530 537\n539 604\n"
+      }
+    ]
+  },
+  {
+    "slug": "merge-intervals",
+    "title": "Merge Intervals",
+    "difficulty": "Medium",
+    "description": "Given an array of intervals, merge all that overlap. Intervals that share an end point count as overlapping.\n\nInput\n\nthe length of intervals on one line, then one entry per line\n\nOutput\n\nthe merged intervals, one per line, sorted\n\nConstraints\n\n1 <= intervals.length <= 1000\n0 <= start < end <= 10^6",
+    "samples": 2,
+    "tests": [
+      {
+        "input": "4\n5 8\n1 4\n3 6\n10 11\n",
+        "output": "1 8\n10 11\n"
+      },
+      {
+        "input": "2\n2 3\n3 7\n",
+        "output": "2 7\n"
+      },
+      {
+        "input": "1\n493 501\n",
+        "output": "493 501\n"
+      },
+      {
+        "input": "2\n87 99\n138 157\n",
+        "output": "87 99\n138 157\n"
+      },
+      {
+        "input": "3\n157 162\n242 244\n235 253\n",
+        "output": "157 162\n235 253\n"
+      },
+      {
+        "input": "5\n251 263\n401 415\n479 498\n107 122\n194 201\n",
+        "output": "107 122\n194 201\n251 263\n401 415\n479 498\n"
+      },
+      {
+        "input": "8\n568 580\n87 99\n264 283\n54 68\n334 345\n227 228\n2 13\n464 483\n",
+        "output": "2 13\n54 68\n87 99\n227 228\n264 283\n334 345\n464 483\n568 580\n"
+      },
+      {
+        "input": "15\n165 172\n453 471\n129 148\n360 375\n184 203\n456 464\n304 308\n338 353\n247 266\n362 368\n349 354\n358 372\n521 523\n597 601\n494 506\n",
+        "output": "129 148\n165 172\n184 203\n247 266\n304 308\n338 354\n358 375\n453 471\n494 506\n521 523\n597 601\n"
+      },
+      {
+        "input": "30\n47 48\n333 352\n159 174\n291 303\n255 258\n211 226\n530 550\n129 141\n96 110\n117 120\n327 344\n109 116\n265 269\n32 39\n185 190\n47 48\n316 326\n366 374\n3 6\n94 101\n240 255\n267 280\n280 281\n327 333\n378 389\n416 418\n80 93\n505 524\n251 259\n99 109\n",
+        "output": "3 6\n32 39\n47 48\n80 93\n94 116\n117 120\n129 141\n159 174\n185 190\n211 226\n240 259\n265 281\n291 303\n316 326\n327 352\n366 374\n378 389\n416 418\n505 524\n530 550\n"
+      },
+      {
+        "input": "50\n402 420\n17 28\n233 245\n508 526\n277 291\n195 210\n467 470\n306 315\n507 513\n471 473\n337 341\n351 359\n345 356\n207 221\n186 192\n404 405\n397 409\n81 88\n213 221\n360 379\n410 429\n355 359\n22 31\n181 189\n289 293\n565 577\n280 283\n554 557\n433 444\n211 214\n293 305\n188 195\n170 188\n462 464\n332 349\n114 122\n329 346\n86 87\n187 192\n215 233\n24 27\n46 48\n559 574\n121 134\n125 138\n576 593\n450 454\n132 146\n44 49\n427 442\n",
+        "output": "17 31\n44 49\n81 88\n114 146\n170 245\n277 305\n306 315\n329 359\n360 379\n397 444\n450 454\n462 464\n467 470\n471 473\n507 526\n554 557\n559 593\n"
+      },
+      {
+        "input": "80\n54 63\n542 548\n217 220\n542 547\n26 38\n478 480\n446 455\n263 270\n26 32\n422 430\n137 151\n446 465\n69 88\n476 487\n148 164\n121 124\n341 345\n2 18\n43 63\n41 44\n94 102\n397 416\n390 394\n360 362\n107 120\n76 88\n57 61\n568 579\n420 437\n464 483\n260 280\n581 593\n491 508\n520 540\n90 92\n562 566\n567 577\n274 276\n594 605\n195 204\n376 382\n168 187\n52 59\n38 55\n124 140\n197 200\n227 237\n262 274\n75 83\n5 11\n445 451\n433 446\n76 94\n1 16\n324 331\n44 63\n16 35\n498 507\n54 73\n515 517\n19 25\n319 332\n107 127\n31 50\n481 484\n536 550\n59 66\n509 523\n203 210\n556 568\n257 277\n590 607\n457 476\n443 448\n320 323\n359 363\n399 413\n480 488\n373 388\n194 198\n",
+        "output": "1 102\n107 164\n168 187\n194 210\n217 220\n227 237\n257 280\n319 332\n341 345\n359 363\n373 388\n390 394\n397 416\n420 488\n491 508\n509 550\n556 579\n581 607\n"
+      },
+      {
+        "input": "80\n506 520\n127 132\n349 366\n385 391\n163 173\n349 357\n414 425\n237 248\n599 609\n67 78\n499 506\n534 538\n342 362\n195 202\n419 436\n161 176\n160 180\n23 42\n374 380\n30 31\n106 118\n18 19\n69 76\n324 327\n31 34\n109 123\n283 291\n18 28\n194 209\n152 154\n162 175\n212 216\n327 336\n21 34\n432 434\n16 22\n161 177\n152 171\n176 179\n598 606\n233 250\n137 149\n402 420\n127 140\n576 595\n213 223\n518 538\n246 259\n133 140\n382 402\n513 516\n222 231\n344 361\n526 531\n535 536\n518 530\n242 260\n296 297\n226 238\n103 111\n356 369\n458 465\n428 432\n7 26\n74 76\n496 499\n72 82\n235 253\n120 140\n236 243\n34 50\n264 269\n291 297\n121 130\n569 587\n458 476\n202 211\n156 160\n348 362\n322 338\n",
+        "output": "7 50\n67 82\n103 149\n152 180\n194 211\n212 260\n264 269\n283 297\n322 338\n342 369\n374 380\n382 436\n458 476\n496 538\n569 595\n598 609\n"
+      }
+    ]
+  },
+  {
+    "slug": "non-overlapping-intervals",
+    "title": "Non Overlapping Intervals",
+    "difficulty": "Medium",
+    "description": "Given an array of intervals, return the fewest intervals you need to remove so that the rest do not overlap. Intervals that only share an end point do not overlap.\n\nInput\n\nthe length of intervals on one line, then one entry per line\n\nOutput\n\nthe number of intervals to remove\n\nConstraints\n\n1 <= intervals.length <= 1000\n0 <= start < end <= 10^6",
+    "samples": 2,
+    "tests": [
+      {
+        "input": "3\n1 4\n3 5\n5 7\n",
+        "output": "1\n"
+      },
+      {
+        "input": "2\n1 2\n1 2\n",
+        "output": "1\n"
+      },
+      {
+        "input": "1\n13 25\n",
+        "output": "0\n"
+      },
+      {
+        "input": "2\n40 42\n224 261\n",
+        "output": "0\n"
+      },
+      {
+        "input": "3\n61 79\n22 38\n44 74\n",
+        "output": "1\n"
+      },
+      {
+        "input": "5\n71 72\n214 215\n98 122\n230 258\n145 154\n",
+        "output": "0\n"
+      },
+      {
+        "input": "8\n296 333\n161 165\n3 42\n56 80\n252 271\n143 151\n115 133\n274 281\n",
+        "output": "0\n"
+      },
+      {
+        "input": "15\n94 132\n88 115\n85 98\n177 210\n156 179\n143 168\n220 252\n102 122\n169 207\n120 142\n91 113\n289 298\n173 174\n212 221\n177 195\n",
+        "output": "8\n"
+      },
+      {
+        "input": "30\n85 124\n281 307\n129 149\n132 142\n46 50\n129 163\n129 144\n59 62\n221 233\n107 125\n253 255\n292 294\n213 225\n234 257\n258 289\n193 216\n106 114\n198 232\n94 126\n48 80\n136 172\n265 280\n199 208\n26 29\n157 172\n134 152\n110 118\n214 253\n234 239\n14 28\n",
+        "output": "18\n"
+      },
+      {
+        "input": "50\n140 158\n268 288\n110 144\n268 296\n143 145\n239 275\n212 242\n10 38\n52 63\n265 272\n68 76\n238 250\n167 184\n78 108\n234 242\n140 141\n251 281\n220 222\n103 108\n181 208\n278 311\n53 57\n142 180\n250 267\n139 154\n231 262\n142 163\n189 208\n45 72\n60 70\n290 301\n88 95\n205 242\n5 7\n255 274\n213 241\n24 30\n269 299\n242 279\n146 186\n258 262\n189 206\n190 217\n219 252\n254 268\n125 156\n200 218\n147 154\n278 306\n296 327\n",
+        "output": "34\n"
+      },
+      {
+        "input": "80\n140 145\n188 225\n160 188\n109 130\n208 241\n141 179\n271 290\n46 49\n211 212\n115 121\n280 290\n13 42\n66 91\n180 204\n287 317\n148 176\n77 106\n151 184\n138 140\n238 245\n157 195\n51 87\n21 42\n287 293\n255 280\n235 240\n117 124\n93 97\n190 227\n139 170\n267 274\n228 232\n98 108\n13 33\n253 261\n296 313\n106 111\n51 74\n244 256\n151 168\n26 36\n213 225\n120 151\n132 160\n74 80\n295 310\n242 279\n206 228\n253 271\n11 32\n134 144\n298 319\n58 92\n68 97\n245 254\n45 82\n87 120\n151 176\n72 107\n5 27\n157 175\n244 252\n49 62\n178 184\n138 166\n83 122\n218 237\n201 210\n183 213\n112 116\n75 106\n189 195\n24 60\n133 166\n220 235\n271 286\n66 73\n58 97\n86 92\n209 234\n",
+        "output": "55\n"
+      },
+      {
+        "input": "80\n115 138\n111 134\n207 241\n41 64\n251 282\n57 61\n108 143\n221 238\n194 229\n20 38\n238 240\n2 3\n36 72\n282 308\n257 290\n39 58\n238 239\n264 275\n216 239\n294 329\n108 111\n13 18\n114 145\n69 105\n266 286\n73 110\n108 113\n85 90\n300 331\n31 65\n163 177\n233 241\n5 43\n127 154\n214 218\n214 223\n289 309\n272 304\n171 206\n145 156\n41 60\n12 27\n183 189\n19 54\n165 179\n123 163\n140 159\n74 96\n241 259\n8 28\n178 215\n196 229\n29 62\n160 169\n242 266\n231 248\n29 54\n266 267\n229 247\n237 254\n71 103\n178 214\n135 152\n83 92\n171 173\n241 271\n225 237\n234 250\n39 49\n193 200\n230 263\n223 230\n101 121\n147 186\n119 158\n42 54\n164 188\n21 56\n97 116\n40 79\n",
+        "output": "61\n"
+      }
+    ]
+  },
+  {
+    "slug": "meeting-rooms",
+    "title": "Meeting Rooms",
+    "difficulty": "Easy",
+    "description": "Each entry of intervals is the start and end of a meeting. Return true if one person can attend all of them. A meeting may start at the moment another one ends.\n\nInput\n\nthe length of intervals on one line, then one entry per line\n\nOutput\n\ntrue or false\n\nConstraints\n\n1 <= intervals.length <= 1000\n0 <= start < end <= 10^6",
+    "samples": 2,
+    "tests": [
+      {
+        "input": "3\n0 5\n8 9\n5 8\n",
+        "output": "true\n"
+      },
+      {
+        "input": "2\n1 4\n3 6\n",
+        "output": "false\n"
+      },
+      {
+        "input": "1\n78 81\n",
+        "output": "true\n"
+      },
+      {
+        "input": "2\n343 351\n435 439\n",
+        "output": "true\n"
+      },
+      {
+        "input": "3\n255 258\n385 386\n131 137\n",
+        "output": "true\n"
+      },
+      {
+        "input": "5\n841 844\n618 621\n692 696\n578 580\n332 338\n",
+        "output": "true\n"
+      },
+      {
+        "input": "8\n3 6\n799 805\n564 568\n552 556\n715 724\n593 602\n488 490\n554 555\n",
+        "output": "false\n"
+      },
+      {
+        "input": "12\n806 822\n95 103\n316 321\n498 505\n595 600\n756 763\n29 33\n422 429\n228 229\n150 154\n457 464\n692 699\n",
+        "output": "true\n"
+      },
+      {
+        "input": "30\n424 431\n748 755\n127 136\n357 361\n92 93\n113 114\n490 498\n809 816\n4 9\n529 535\n451 452\n256 262\n59 64\n171 173\n786 791\n299 301\n13 17\n215 217\n605 606\n186 188\n738 744\n893 898\n6 11\n715 722\n481 486\n156 162\n741 746\n288 289\n274 281\n832 838\n",
+        "output": "false\n"
+      },
+      {
+        "input": "38\n62 75\n578 581\n590 594\n574 577\n237 245\n474 486\n529 530\n303 305\n488 489\n899 903\n691 695\n746 748\n181 188\n737 745\n719 729\n890 895\n752 756\n791 796\n556 561\n667 668\n607 609\n261 270\n281 292\n879 887\n275 276\n76 85\n217 219\n214 215\n423 424\n122 124\n671 678\n763 774\n706 709\n655 658\n203 212\n451 459\n134 138\n813 840\n",
+        "output": "true\n"
+      },
+      {
+        "input": "80\n790 799\n304 313\n297 298\n675 676\n407 414\n328 330\n865 874\n832 835\n44 52\n516 520\n731 736\n68 77\n197 202\n10 15\n406 414\n748 754\n128 133\n544 547\n286 293\n195 199\n199 204\n738 746\n766 771\n662 667\n196 200\n126 130\n153 161\n185 190\n530 537\n423 432\n250 259\n83 92\n664 670\n737 740\n478 483\n246 255\n390 393\n573 575\n215 223\n157 161\n229 237\n147 153\n656 663\n162 170\n191 197\n139 140\n859 867\n70 71\n475 482\n653 662\n258 262\n832 838\n143 149\n193 199\n812 813\n686 687\n586 593\n809 810\n388 393\n75 79\n356 363\n295 301\n54 58\n152 159\n715 718\n418 427\n887 896\n636 645\n852 861\n891 893\n257 262\n251 258\n563 566\n438 444\n392 394\n411 415\n193 194\n640 643\n189 198\n803 804\n",
+        "output": "false\n"
+      },
+      {
+        "input": "51\n713 722\n352 355\n79 81\n389 394\n788 789\n481 490\n653 658\n465 468\n626 640\n725 728\n502 509\n794 795\n259 263\n594 602\n170 174\n94 108\n849 855\n211 222\n679 686\n869 874\n155 156\n891 892\n31 34\n588 590\n111 118\n234 241\n877 879\n442 444\n267 269\n251 252\n611 612\n799 808\n692 703\n825 826\n814 815\n417 418\n453 464\n359 365\n310 320\n44 52\n663 664\n524 533\n705 709\n579 585\n548 573\n539 540\n323 336\n307 309\n347 350\n9 19\n836 841\n",
+        "output": "true\n"
+      }
+    ]
+  },
+  {
+    "slug": "meeting-rooms-ii",
+    "title": "Meeting Rooms II",
+    "difficulty": "Medium",
+    "description": "Each entry of intervals is the start and end of a meeting. Return the fewest rooms needed to hold all of them. A room is free again at the moment its meeting ends.\n\nInput\n\nthe length of intervals on one line, then one entry per line\n\nOutput\n\nthe number of rooms\n\nConstraints\n\n1 <= intervals.length <= 1000\n0 <= start < end <= 10^6",
+    "samples": 2,
+    "tests": [
+      {
+        "input": "3\n0 10\n2 5\n5 7\n",
+        "output": "2\n"
+      },
+      {
+        "input": "1\n3 4\n",
+        "output": "1\n"
+      },
+      {
+        "input": "1\n114 136\n",
+        "output": "1\n"
+      },
+      {
+        "input": "2\n50 51\n294 305\n",
+        "output": "1\n"
+      },
+      {
+        "input": "3\n290 310\n160 190\n10 26\n",
+        "output": "1\n"
+      },
+      {
+        "input": "5\n111 114\n178 192\n21 61\n173 192\n48 86\n",
+        "output": "2\n"
+      },
+      {
+        "input": "8\n297 329\n41 80\n232 245\n146 171\n261 269\n184 203\n141 142\n269 286\n",
+        "output": "1\n"
+      },
+      {
+        "input": "15\n33 57\n232 252\n2 3\n173 190\n194 228\n21 44\n220 228\n144 178\n43 61\n300 326\n257 290\n136 167\n33 57\n152 166\n49 57\n",
+        "output": "4\n"
+      },
+      {
+        "input": "30\n169 188\n108 137\n140 144\n206 223\n267 279\n281 291\n73 95\n129 146\n89 92\n149 175\n35 68\n250 286\n133 156\n243 253\n174 190\n16 18\n272 309\n279 317\n277 298\n192 197\n84 94\n88 116\n154 171\n182 203\n111 126\n223 234\n54 59\n282 285\n297 331\n118 138\n",
+        "output": "6\n"
+      },
+      {
+        "input": "50\n230 231\n79 104\n241 270\n260 292\n13 26\n32 67\n56 71\n53 55\n34 52\n62 63\n131 150\n261 301\n202 239\n184 211\n127 150\n49 55\n116 124\n270 297\n195 206\n162 196\n56 94\n140 162\n22 30\n69 99\n218 251\n120 154\n73 98\n281 300\n144 156\n21 33\n117 153\n45 82\n105 131\n5 40\n7 15\n161 167\n64 100\n214 236\n250 267\n13 34\n114 117\n247 254\n161 185\n285 318\n149 175\n295 307\n95 107\n255 294\n265 303\n285 309\n",
+        "output": "8\n"
+      },
+      {
+        "input": "80\n4 30\n52 62\n107 115\n145 149\n218 232\n258 259\n281 296\n61 97\n13 46\n66 74\n296 334\n198 224\n112 135\n222 249\n222 246\n67 100\n47 49\n69 95\n105 139\n257 276\n52 55\n300 329\n254 261\n207 216\n72 103\n123 152\n35 75\n260 277\n298 332\n273 274\n199 203\n229 242\n87 108\n101 106\n239 270\n257 284\n103 113\n218 230\n228 241\n299 318\n190 202\n35 69\n170 188\n183 200\n29 43\n96 107\n147 165\n152 192\n118 141\n54 81\n268 274\n221 255\n298 335\n261 271\n262 273\n238 254\n222 256\n175 178\n92 113\n223 225\n114 121\n68 82\n196 221\n0 22\n113 142\n166 171\n19 51\n192 209\n69 105\n39 67\n8 48\n149 180\n280 319\n135 144\n115 130\n281 289\n167 176\n113 145\n292 330\n106 113\n",
+        "output": "9\n"
+      },
+      {
+        "input": "80\n61 82\n286 289\n24 49\n11 25\n186 204\n160 161\n245 275\n204 224\n40 72\n170 199\n119 129\n141 155\n195 235\n177 181\n0 18\n130 136\n282 302\n225 239\n230 265\n69 89\n207 218\n181 204\n169 182\n152 158\n44 48\n296 334\n90 110\n79 82\n131 150\n123 125\n264 272\n136 155\n273 284\n206 235\n7 28\n259 274\n21 31\n246 285\n90 108\n245 248\n288 297\n268 306\n140 144\n113 140\n29 56\n67 77\n15 32\n168 197\n149 169\n217 238\n171 187\n294 329\n105 114\n22 31\n232 257\n155 194\n163 197\n154 191\n196 222\n100 116\n165 171\n55 57\n161 181\n86 120\n58 70\n1 37\n151 160\n161 171\n33 71\n66 83\n11 40\n137 142\n258 294\n118 141\n164 184\n216 237\n23 60\n285 290\n245 274\n44 64\n",
+        "output": "10\n"
+      }
+    ]
+  },
+  {
+    "slug": "minimum-interval-to-include-each-query",
+    "title": "Minimum Interval to Include Each Query",
+    "difficulty": "Hard",
+    "description": "The size of an interval is end - start + 1. For every value in queries, return the size of the smallest interval that contains it (both ends included), or -1 if there is none.\n\nInput\n\nthe length of intervals on one line, then one entry per line\nthe length of queries on one line, then its values on the next line\n\nOutput\n\nthe answers in order\n\nConstraints\n\n1 <= intervals.length, queries.length <= 1000\n0 <= start < end <= 10^6",
+    "samples": 2,
+    "tests": [
+      {
+        "input": "3\n1 5\n3 4\n6 9\n3\n4 2 10\n",
+        "output": "2 5 -1\n"
+      },
+      {
+        "input": "1\n2 3\n1\n3\n",
+        "output": "2\n"
+      },
+      {
+        "input": "1\n41 80\n1\n95\n",
+        "output": "-1\n"
+      },
+      {
+        "input": "2\n3 21\n12 40\n2\n165 171\n",
+        "output": "-1 -1\n"
+      },
+      {
+        "input": "3\n113 140\n86 89\n147 157\n3\n162 220 208\n",
+        "output": "-1 -1 -1\n"
+      },
+      {
+        "input": "5\n69 89\n3 20\n143 170\n67 80\n74 104\n5\n105 79 231 217 212\n",
+        "output": "-1 14 -1 -1 -1\n"
+      },
+      {
+        "input": "8\n134 153\n196 197\n139 175\n96 122\n129 131\n102 137\n191 230\n76 100\n8\n219 227 191 123 142 42 145 168\n",
+        "output": "40 40 40 36 20 -1 20 37\n"
+      },
+      {
+        "input": "15\n187 211\n88 118\n10 28\n157 179\n25 52\n160 174\n131 166\n97 135\n141 150\n12 14\n197 210\n187 196\n153 191\n35 71\n93 121\n15\n152 20 192 147 69 74 103 48 148 24 225 117 59 228 29\n",
+        "output": "36 19 10 10 37 -1 29 28 10 19 -1 29 37 -1 28\n"
+      },
+      {
+        "input": "30\n67 84\n116 118\n22 44\n33 65\n171 207\n127 164\n38 64\n41 81\n97 130\n106 133\n185 211\n150 180\n46 66\n49 55\n186 217\n21 23\n93 112\n185 203\n153 165\n112 118\n2 9\n71 73\n22 57\n177 195\n28 32\n71 108\n18 38\n82 83\n19 58\n200 232\n30\n3 188 231 106 32 130 81 88 223 208 136 217 111 116 163 230 162 85 127 24 130 71 2 205 211 212 71 92 56 68\n",
+        "output": "8 19 33 20 5 28 18 38 33 27 38 32 20 3 13 33 13 38 28 21 28 3 8 27 27 32 3 38 21 18\n"
+      },
+      {
+        "input": "50\n133 170\n52 79\n186 220\n19 46\n83 120\n17 28\n71 104\n88 122\n110 139\n151 189\n22 57\n123 139\n170 175\n145 147\n89 90\n85 113\n166 192\n131 154\n138 163\n169 173\n54 84\n188 209\n167 198\n155 187\n33 47\n159 165\n28 59\n108 132\n110 146\n42 71\n171 205\n46 68\n188 202\n16 24\n154 183\n145 160\n174 203\n73 108\n164 175\n138 176\n56 90\n117 146\n162 193\n164 188\n154 174\n159 179\n96 130\n39 74\n77 94\n95 116\n50\n21 169 85 225 192 74 67 166 46 213 228 144 4 219 121 168 107 176 238 45 3 39 165 140 38 102 142 177 237 228 109 138 181 46 7 79 73 154 151 193 49 178 233 63 29 92 225 134 68 153\n",
+        "output": "9 5 18 -1 15 28 23 12 15 35 -1 24 -1 35 25 12 22 21 -1 15 -1 15 7 24 15 22 24 21 -1 -1 22 17 25 15 -1 18 28 16 16 15 23 21 -1 23 28 18 -1 17 23 16\n"
+      },
+      {
+        "input": "80\n163 201\n8 40\n71 82\n114 144\n9 33\n149 160\n71 110\n151 191\n74 113\n35 39\n79 103\n141 164\n191 193\n164 167\n34 66\n99 111\n22 56\n192 226\n135 136\n64 71\n120 136\n162 185\n76 105\n87 90\n177 185\n133 171\n57 84\n27 35\n59 77\n55 76\n183 185\n136 175\n119 143\n0 37\n15 33\n52 65\n106 116\n187 201\n195 206\n98 112\n176 210\n183 189\n87 107\n139 165\n10 35\n145 146\n100 106\n11 15\n45 64\n186 201\n63 94\n34 54\n128 157\n140 161\n185 190\n83 122\n57 72\n15 40\n13 33\n90 96\n45 80\n121 158\n149 157\n98 134\n137 141\n62 71\n107 120\n53 60\n185 225\n47 74\n102 114\n14 17\n52 60\n120 154\n83 98\n74 97\n82 86\n188 198\n39 44\n42 52\n60\n78 46 125 212 189 42 171 169 82 191 136 72 188 109 108 199 162 147 142 155 222 154 44 137 105 82 229 73 182 137 186 91 67 154 40 52 0 14 17 26 227 220 21 176 24 202 55 103 79 176 21 77 113 184 132 83 144 14 105 53\n",
+        "output": "12 11 17 35 6 6 24 24 5 3 2 12 6 11 11 12 24 22 22 9 35 9 6 5 7 5 -1 12 9 5 6 7 8 9 6 9 38 4 4 19 -1 35 19 24 19 12 8 7 12 24 19 12 11 3 17 5 22 4 7 8\n"
+      },
+      {
+        "input": "80\n61 87\n190 225\n27 29\n8 44\n171 183\n156 164\n122 137\n82 97\n145 184\n130 158\n124 147\n132 161\n36 53\n51 85\n46 69\n104 115\n8 15\n157 182\n64 78\n63 98\n198 238\n144 161\n183 198\n42 47\n29 52\n188 219\n134 167\n170 185\n115 137\n150 161\n38 40\n152 181\n50 72\n163 193\n161 201\n167 190\n200 214\n76 93\n133 171\n136 175\n146 169\n23 62\n32 54\n107 136\n28 66\n7 29\n168 179\n102 141\n42 71\n3 5\n193 194\n144 163\n77 88\n165 188\n102 133\n115 154\n124 131\n101 129\n84 118\n10 46\n155 184\n65 82\n103 116\n11 12\n77 98\n163 167\n157 177\n46 69\n161 188\n132 168\n126 144\n15 17\n136 144\n120 154\n78 105\n31 53\n84 122\n9 38\n50 63\n3 43\n60\n221 72 176 96 139 218 164 135 217 32 186 56 217 26 157 233 114 235 141 65 197 207 173 201 120 79 4 120 217 134 161 122 35 61 46 76 167 145 204 210 68 22 115 62 232 200 216 131 115 82 128 136 187 238 192 209 223 20 118 222\n",
+        "output": "36 15 12 16 9 32 5 16 32 23 16 14 32 23 9 41 12 41 9 15 16 15 12 15 23 12 3 23 32 16 9 16 23 14 6 15 5 18 15 15 15 23 12 14 41 15 32 8 12 12 8 9 16 41 16 15 36 23 23 36\n"
       }
     ]
   },
@@ -6543,6 +7740,462 @@
       {
         "input": "120\n10 16 11 98 96 30 10 59 44 45 29 54 91 26 22 2 15 39 53 41 3 74 50 2 67 15 20 97 77 70 46 52 73 96 27 47 6 11 28 51 52 10 84 11 50 1 70 44 16 28 58 97 65 92 99 77 52 84 41 19 80 47 28 61 81 37 89 54 22 83 80 75 13 35 4 99 15 97 25 14 34 85 56 92 58 78 92 0 31 97 77 23 96 17 69 52 67 2 51 39 32 71 44 65 26 83 71 51 57 29 74 81 13 68 8 2 42 29 82 16\n2\n",
         "output": "16 10 98 11 30 96 59 10 45 44 54 29 26 91 2 22 39 15 41 53 74 3 2 50 15 67 97 20 70 77 52 46 96 73 47 27 11 6 51 28 10 52 11 84 1 50 44 70 28 16 97 58 92 65 77 99 84 52 19 41 47 80 61 28 37 81 54 89 83 22 75 80 35 13 99 4 97 15 14 25 85 34 92 56 78 58 0 92 97 31 23 77 17 96 52 69 2 67 39 51 71 32 65 44 83 26 51 71 29 57 81 74 68 13 2 8 29 42 16 82\n"
+      }
+    ]
+  },
+  {
+    "slug": "rotate-image",
+    "title": "Rotate Image",
+    "difficulty": "Medium",
+    "description": "Given an n x n matrix, rotate it by 90 degrees clockwise. Try to do it in place.\n\nInput\n\nthe rows and columns of matrix on one line, then one row per line\n\nOutput\n\nthe rotated matrix, one row per line\n\nConstraints\n\n1 <= n <= 20\n-1000 <= matrix[i][j] <= 1000",
+    "samples": 2,
+    "tests": [
+      {
+        "input": "2 2\n1 2\n3 4\n",
+        "output": "3 1\n4 2\n"
+      },
+      {
+        "input": "1 1\n7\n",
+        "output": "7\n"
+      },
+      {
+        "input": "1 1\n86\n",
+        "output": "86\n"
+      },
+      {
+        "input": "2 2\n-93 -14\n2 -35\n",
+        "output": "2 -93\n-35 -14\n"
+      },
+      {
+        "input": "3 3\n96 14 -54\n76 -45 6\n-93 11 76\n",
+        "output": "-93 76 96\n11 -45 14\n76 6 -54\n"
+      },
+      {
+        "input": "4 4\n-85 9 69 70\n7 -14 96 -22\n59 -16 96 43\n33 31 87 -87\n",
+        "output": "33 59 7 -85\n31 -16 -14 9\n87 96 96 69\n-87 43 -22 70\n"
+      },
+      {
+        "input": "5 5\n-63 -52 44 -12 62\n-22 8 -93 45 62\n-97 -84 -57 -36 -30\n18 -93 68 5 94\n-20 -79 14 -47 -13\n",
+        "output": "-20 18 -97 -22 -63\n-79 -93 -84 8 -52\n14 68 -57 -93 44\n-47 5 -36 45 -12\n-13 94 -30 62 62\n"
+      },
+      {
+        "input": "6 6\n48 -44 53 43 -46 -27\n56 66 85 -30 -63 -84\n3 27 77 -73 -28 66\n-61 51 -50 0 76 -36\n-86 -31 72 84 98 4\n-68 -32 -2 -11 -4 86\n",
+        "output": "-68 -86 -61 3 56 48\n-32 -31 51 27 66 -44\n-2 72 -50 77 85 53\n-11 84 0 -73 -30 43\n-4 98 76 -28 -63 -46\n86 4 -36 66 -84 -27\n"
+      },
+      {
+        "input": "7 7\n90 -88 -15 -86 -32 -3 13\n0 94 68 -39 -90 80 18\n33 54 -64 -49 50 93 11\n-45 47 70 -47 -60 -77 16\n-45 99 -40 9 93 98 -4\n-34 72 -51 -15 -67 -21 -18\n87 -11 58 -55 -68 87 -59\n",
+        "output": "87 -34 -45 -45 33 0 90\n-11 72 99 47 54 94 -88\n58 -51 -40 70 -64 68 -15\n-55 -15 9 -47 -49 -39 -86\n-68 -67 93 -60 50 -90 -32\n87 -21 98 -77 93 80 -3\n-59 -18 -4 16 11 18 13\n"
+      },
+      {
+        "input": "8 8\n67 -3 94 89 24 -27 -52 -68\n46 62 79 -67 41 -99 10 -89\n49 -43 25 11 49 -73 92 -72\n-8 -41 58 -89 -26 98 6 39\n92 61 39 -94 41 89 -83 -53\n42 80 73 15 78 -21 98 73\n-94 -10 -1 -65 48 -18 18 -12\n38 14 27 16 -34 -29 42 24\n",
+        "output": "38 -94 42 92 -8 49 46 67\n14 -10 80 61 -41 -43 62 -3\n27 -1 73 39 58 25 79 94\n16 -65 15 -94 -89 11 -67 89\n-34 48 78 41 -26 49 41 24\n-29 -18 -21 89 98 -73 -99 -27\n42 18 98 -83 6 92 10 -52\n24 -12 73 -53 39 -72 -89 -68\n"
+      },
+      {
+        "input": "9 9\n-87 -53 -72 -56 72 -22 -39 -56 -84\n-75 4 0 -85 -18 -12 -29 7 -69\n-4 1 -73 61 -49 -14 -26 15 -48\n-40 -83 -58 41 -40 -59 64 76 -45\n-32 -86 -32 -68 10 35 -65 61 44\n99 -74 17 22 34 -47 68 93 13\n83 36 98 -24 -3 -95 -81 6 8\n-53 97 -79 93 -96 -38 -57 -1 -48\n9 48 -8 79 36 20 39 22 88\n",
+        "output": "9 -53 83 99 -32 -40 -4 -75 -87\n48 97 36 -74 -86 -83 1 4 -53\n-8 -79 98 17 -32 -58 -73 0 -72\n79 93 -24 22 -68 41 61 -85 -56\n36 -96 -3 34 10 -40 -49 -18 72\n20 -38 -95 -47 35 -59 -14 -12 -22\n39 -57 -81 68 -65 64 -26 -29 -39\n22 -1 6 93 61 76 15 7 -56\n88 -48 8 13 44 -45 -48 -69 -84\n"
+      },
+      {
+        "input": "10 10\n-56 -29 75 85 -21 58 -61 53 -36 25\n46 0 64 99 74 -82 -88 -57 -84 -43\n84 25 -61 97 89 -87 94 53 -99 -48\n-63 -14 -71 90 60 -64 93 69 96 -39\n-91 -87 70 -18 90 -42 -53 -70 42 -40\n78 10 -39 93 85 -95 -65 41 -9 -85\n21 -70 -1 12 -41 78 13 82 69 61\n14 -4 88 87 -73 -95 -96 -25 96 -35\n-17 -72 -96 -93 -13 -9 21 -67 89 -97\n-60 -47 60 -62 70 44 -37 68 17 -57\n",
+        "output": "-60 -17 14 21 78 -91 -63 84 46 -56\n-47 -72 -4 -70 10 -87 -14 25 0 -29\n60 -96 88 -1 -39 70 -71 -61 64 75\n-62 -93 87 12 93 -18 90 97 99 85\n70 -13 -73 -41 85 90 60 89 74 -21\n44 -9 -95 78 -95 -42 -64 -87 -82 58\n-37 21 -96 13 -65 -53 93 94 -88 -61\n68 -67 -25 82 41 -70 69 53 -57 53\n17 89 96 69 -9 42 96 -99 -84 -36\n-57 -97 -35 61 -85 -40 -39 -48 -43 25\n"
+      }
+    ]
+  },
+  {
+    "slug": "spiral-matrix",
+    "title": "Spiral Matrix",
+    "difficulty": "Medium",
+    "description": "Given a matrix, return its values in spiral order, starting at the top left and going clockwise.\n\nInput\n\nthe rows and columns of matrix on one line, then one row per line\n\nOutput\n\nthe values\n\nConstraints\n\n1 <= rows, columns <= 20\n-100 <= matrix[i][j] <= 100",
+    "samples": 2,
+    "tests": [
+      {
+        "input": "2 3\n1 2 3\n4 5 6\n",
+        "output": "1 2 3 6 5 4\n"
+      },
+      {
+        "input": "2 1\n8\n9\n",
+        "output": "8 9\n"
+      },
+      {
+        "input": "1 2\n-13 -89\n",
+        "output": "-13 -89\n"
+      },
+      {
+        "input": "1 1\n-62\n",
+        "output": "-62\n"
+      },
+      {
+        "input": "1 4\n63 -26 58 -32\n",
+        "output": "63 -26 58 -32\n"
+      },
+      {
+        "input": "4 1\n-69\n-17\n38\n84\n",
+        "output": "-69 -17 38 84\n"
+      },
+      {
+        "input": "4 3\n30 -3 32\n58 89 1\n37 -30 12\n-8 31 42\n",
+        "output": "30 -3 32 1 12 42 31 -8 37 58 89 -30\n"
+      },
+      {
+        "input": "3 2\n-18 81\n-21 -15\n-46 10\n",
+        "output": "-18 81 -15 10 -46 -21\n"
+      },
+      {
+        "input": "3 5\n-70 21 -51 50 52\n40 -41 81 91 86\n-28 -71 -32 -89 -25\n",
+        "output": "-70 21 -51 50 52 86 -25 -89 -32 -71 -28 40 -41 81 91\n"
+      },
+      {
+        "input": "5 4\n-95 -51 -66 -46\n-14 -20 -6 37\n82 18 76 66\n22 -28 -14 -51\n-49 6 -10 -23\n",
+        "output": "-95 -51 -66 -46 37 66 -51 -23 -10 6 -49 22 82 -14 -20 -6 76 -14 -28 18\n"
+      },
+      {
+        "input": "1 9\n-39 -18 -32 -19 -52 5 -10 96 -36\n",
+        "output": "-39 -18 -32 -19 -52 5 -10 96 -36\n"
+      },
+      {
+        "input": "8 9\n88 -7 34 86 44 -10 89 31 -45\n-46 -16 25 -7 82 -23 14 -52 16\n44 73 -27 -14 70 -5 76 -66 -74\n30 -85 -3 -70 60 94 -44 -40 78\n-47 -77 -54 51 29 29 -41 91 -66\n2 -45 76 -36 68 -97 12 15 -75\n28 -51 86 41 94 -77 39 24 71\n72 31 -45 26 -46 59 16 38 36\n",
+        "output": "88 -7 34 86 44 -10 89 31 -45 16 -74 78 -66 -75 71 36 38 16 59 -46 26 -45 31 72 28 2 -47 30 44 -46 -16 25 -7 82 -23 14 -52 -66 -40 91 15 24 39 -77 94 41 86 -51 -45 -77 -85 73 -27 -14 70 -5 76 -44 -41 12 -97 68 -36 76 -54 -3 -70 60 94 29 29 51\n"
+      }
+    ]
+  },
+  {
+    "slug": "set-matrix-zeroes",
+    "title": "Set Matrix Zeroes",
+    "difficulty": "Medium",
+    "description": "Given a matrix, if a cell is 0, set its whole row and column to 0. Only zeros from the original matrix count.\n\nInput\n\nthe rows and columns of matrix on one line, then one row per line\n\nOutput\n\nthe changed matrix, one row per line\n\nConstraints\n\n1 <= rows, columns <= 100\n-1000 <= matrix[i][j] <= 1000",
+    "samples": 2,
+    "tests": [
+      {
+        "input": "2 3\n1 2 0\n4 5 6\n",
+        "output": "0 0 0\n4 5 0\n"
+      },
+      {
+        "input": "1 1\n3\n",
+        "output": "3\n"
+      },
+      {
+        "input": "1 1\n59\n",
+        "output": "59\n"
+      },
+      {
+        "input": "2 1\n12\n24\n",
+        "output": "12\n24\n"
+      },
+      {
+        "input": "2 1\n85\n20\n",
+        "output": "85\n20\n"
+      },
+      {
+        "input": "2 3\n0 65 62\n25 0 0\n",
+        "output": "0 0 0\n0 0 0\n"
+      },
+      {
+        "input": "1 6\n62 31 74 76 32 84\n",
+        "output": "62 31 74 76 32 84\n"
+      },
+      {
+        "input": "5 5\n19 54 78 4 30\n31 5 68 48 13\n22 72 56 0 1\n1 72 0 57 55\n17 94 0 65 56\n",
+        "output": "19 54 0 0 30\n31 5 0 0 13\n0 0 0 0 0\n0 0 0 0 0\n0 0 0 0 0\n"
+      },
+      {
+        "input": "1 1\n44\n",
+        "output": "44\n"
+      },
+      {
+        "input": "6 4\n52 73 22 63\n39 5 1 34\n0 0 73 3\n94 46 96 43\n53 18 29 91\n61 21 16 53\n",
+        "output": "0 0 22 63\n0 0 1 34\n0 0 0 0\n0 0 96 43\n0 0 29 91\n0 0 16 53\n"
+      },
+      {
+        "input": "8 8\n44 87 0 20 52 75 13 62\n58 46 86 67 0 72 77 47\n3 38 27 35 72 11 39 3\n16 3 54 33 54 63 94 91\n58 95 94 88 23 54 7 72\n21 68 0 79 28 95 1 25\n64 90 89 10 71 43 20 0\n57 16 69 90 64 0 6 49\n",
+        "output": "0 0 0 0 0 0 0 0\n0 0 0 0 0 0 0 0\n3 38 0 35 0 0 39 0\n16 3 0 33 0 0 94 0\n58 95 0 88 0 0 7 0\n0 0 0 0 0 0 0 0\n0 0 0 0 0 0 0 0\n0 0 0 0 0 0 0 0\n"
+      },
+      {
+        "input": "5 3\n42 57 44\n73 8 30\n44 36 53\n0 22 0\n0 35 63\n",
+        "output": "0 57 0\n0 8 0\n0 36 0\n0 0 0\n0 0 0\n"
+      }
+    ]
+  },
+  {
+    "slug": "happy-number",
+    "title": "Happy Number",
+    "difficulty": "Easy",
+    "description": "Replace a number by the sum of the squares of its digits and repeat. Return true if this reaches 1, and false if it loops forever.\n\nInput\n\nn on one line\n\nOutput\n\ntrue or false\n\nConstraints\n\n1 <= n <= 2^31 - 1",
+    "samples": 2,
+    "tests": [
+      {
+        "input": "23\n",
+        "output": "true\n"
+      },
+      {
+        "input": "4\n",
+        "output": "false\n"
+      },
+      {
+        "input": "9\n",
+        "output": "false\n"
+      },
+      {
+        "input": "76\n",
+        "output": "false\n"
+      },
+      {
+        "input": "431\n",
+        "output": "false\n"
+      },
+      {
+        "input": "4872\n",
+        "output": "true\n"
+      },
+      {
+        "input": "64642\n",
+        "output": "false\n"
+      },
+      {
+        "input": "903971\n",
+        "output": "false\n"
+      },
+      {
+        "input": "7410747\n",
+        "output": "false\n"
+      },
+      {
+        "input": "93097909\n",
+        "output": "false\n"
+      },
+      {
+        "input": "696329330\n",
+        "output": "false\n"
+      },
+      {
+        "input": "927902358\n",
+        "output": "false\n"
+      }
+    ]
+  },
+  {
+    "slug": "plus-one",
+    "title": "Plus One",
+    "difficulty": "Easy",
+    "description": "A large integer is given as an array of its digits from left to right, without leading zeros. Add one to it.\n\nInput\n\nthe length of digits on one line, then its values on the next line\n\nOutput\n\nthe digits of the result\n\nConstraints\n\n1 <= digits.length <= 100\n0 <= digits[i] <= 9",
+    "samples": 2,
+    "tests": [
+      {
+        "input": "3\n4 2 9\n",
+        "output": "4 3 0\n"
+      },
+      {
+        "input": "2\n9 9\n",
+        "output": "1 0 0\n"
+      },
+      {
+        "input": "1\n3\n",
+        "output": "4\n"
+      },
+      {
+        "input": "2\n1 9\n",
+        "output": "2 0\n"
+      },
+      {
+        "input": "3\n9 7 8\n",
+        "output": "9 7 9\n"
+      },
+      {
+        "input": "5\n5 9 9 9 9\n",
+        "output": "6 0 0 0 0\n"
+      },
+      {
+        "input": "8\n2 0 9 1 8 1 7 0\n",
+        "output": "2 0 9 1 8 1 7 1\n"
+      },
+      {
+        "input": "15\n3 2 6 8 3 0 4 1 0 9 9 9 9 9 9\n",
+        "output": "3 2 6 8 3 0 4 1 1 0 0 0 0 0 0\n"
+      },
+      {
+        "input": "30\n7 6 9 4 9 1 5 8 4 1 4 7 7 6 7 2 8 4 4 4 2 9 7 2 8 2 3 5 9 0\n",
+        "output": "7 6 9 4 9 1 5 8 4 1 4 7 7 6 7 2 8 4 4 4 2 9 7 2 8 2 3 5 9 1\n"
+      },
+      {
+        "input": "50\n7 7 4 6 2 3 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9\n",
+        "output": "7 7 4 6 2 4 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n"
+      },
+      {
+        "input": "80\n2 3 3 0 2 2 6 0 3 8 9 5 5 0 4 0 0 9 4 1 3 2 8 3 9 5 4 3 8 6 5 4 6 8 0 4 8 2 9 9 1 1 1 8 1 0 3 0 6 8 5 1 9 6 6 1 3 7 5 8 3 4 5 0 7 1 5 1 0 3 3 1 2 6 1 3 1 5 0 0\n",
+        "output": "2 3 3 0 2 2 6 0 3 8 9 5 5 0 4 0 0 9 4 1 3 2 8 3 9 5 4 3 8 6 5 4 6 8 0 4 8 2 9 9 1 1 1 8 1 0 3 0 6 8 5 1 9 6 6 1 3 7 5 8 3 4 5 0 7 1 5 1 0 3 3 1 2 6 1 3 1 5 0 1\n"
+      },
+      {
+        "input": "120\n7 4 4 5 5 7 8 3 4 4 4 4 7 3 2 6 9 5 1 9 4 8 1 1 4 5 8 5 6 5 0 3 5 7 3 4 4 6 5 6 9 9 3 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9\n",
+        "output": "7 4 4 5 5 7 8 3 4 4 4 4 7 3 2 6 9 5 1 9 4 8 1 1 4 5 8 5 6 5 0 3 5 7 3 4 4 6 5 6 9 9 4 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n"
+      }
+    ]
+  },
+  {
+    "slug": "pow-x-n",
+    "title": "Pow(x, n)",
+    "difficulty": "Medium",
+    "description": "Given a number x and an integer n, return x raised to the power n.\n\nInput\n\nx on one line\nn on one line\n\nOutput\n\nthe result with exactly 5 decimal places\n\nConstraints\n\n-100 < x < 100\n-2^31 <= n <= 2^31 - 1\nx is not 0\n-10^4 <= result <= 10^4",
+    "samples": 2,
+    "tests": [
+      {
+        "input": "1.5\n3\n",
+        "output": "3.37500\n"
+      },
+      {
+        "input": "2.0\n-2\n",
+        "output": "0.25000\n"
+      },
+      {
+        "input": "1.57\n-5\n",
+        "output": "0.10483\n"
+      },
+      {
+        "input": "-2.85\n-1\n",
+        "output": "-0.35088\n"
+      },
+      {
+        "input": "-2.74\n7\n",
+        "output": "-1159.45511\n"
+      },
+      {
+        "input": "0.51\n2\n",
+        "output": "0.26010\n"
+      },
+      {
+        "input": "1.23\n10\n",
+        "output": "7.92595\n"
+      },
+      {
+        "input": "-2.59\n-2\n",
+        "output": "0.14907\n"
+      },
+      {
+        "input": "2.73\n-6\n",
+        "output": "0.00242\n"
+      },
+      {
+        "input": "-0.68\n-9\n",
+        "output": "-32.16768\n"
+      },
+      {
+        "input": "-0.23\n3\n",
+        "output": "-0.01217\n"
+      },
+      {
+        "input": "0.16\n2\n",
+        "output": "0.02560\n"
+      }
+    ]
+  },
+  {
+    "slug": "multiply-strings",
+    "title": "Multiply Strings",
+    "difficulty": "Medium",
+    "description": "Given two non-negative integers as strings, return their product as a string. Do not convert the whole strings to integers.\n\nInput\n\nnum1 on one line\nnum2 on one line\n\nOutput\n\nthe product\n\nConstraints\n\n1 <= num1.length, num2.length <= 200\nThere are no leading zeros except the number 0.",
+    "samples": 2,
+    "tests": [
+      {
+        "input": "14\n203\n",
+        "output": "2842\n"
+      },
+      {
+        "input": "0\n77\n",
+        "output": "0\n"
+      },
+      {
+        "input": "3\n2\n",
+        "output": "6\n"
+      },
+      {
+        "input": "7\n8\n",
+        "output": "56\n"
+      },
+      {
+        "input": "5\n49\n",
+        "output": "245\n"
+      },
+      {
+        "input": "17\n81593\n",
+        "output": "1387081\n"
+      },
+      {
+        "input": "8\n3084\n",
+        "output": "24672\n"
+      },
+      {
+        "input": "363718298347\n1221921269\n",
+        "output": "444435124674686842343\n"
+      },
+      {
+        "input": "30161754711720186518\n723876303\n",
+        "output": "21833379492712839387120282954\n"
+      },
+      {
+        "input": "559526947777137575985\n25485412690186181603630572212566\n",
+        "output": "14259775175380602895295625155748551980714039396827510\n"
+      },
+      {
+        "input": "391916065460148594567\n905032469571656766\n",
+        "output": "354696764588205374172244843372616390322\n"
+      },
+      {
+        "input": "7028660834859100098849150170750645304100222555449654618950352538\n282558910990707963846470597753138281059035773236677562831617859150\n",
+        "output": "1986010751220827591782401315904810839737000517022304348154650543971855876991359374292007318184123556260134251552753553789329022700\n"
+      }
+    ]
+  },
+  {
+    "slug": "detect-squares",
+    "title": "Detect Squares",
+    "difficulty": "Medium",
+    "description": "'add x y' adds a point, and the same point can be added several times. 'count x y' returns how many ways there are to pick three added points that form a square with sides parallel to the axes and positive area together with (x, y).\n\nInput\n\nthe number of operations on one line, then one operation per line\n\nOutput\n\nthe result of every count, one per line\n\nConstraints\n\n1 <= ops.length <= 1000\n0 <= x, y <= 1000",
+    "samples": 2,
+    "tests": [
+      {
+        "input": "4\nadd 1 1\nadd 1 3\nadd 3 1\ncount 3 3\n",
+        "output": "1\n"
+      },
+      {
+        "input": "1\ncount 2 2\n",
+        "output": "0\n"
+      },
+      {
+        "input": "4\ncount 3 2\nadd 0 3\ncount 0 2\ncount 0 0\n",
+        "output": "0\n0\n0\n"
+      },
+      {
+        "input": "5\ncount 3 0\ncount 0 0\nadd 3 3\nadd 1 0\ncount 0 0\n",
+        "output": "0\n0\n0\n"
+      },
+      {
+        "input": "6\nadd 2 1\ncount 0 0\nadd 0 0\nadd 2 1\nadd 0 2\ncount 0 0\n",
+        "output": "0\n0\n"
+      },
+      {
+        "input": "8\nadd 2 3\ncount 1 2\nadd 1 2\nadd 0 1\nadd 2 2\ncount 0 3\nadd 3 3\ncount 0 0\n",
+        "output": "0\n0\n0\n"
+      },
+      {
+        "input": "11\nadd 3 1\ncount 3 0\ncount 2 1\ncount 3 1\nadd 2 3\nadd 2 1\nadd 1 0\nadd 1 0\ncount 3 0\nadd 2 3\ncount 0 0\n",
+        "output": "0\n0\n0\n0\n0\n"
+      },
+      {
+        "input": "18\ncount 1 3\ncount 0 1\nadd 2 2\ncount 3 3\nadd 3 2\nadd 1 3\nadd 2 0\nadd 1 1\nadd 0 3\nadd 1 3\nadd 1 1\nadd 3 3\ncount 2 3\ncount 1 2\nadd 3 0\nadd 2 3\ncount 1 3\ncount 0 0\n",
+        "output": "0\n0\n0\n1\n0\n0\n1\n"
+      },
+      {
+        "input": "33\nadd 1 2\nadd 3 3\nadd 3 0\nadd 1 3\nadd 1 1\nadd 2 1\nadd 1 1\ncount 3 0\ncount 0 1\nadd 3 3\ncount 1 3\ncount 2 2\ncount 0 0\ncount 3 0\ncount 0 0\ncount 1 3\nadd 3 3\nadd 1 0\nadd 0 0\nadd 1 0\nadd 3 0\ncount 2 0\ncount 0 1\nadd 2 1\nadd 3 0\ncount 0 2\nadd 2 2\nadd 0 3\nadd 1 2\nadd 0 1\nadd 3 2\nadd 0 2\ncount 0 0\n",
+        "output": "0\n0\n0\n2\n0\n0\n0\n0\n4\n4\n0\n13\n"
+      },
+      {
+        "input": "53\nadd 2 1\ncount 3 2\ncount 2 1\ncount 2 0\ncount 1 2\ncount 3 3\nadd 3 3\nadd 0 2\ncount 2 1\nadd 1 1\ncount 0 1\nadd 1 0\ncount 1 0\ncount 0 0\nadd 1 0\nadd 1 0\nadd 0 1\ncount 3 2\nadd 0 3\ncount 2 2\nadd 0 1\ncount 1 3\nadd 2 3\nadd 0 1\ncount 0 0\nadd 2 0\ncount 2 0\nadd 1 0\nadd 1 2\ncount 3 2\nadd 1 1\ncount 2 0\nadd 3 2\nadd 1 0\nadd 3 1\nadd 3 3\nadd 0 3\nadd 0 1\nadd 2 1\nadd 2 1\ncount 3 2\nadd 2 2\nadd 3 3\nadd 2 2\nadd 0 3\ncount 2 3\nadd 1 2\nadd 2 1\nadd 0 0\ncount 1 0\ncount 1 3\nadd 0 0\ncount 0 0\n",
+        "output": "0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n9\n3\n0\n8\n0\n42\n16\n16\n42\n"
+      },
+      {
+        "input": "83\nadd 0 1\ncount 1 0\ncount 0 2\ncount 0 2\nadd 1 0\nadd 0 2\nadd 3 1\nadd 0 2\nadd 2 1\nadd 1 0\nadd 0 3\nadd 1 0\ncount 1 3\nadd 1 3\nadd 1 2\nadd 0 1\nadd 3 3\nadd 2 0\nadd 0 3\ncount 2 3\nadd 2 3\nadd 3 1\nadd 2 2\ncount 3 1\ncount 3 0\nadd 2 1\ncount 3 0\nadd 0 3\nadd 0 2\nadd 2 3\nadd 2 3\ncount 3 1\nadd 0 3\nadd 3 1\nadd 1 0\ncount 1 3\nadd 1 2\nadd 3 2\ncount 1 1\ncount 2 2\nadd 0 2\ncount 2 1\ncount 3 3\nadd 1 3\nadd 2 2\nadd 3 3\nadd 1 2\nadd 1 2\ncount 0 1\nadd 2 2\nadd 3 3\nadd 1 2\nadd 3 0\nadd 1 1\ncount 3 3\ncount 2 2\nadd 3 2\nadd 2 0\nadd 2 0\nadd 3 2\nadd 0 1\nadd 1 3\nadd 2 1\ncount 3 1\ncount 1 1\ncount 3 0\ncount 3 2\nadd 2 1\ncount 3 3\nadd 1 1\ncount 1 2\ncount 3 0\nadd 3 0\ncount 3 1\nadd 1 3\nadd 0 3\nadd 1 3\ncount 3 1\ncount 1 1\nadd 0 2\ncount 0 2\nadd 2 2\ncount 0 0\n",
+        "output": "0\n0\n0\n0\n4\n0\n2\n4\n0\n15\n27\n15\n27\n3\n24\n15\n55\n45\n168\n87\n74\n36\n135\n96\n78\n90\n213\n155\n114\n"
+      },
+      {
+        "input": "83\ncount 3 3\nadd 1 0\nadd 0 2\nadd 3 0\nadd 3 3\nadd 3 2\nadd 3 1\nadd 3 1\ncount 1 1\nadd 2 3\nadd 1 1\nadd 0 2\nadd 1 1\nadd 2 0\ncount 2 0\ncount 2 1\nadd 1 0\ncount 2 3\ncount 0 3\nadd 2 0\nadd 0 3\ncount 1 0\nadd 2 2\nadd 3 0\ncount 2 3\ncount 1 0\nadd 3 1\nadd 2 2\ncount 2 1\ncount 2 0\nadd 1 1\ncount 2 1\nadd 2 3\nadd 2 2\ncount 2 2\nadd 3 3\nadd 3 2\nadd 3 3\nadd 1 1\nadd 2 1\ncount 0 1\nadd 0 0\nadd 2 3\nadd 3 1\nadd 3 0\ncount 0 0\ncount 1 1\ncount 3 1\ncount 1 2\nadd 3 0\nadd 1 1\nadd 2 1\nadd 1 3\ncount 1 3\nadd 0 0\ncount 1 3\nadd 0 3\nadd 0 2\nadd 3 0\nadd 0 0\nadd 3 1\nadd 2 1\ncount 3 0\nadd 2 3\ncount 1 2\nadd 0 3\nadd 1 1\nadd 3 2\nadd 0 0\nadd 2 3\nadd 3 1\nadd 1 2\nadd 1 3\nadd 1 3\nadd 3 0\ncount 1 0\nadd 1 0\ncount 2 2\ncount 0 2\nadd 3 2\nadd 3 3\ncount 3 3\ncount 0 0\n",
+        "output": "0\n0\n0\n4\n0\n0\n0\n1\n0\n26\n0\n30\n2\n2\n21\n4\n12\n24\n60\n60\n48\n83\n54\n156\n33\n240\n90\n"
       }
     ]
   },
