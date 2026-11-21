@@ -1,0 +1,26 @@
+How many layers does the OSI model have?,7,4,5,6
+Which layer does IP belong to?,Network,Transport,Data link,Session
+Which layer does TCP belong to?,Transport,Network,Application,Physical
+Which protocol finds a MAC address from an IP address?,ARP,DNS,DHCP,ICMP
+Which protocol hands out IP addresses?,DHCP,ARP,SMTP,BGP
+Which protocol does ping use?,ICMP,TCP,UDP,SNMP
+What is the default port of HTTPS?,443,80,22,8080
+What is the default port of SSH?,22,21,23,25
+What is the default port of DNS?,53,67,110,143
+How many bits are in an IPv4 address?,32,64,48,128
+How many bits are in an IPv6 address?,128,32,64,256
+How many bits are in a MAC address?,48,32,64,128
+How many usable hosts does a /24 subnet have?,254,256,255,128
+How many usable hosts does a /30 subnet have?,2,4,1,6
+Which packets open a TCP connection in order?,"SYN, SYN-ACK, ACK","ACK, SYN, FIN","SYN, ACK, FIN","SYN, SYN, ACK"
+Which of these does UDP provide?,Port numbers,Retransmission,Ordering,Flow control
+Which device forwards packets by IP address?,Router,Hub,Switch,Repeater
+Which device forwards frames by MAC address?,Switch,Hub,Router,Modem
+What does TCP slow start grow?,The congestion window,The receive buffer,The header size,The port range
+Which routing protocol connects autonomous systems?,BGP,OSPF,RIP,ARP
+Which algorithm does OSPF use?,Dijkstra,Bellman-Ford,Kruskal,Floyd-Warshall
+Which field stops a packet from looping forever?,TTL,Checksum,Flags,Window
+Which DNS record maps a name to an IPv6 address?,AAAA,A,MX,CNAME
+Which HTTP status code means not found?,404,301,403,500
+What does NAT change?,IP addresses in the packet,The MAC table size,The DNS name,The TCP payload
+Which access method does classic Ethernet use?,CSMA/CD,CSMA/CA,Token passing,TDMA

@@ -1,0 +1,24 @@
+Which normal form removes partial dependencies?,2NF,1NF,3NF,BCNF
+Which normal form removes transitive dependencies of non-key attributes?,3NF,1NF,2NF,4NF
+In BCNF every determinant must be a what?,Superkey,Foreign key,Prime attribute,Non-key attribute
+Which clause filters groups in SQL?,HAVING,WHERE,ORDER BY,DISTINCT
+Which clause filters rows before grouping?,WHERE,HAVING,GROUP BY,LIMIT
+What does the A in ACID stand for?,Atomicity,Availability,Accuracy,Aggregation
+Which ACID property says committed data survives a crash?,Durability,Atomicity,Consistency,Isolation
+Which isolation level allows dirty reads?,Read uncommitted,Read committed,Repeatable read,Serializable
+Which anomaly does read committed prevent?,Dirty read,Phantom read,Non-repeatable read,Write skew
+Which join keeps every row of the left table?,LEFT JOIN,INNER JOIN,RIGHT JOIN,CROSS JOIN
+How many rows does a cross join of 4 rows and 5 rows give?,20,9,5,4
+Which index structure is best for range queries?,B+ tree,Hash index,Bitmap of one value,Linked list
+What does a hash index support well?,Equality lookups,Range scans,Sorting,Prefix search
+Where are the records linked in a B+ tree?,In the leaves,In the root,In every inner node,In a separate log
+What does NULL = NULL evaluate to in SQL?,NULL,TRUE,FALSE,An error
+Which command removes all rows but keeps the table?,TRUNCATE,DROP,ALTER,REVOKE
+What is a foreign key?,An attribute that refers to a key of another table,A key made of several columns,A unique index,An encrypted column
+What does two-phase locking guarantee?,Conflict serializability,No deadlocks,No waiting,Fewer locks than rows
+What is written before the data page in write-ahead logging?,The log record,The index,The checkpoint file,The catalog
+Which set operation removes duplicates?,UNION,UNION ALL,CROSS JOIN,SELECT ALL
+A weak entity depends on what?,An owner entity,A view,A trigger,A stored procedure
+What does COUNT(column) ignore?,NULL values,Duplicates,Negative numbers,Empty strings
+Which of these is a DDL command?,CREATE,SELECT,INSERT,UPDATE
+In a precedence graph what means a schedule is not conflict serializable?,A cycle,A single node,A path of length two,An isolated node

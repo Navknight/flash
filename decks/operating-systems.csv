@@ -1,0 +1,24 @@
+Which scheduling algorithm can starve long jobs?,Shortest job first,Round robin,First come first served,FIFO with equal quanta
+What does a context switch save?,The state of the running process,The contents of the disk,The page replacement policy,The whole physical memory
+Which of these is not needed for a deadlock?,Preemption,Mutual exclusion,Hold and wait,Circular wait
+Which algorithm avoids deadlock by checking for safe states?,Banker's algorithm,Peterson's algorithm,Dekker's algorithm,Clock algorithm
+What do threads of the same process share?,Heap and global data,Stack,Registers,Program counter
+What does the TLB cache?,Virtual to physical page translations,Recently used files,Disk blocks,CPU instructions
+Which page replacement algorithm is optimal but needs future knowledge?,Belady's MIN,LRU,FIFO,Clock
+Which page replacement algorithm can show Belady's anomaly?,FIFO,LRU,Optimal,LFU with aging
+What is thrashing?,Spending most of the time on paging,A disk head crash,Two threads racing on a variable,A fork that fails
+Which kind of fragmentation does paging cause?,Internal,External,Both,Neither
+Which kind of fragmentation does pure segmentation cause?,External,Internal,Both,Neither
+What does fork() return in the child process?,0,The child's pid,The parent's pid,-1
+What is a zombie process?,A finished process whose parent has not called wait,A process with no parent,A process stuck in a loop,A process waiting for I/O
+What happens to a process whose parent exits first?,It is adopted by init or a subreaper,It is killed at once,It becomes a zombie,It is paused
+What is a semaphore initialised to 1 usually used for?,Mutual exclusion,Counting free buffers,Broadcasting a signal,Reading the clock
+What problem happens when a low priority process holds a lock a high priority process needs?,Priority inversion,Starvation of the CPU,Livelock,Thrashing
+What does an inode not store?,The file name,The file size,The owner,Pointers to data blocks
+Which disk scheduling algorithm always serves the nearest request?,SSTF,SCAN,C-LOOK,FCFS
+What does the MMU do?,Translates virtual addresses,Schedules processes,Manages disk queues,Handles network interrupts
+What triggers a page fault?,Accessing a page that is not in memory,Dividing by zero,A full disk,A missed timer interrupt
+Which mode does the kernel run in?,Privileged mode,User mode,Safe mode,Batch mode
+What is the main benefit of copy on write after fork?,Pages are copied only when written,Pages are never shared,The child starts with no memory,The parent is paused
+Which of these is a user to kernel transition?,System call,Function call,Branch instruction,Cache miss
+What does a spinlock do while waiting?,Keeps checking in a loop,Sleeps until woken,Yields to another process forever,Raises an exception
