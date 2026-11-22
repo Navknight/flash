@@ -1,0 +1,526 @@
+{
+  "cards": [
+    {
+      "prompt": "What is the plane curve proposed by Descartes to challenge Fermat's extremum-finding techniques called?",
+      "answer": "Folium of Descartes",
+      "choices": [
+        "Elliptic Paraboloid of Descartes",
+        "Cartesian Coordinates",
+        "Descarte's Helicoid"
+      ]
+    },
+    {
+      "prompt": "What Greek letter is used to signify summation?",
+      "answer": "Sigma",
+      "choices": [
+        "Delta",
+        "Alpha",
+        "Omega"
+      ]
+    },
+    {
+      "prompt": "Which mathematician refused the Fields Medal?",
+      "answer": "Grigori Perelman",
+      "choices": [
+        "Andrew Wiles",
+        "Terence Tao",
+        "Edward Witten"
+      ]
+    },
+    {
+      "prompt": "The decimal number 31 in hexadecimal would be what?",
+      "answer": "1F",
+      "choices": [
+        "3D",
+        "2E",
+        "1B"
+      ]
+    },
+    {
+      "prompt": "How many books are in Euclid's Elements of Geometry?",
+      "answer": "13",
+      "choices": [
+        "8",
+        "10",
+        "17"
+      ]
+    },
+    {
+      "prompt": "Which two men are credited with independently discovering differential calculus?",
+      "answer": "Newton and Leibnitz",
+      "choices": [
+        "Plato and Aristotle",
+        "Asiimov and Rutherford",
+        "Dvorak and Smith"
+      ]
+    },
+    {
+      "prompt": "Which of the following dice is not a platonic solid?",
+      "answer": "10-sided die",
+      "choices": [
+        "12-sided die",
+        "20-sided die",
+        "8-sided die"
+      ]
+    },
+    {
+      "prompt": "What is the symbol for Displacement?",
+      "answer": "Δr",
+      "choices": [
+        "dr",
+        "Dp",
+        "r"
+      ]
+    },
+    {
+      "prompt": "What is the derivative of sin(x)",
+      "answer": "cos(x)",
+      "choices": [
+        "csc(x)",
+        "-cos(x)",
+        "-sin(x)"
+      ]
+    },
+    {
+      "prompt": "What is the name of a nine sided polygon?",
+      "answer": "Nonagon",
+      "choices": [
+        "Hexagon",
+        "Octagon",
+        "Heptagon"
+      ]
+    },
+    {
+      "prompt": "What type of function is x²+2x+1?",
+      "answer": "Quadratic",
+      "choices": [
+        "Rational",
+        "Linear",
+        "Exponential"
+      ]
+    },
+    {
+      "prompt": "How many zeros are there in a googol?",
+      "answer": "100",
+      "choices": [
+        "10",
+        "1,000",
+        "1,000,000"
+      ]
+    },
+    {
+      "prompt": "Which of the following mathematicians made major contributions to game theory?",
+      "answer": "John Von Neumann",
+      "choices": [
+        "Carl Friedrich Gauss",
+        "Leonhard Euler",
+        "Stefan Banach"
+      ]
+    },
+    {
+      "prompt": "What is the mathematician Euler's first name?",
+      "answer": "Leonhard",
+      "choices": [
+        "Lionel",
+        "Andrin",
+        "Ajan"
+      ]
+    },
+    {
+      "prompt": "How many Millibars (mbar) to 1 Inch of Mercury (inHg)",
+      "answer": "33.9",
+      "choices": [
+        "30.0",
+        "27.4",
+        "10.6"
+      ]
+    },
+    {
+      "prompt": "What is the only Millennium Prize Problem that has been solved so far?",
+      "answer": "Poincaré conjecture",
+      "choices": [
+        "P vs. NP problem",
+        "Riemann Hypothesis",
+        "Fermat's conjecture"
+      ]
+    },
+    {
+      "prompt": "What is the area of a circle with a diameter of 20 inches if π= 3.1415?",
+      "answer": "314.15 Inches",
+      "choices": [
+        "380.1215 Inches",
+        "3141.5 Inches",
+        "1256.6 Inches"
+      ]
+    },
+    {
+      "prompt": "What is the first Mersenne prime exponent over 1000?",
+      "answer": "1279",
+      "choices": [
+        "2203",
+        "1009",
+        "1069"
+      ]
+    },
+    {
+      "prompt": "Integration is the reverse of what mathematical operation?",
+      "answer": "Derivation",
+      "choices": [
+        "Division",
+        "Standard Deviation",
+        "Multiplication"
+      ]
+    },
+    {
+      "prompt": "To the nearest whole number, how many radians are in a whole circle?",
+      "answer": "6",
+      "choices": [
+        "3",
+        "4",
+        "5"
+      ]
+    },
+    {
+      "prompt": "Which of the following is not one of the seven Millennium Prize Problems?",
+      "answer": "Naviér conjecture",
+      "choices": [
+        "Birch and Swinnerton-Dyer Conjecture",
+        "Riemann hypothesis",
+        "Poincaré conjecture"
+      ]
+    },
+    {
+      "prompt": "What is the smallest number that can be expressed as the sum of two positive cubes in two different ways?",
+      "answer": "1729",
+      "choices": [
+        "91",
+        "561",
+        "4104"
+      ]
+    },
+    {
+      "prompt": "What is the equation for the area of a sphere?",
+      "answer": "(4/3)πr^3",
+      "choices": [
+        "4πr^2",
+        "(1/3)πhr^2",
+        "πr^4"
+      ]
+    },
+    {
+      "prompt": "What shape does sin(x) or cos(x) make on a graph?",
+      "answer": "Waves",
+      "choices": [
+        "A Parabola",
+        "A Straight Line",
+        "Zig-Zags"
+      ]
+    },
+    {
+      "prompt": "How many degrees make a full circle?",
+      "answer": "360",
+      "choices": [
+        "180",
+        "90",
+        "720"
+      ]
+    },
+    {
+      "prompt": "Which of these probability distributions is NOT discrete?",
+      "answer": "Normal",
+      "choices": [
+        "Binomial",
+        "Poisson",
+        "Hyper-geometric"
+      ]
+    },
+    {
+      "prompt": "What is the correct order of operations for solving equations?",
+      "answer": "Parentheses, Exponents, Multiplication, Division, Addition, Subtraction",
+      "choices": [
+        "Addition, Multiplication, Division, Subtraction, Addition, Parentheses",
+        "Parentheses, Exponents, Addition, Substraction, Multiplication, Division",
+        "The order in which the operations are written."
+      ]
+    },
+    {
+      "prompt": "Which of these did mathematician Leonhard Euler NOT develop?",
+      "answer": "An improvement to the Fast Fourier Transform",
+      "choices": [
+        "A method of solving first-order differential equations",
+        "An identity linking the numbers e, pi and i",
+        "A formula linking vertices, edges and faces on a graph"
+      ]
+    },
+    {
+      "prompt": "What is the least number of sides a polygon can have?",
+      "answer": "3",
+      "choices": [
+        "1",
+        "2",
+        "7"
+      ]
+    },
+    {
+      "prompt": "At what temperature does temp in °C equal temp in °F?",
+      "answer": "-40",
+      "choices": [
+        "+40",
+        "0",
+        "+100"
+      ]
+    },
+    {
+      "prompt": "Who proved Fermat's Last Theorem?",
+      "answer": "Andrew Wiles",
+      "choices": [
+        "Leonhard Euler",
+        "Carl Friedrich Gauss",
+        "Srinivasa Ramanujan"
+      ]
+    },
+    {
+      "prompt": "Which of these numbers is closest to the total number of possible states for an army standard Enigma Machine?",
+      "answer": "1.58 x 10^20",
+      "choices": [
+        "1.58 x 10^22",
+        "1.58 x  10^18",
+        "1.58 x 10^24"
+      ]
+    },
+    {
+      "prompt": "Which of the following famous mathematicians died in a duel at the age of 20?",
+      "answer": "Galois",
+      "choices": [
+        "Abel",
+        "Euler",
+        "Gauss"
+      ]
+    },
+    {
+      "prompt": "What numbers are in the 5th row of Pascal's Triangle?",
+      "answer": "1 4 6 4 1",
+      "choices": [
+        "1 3 3 1",
+        "1 5 10 10 5 1",
+        "1 6 15 20 15 6 1"
+      ]
+    },
+    {
+      "prompt": "How many sides does a trapezium have?",
+      "answer": "4",
+      "choices": [
+        "3",
+        "5",
+        "6"
+      ]
+    },
+    {
+      "prompt": "What type of angle is greater than 90°?",
+      "answer": "Obtuse",
+      "choices": [
+        "Acute",
+        "Right",
+        "Straight"
+      ]
+    },
+    {
+      "prompt": "What is the Roman numeral for 500?",
+      "answer": "D",
+      "choices": [
+        "L",
+        "C",
+        "X"
+      ]
+    },
+    {
+      "prompt": "How many sides does a Möbius strip have?",
+      "answer": "1",
+      "choices": [
+        "2",
+        "3",
+        "4"
+      ]
+    },
+    {
+      "prompt": "What is the alphanumeric representation of the imaginary number?",
+      "answer": "i",
+      "choices": [
+        "e",
+        "n",
+        "x"
+      ]
+    },
+    {
+      "prompt": "How many square faces does a cube have?",
+      "answer": "6",
+      "choices": [
+        "4",
+        "8",
+        "10"
+      ]
+    },
+    {
+      "prompt": "What is the approximate value of mathematical constant e?",
+      "answer": "2.72",
+      "choices": [
+        "3.14",
+        "1.62",
+        "1.41"
+      ]
+    },
+    {
+      "prompt": "What is the derivative of Acceleration with respect to time?",
+      "answer": "Jerk",
+      "choices": [
+        "Shift",
+        "Bump",
+        "Slide"
+      ]
+    },
+    {
+      "prompt": "In the complex plane, multiplying a given function by i rotates it anti-clockwise by how many degrees?",
+      "answer": "90",
+      "choices": [
+        "180",
+        "270",
+        "0"
+      ]
+    },
+    {
+      "prompt": "How many sides does a heptagon have?",
+      "answer": "7",
+      "choices": [
+        "5",
+        "4",
+        "9"
+      ]
+    },
+    {
+      "prompt": "What are the first 6 digits of the number \"Pi\"?",
+      "answer": "3.14159",
+      "choices": [
+        "3.14169",
+        "3.12423",
+        "3.25812"
+      ]
+    },
+    {
+      "prompt": "What comes after a Million, a Billion, and a Trillion?",
+      "answer": "Quadrillion",
+      "choices": [
+        "Sextillion",
+        "Quintillion",
+        "Septillion"
+      ]
+    },
+    {
+      "prompt": "What's the square root of 49?",
+      "answer": "7",
+      "choices": [
+        "4",
+        "12",
+        "9"
+      ]
+    },
+    {
+      "prompt": "In Roman Numerals, what does XL equate to?",
+      "answer": "40",
+      "choices": [
+        "60",
+        "15",
+        "90"
+      ]
+    },
+    {
+      "prompt": "What is the fourth digit of π?",
+      "answer": "1",
+      "choices": [
+        "2",
+        "3",
+        "4"
+      ]
+    },
+    {
+      "prompt": "The notion of a \"set that contains all sets which do not contain themselves\" is a paradoxical idea attributed to which English philosopher?",
+      "answer": "Bertrand Russel",
+      "choices": [
+        "Francis Bacon",
+        "John Locke",
+        "Alfred North Whitehead"
+      ]
+    },
+    {
+      "prompt": "In a normal distribution, 95% of the data lies within how many standard deviations of the mean?",
+      "answer": "2",
+      "choices": [
+        "1",
+        "3",
+        "4"
+      ]
+    },
+    {
+      "prompt": "The French mathematician Évariste Galois is primarily known for his work in which?",
+      "answer": "Galois Theory",
+      "choices": [
+        "Galois' Continued Fractions",
+        "Galois' Method for PDE's",
+        "Abelian Integration"
+      ]
+    },
+    {
+      "prompt": "Which greek mathematician ran through the streets of Syracuse naked while shouting \"Eureka\" after discovering the principle of displacement?",
+      "answer": "Archimedes",
+      "choices": [
+        "Euclid",
+        "Homer",
+        "Eratosthenes"
+      ]
+    },
+    {
+      "prompt": "What is a polygon with eight sides called?",
+      "answer": "Octagon",
+      "choices": [
+        "Hexagon",
+        "Nanagon",
+        "Heptagon"
+      ]
+    },
+    {
+      "prompt": "A mathematical constant, known as \"The Golden Ratio\", is most commonly represented by which greek letter?",
+      "answer": "Φ (phi)",
+      "choices": [
+        "π (pi)",
+        "Ψ (psi)",
+        "Τ (tau)"
+      ]
+    },
+    {
+      "prompt": "How many zeptometres are inside one femtometre?",
+      "answer": "1,000,000",
+      "choices": [
+        "10",
+        "1,000,000,000",
+        "1000"
+      ]
+    },
+    {
+      "prompt": "In the hexadecimal system, what number comes after 9?",
+      "answer": "The Letter A",
+      "choices": [
+        "10",
+        "The Number 0",
+        "16"
+      ]
+    },
+    {
+      "prompt": "How many sides does a pentagon have?",
+      "answer": "5",
+      "choices": [
+        "9",
+        "6",
+        "4"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1345 @@
+{
+  "cards": [
+    {
+      "prompt": "What is \"Stenoma\"?",
+      "answer": "A genus of moths",
+      "choices": [
+        "A combat stimulant from WW2",
+        "A type of seasoning",
+        "A port city in the carribean"
+      ]
+    },
+    {
+      "prompt": "What does the term \"isolation\" refer to in microbiology?",
+      "answer": "The separation of a strain from a natural, mixed population of living microbes",
+      "choices": [
+        "A lack of nutrition in microenviroments",
+        "The nitrogen level in soil",
+        "Testing effects of certain microorganisms in an isolated enviroments, such as caves"
+      ]
+    },
+    {
+      "prompt": "Who developed the first successful polio vaccine in the 1950s?",
+      "answer": "Jonas Salk",
+      "choices": [
+        "John F. Enders",
+        "Thomas Weller",
+        "Frederick Robbins"
+      ]
+    },
+    {
+      "prompt": "Which one of these is scientific term for \"Brain Freeze\"?",
+      "answer": "Sphenopalatine Ganglioneuralgia",
+      "choices": [
+        "Hyacinthoides Italica",
+        "Amaranthus Retroflexus",
+        "Amblyomma Americanum"
+      ]
+    },
+    {
+      "prompt": "What is the standard SI unit for mass?",
+      "answer": "Kilogram",
+      "choices": [
+        "Tonne",
+        "Pound",
+        "Gram"
+      ]
+    },
+    {
+      "prompt": "What did Gregory Mendel use to test genetic crossovers?",
+      "answer": "Peas",
+      "choices": [
+        "Cats",
+        "Flowers",
+        "Parrots"
+      ]
+    },
+    {
+      "prompt": "Where did the dog breed \"Chihuahua\" originate?",
+      "answer": "Mexico",
+      "choices": [
+        "France",
+        "Spain",
+        "Russia"
+      ]
+    },
+    {
+      "prompt": "Which planet in the Solar System is the closest to the Sun?",
+      "answer": "Mercury",
+      "choices": [
+        "Earth",
+        "Mars",
+        "Venus"
+      ]
+    },
+    {
+      "prompt": "How many officially recognized dwarf planets in the solar system are named after Polynesian deities?",
+      "answer": "2",
+      "choices": [
+        "0",
+        "1",
+        "5"
+      ]
+    },
+    {
+      "prompt": "What does CPR, the emergency procedure to assist someone who has suffered cardiac arrest, stand for?",
+      "answer": "Cardiopulmonary resuscitation",
+      "choices": [
+        "Chronic pain relief",
+        "Cancer pain release",
+        "Contraceptive prevalence rate"
+      ]
+    },
+    {
+      "prompt": "What is the official name of the star located closest to the North Celestial Pole?",
+      "answer": "Polaris",
+      "choices": [
+        "Eridanus",
+        "Gamma Cephei",
+        "Iota Cephei"
+      ]
+    },
+    {
+      "prompt": "What mineral has the lowest number on the Mohs scale?",
+      "answer": "Talc",
+      "choices": [
+        "Quartz",
+        "Diamond",
+        "Gypsum"
+      ]
+    },
+    {
+      "prompt": "What stage of development do the majority of eukaryotic cells remain in for most of their life?",
+      "answer": "Interphase",
+      "choices": [
+        "Prophase",
+        "Stasis",
+        "Telophase"
+      ]
+    },
+    {
+      "prompt": "The medical term for the belly button is which of the following?",
+      "answer": "Umbilicus",
+      "choices": [
+        "Nevus",
+        "Nares",
+        "Paxillus"
+      ]
+    },
+    {
+      "prompt": "Approximately how long is a year on Uranus?",
+      "answer": "84 Earth years",
+      "choices": [
+        "47 Earth years",
+        "62 Earth years",
+        "109 Earth years"
+      ]
+    },
+    {
+      "prompt": "Which of these bones is hardest to break?",
+      "answer": "Femur",
+      "choices": [
+        "Cranium",
+        "Humerus",
+        "Tibia"
+      ]
+    },
+    {
+      "prompt": "In aeronautics, flaps and slats are used to control what on an aircraft?",
+      "answer": "Lift",
+      "choices": [
+        "Thrust",
+        "Drag",
+        "Weight"
+      ]
+    },
+    {
+      "prompt": "Which country first successfully farm-hatched and raised bluefin tuna in 1979?",
+      "answer": "Japan",
+      "choices": [
+        "France",
+        "USA",
+        "Philippines"
+      ]
+    },
+    {
+      "prompt": "Which of the following elements is typically used in the doping of the semiconductor silicon?",
+      "answer": "Boron",
+      "choices": [
+        "Oxygen",
+        "Carbon",
+        "Iron"
+      ]
+    },
+    {
+      "prompt": "What is the largest animal currently on Earth?",
+      "answer": "Blue Whale",
+      "choices": [
+        "Orca",
+        "Colossal Squid",
+        "Giraffe"
+      ]
+    },
+    {
+      "prompt": "How many protons are in an oxygen atom?",
+      "answer": "Eight",
+      "choices": [
+        "Four",
+        "Two",
+        "Six"
+      ]
+    },
+    {
+      "prompt": "Which of these is a stop codon in DNA?",
+      "answer": "TAA",
+      "choices": [
+        "ACT",
+        "ACA",
+        "GTA"
+      ]
+    },
+    {
+      "prompt": "At what depth should you make a decompression stop, or safety stop, on a typical scuba dive?",
+      "answer": "15 Feet / 5 Meters",
+      "choices": [
+        "25 Feet / 7.5 Meters",
+        "50 Feet / 15 Meters",
+        "75 Feet / 23 Meters"
+      ]
+    },
+    {
+      "prompt": "Which of these chemical compounds is NOT found in gastric acid?",
+      "answer": "Sulfuric acid",
+      "choices": [
+        "Hydrochloric acid",
+        "Potassium chloride",
+        "Sodium chloride"
+      ]
+    },
+    {
+      "prompt": "What is the mathematical formula of Ohm's law?",
+      "answer": "V = I*R",
+      "choices": [
+        "I = V*R",
+        "R = V*I",
+        "V = I / R"
+      ]
+    },
+    {
+      "prompt": "What part of the body produces insulin?",
+      "answer": "Pancreas",
+      "choices": [
+        "Kidney",
+        "Liver",
+        "Stomach"
+      ]
+    },
+    {
+      "prompt": "What is the Linnean name of the domestic apple tree?",
+      "answer": "Malus pumila",
+      "choices": [
+        "Malus americana",
+        "Pomus domestica",
+        "Appelus delectica"
+      ]
+    },
+    {
+      "prompt": "What is the name for the auditory illusion of a note that seems to be rising infinitely?",
+      "answer": "Shepard Tone",
+      "choices": [
+        "Glissandro Illusion",
+        "Fransen Effect",
+        "McGurck Effect"
+      ]
+    },
+    {
+      "prompt": "All the following metal elements are liquids at or near room temperature EXCEPT:",
+      "answer": "Beryllium",
+      "choices": [
+        "Gallium",
+        "Caesium",
+        "Mercury"
+      ]
+    },
+    {
+      "prompt": "About what percentage of the Earth's surface is water?",
+      "answer": "70%",
+      "choices": [
+        "30%",
+        "50%",
+        "90%"
+      ]
+    },
+    {
+      "prompt": "The medical condition osteoporosis affects which part of the body?",
+      "answer": "Bones",
+      "choices": [
+        "Skin",
+        "Brain",
+        "Heart"
+      ]
+    },
+    {
+      "prompt": "What is the name of the cognitive bias wherein a person with low ability in a particular skill mistake themselves as being superior?",
+      "answer": "Dunning-Kruger effect",
+      "choices": [
+        "Meyers-Briggs effect",
+        "Müller-Lyer effect",
+        "Freud-Hall effect"
+      ]
+    },
+    {
+      "prompt": "What does the letter 'S' stand for in 'NASA'?",
+      "answer": "Space",
+      "choices": [
+        "Science",
+        "Society",
+        "Star"
+      ]
+    },
+    {
+      "prompt": "The medial meniscus forms which part of what joint in the human body?",
+      "answer": "Knee",
+      "choices": [
+        "Elbow",
+        "Ankle",
+        "Shoulder"
+      ]
+    },
+    {
+      "prompt": "Which of the following are cells of the adaptive immune system?",
+      "answer": "Cytotoxic T cells",
+      "choices": [
+        "Dendritic cells",
+        "Natural killer cells",
+        "White blood cells"
+      ]
+    },
+    {
+      "prompt": "What is the standard SI unit for time?",
+      "answer": "Second",
+      "choices": [
+        "Minute",
+        "Hour",
+        "Day"
+      ]
+    },
+    {
+      "prompt": "What is the half-life of Uranium-235?",
+      "answer": "703,800,000 years",
+      "choices": [
+        "4,300,400,000 years",
+        "1,260,900,000 years",
+        "Uranium-235 is a stable isotope"
+      ]
+    },
+    {
+      "prompt": "What do you study if you are studying entomology?",
+      "answer": "Insects",
+      "choices": [
+        "Humans",
+        "the Brain",
+        "Fish"
+      ]
+    },
+    {
+      "prompt": "How many moons does Pluto have?",
+      "answer": "Five",
+      "choices": [
+        "Two",
+        "Three",
+        "One"
+      ]
+    },
+    {
+      "prompt": "How many hearts does an octopus have?",
+      "answer": "Three",
+      "choices": [
+        "One",
+        "Two",
+        "Four"
+      ]
+    },
+    {
+      "prompt": "An organic compound is considered an alcohol if it has what functional group?",
+      "answer": "Hydroxyl",
+      "choices": [
+        "Carbonyl",
+        "Alkyl",
+        "Aldehyde"
+      ]
+    },
+    {
+      "prompt": "What is the standard SI unit for temperature?",
+      "answer": "Kelvin",
+      "choices": [
+        "Fahrenheit",
+        "Celsius",
+        "Rankine"
+      ]
+    },
+    {
+      "prompt": "What is isobutylphenylpropanoic acid more commonly known as?",
+      "answer": "Ibuprofen",
+      "choices": [
+        "Morphine",
+        "Ketamine",
+        "Aspirin"
+      ]
+    },
+    {
+      "prompt": "Which of the following bones is not in the leg?",
+      "answer": "Radius",
+      "choices": [
+        "Patella",
+        "Tibia",
+        "Fibula"
+      ]
+    },
+    {
+      "prompt": "Which of the following plastic is commonly used for window frames, gutters and drain pipes?",
+      "answer": "Polyvinylchloride (PVC)",
+      "choices": [
+        "Polyethylene (PE)",
+        "Polypropylene (PP)",
+        "Polystyrene (PS)"
+      ]
+    },
+    {
+      "prompt": "Which of these is used to show that Earth spins on an axis?",
+      "answer": "Foucault Pendulum",
+      "choices": [
+        "Polaris",
+        "Sundial",
+        "Tectonic Plates"
+      ]
+    },
+    {
+      "prompt": "All of the following human genetic haplogroup names are shared between Y-chromosome and mitochondrial DNA haplogroups EXCEPT:",
+      "answer": "Haplogroup U",
+      "choices": [
+        "Haplogroup L",
+        "Haplogroup T",
+        "Haplogroup J"
+      ]
+    },
+    {
+      "prompt": "What name is given to all baby marsupials?",
+      "answer": "Joey",
+      "choices": [
+        "Calf",
+        "Pup",
+        "Cub"
+      ]
+    },
+    {
+      "prompt": "How many degrees Fahrenheit is 100 degrees Celsius?",
+      "answer": "212",
+      "choices": [
+        "326",
+        "100",
+        "451"
+      ]
+    },
+    {
+      "prompt": "The biggest distinction between a eukaryotic cell and a prokaryotic cell is:",
+      "answer": "The presence or absence of a nucleus",
+      "choices": [
+        "The overall size",
+        "The presence or absence of certain organelles",
+        "The mode of reproduction"
+      ]
+    },
+    {
+      "prompt": "A positron is an antiparticle of a what?",
+      "answer": "Electron",
+      "choices": [
+        "Neutron",
+        "Proton",
+        "Photon"
+      ]
+    },
+    {
+      "prompt": "Which of these elements on the Periodic Table is a Noble Gas?",
+      "answer": "Neon",
+      "choices": [
+        "Potassium",
+        "Iodine",
+        "Colbalt"
+      ]
+    },
+    {
+      "prompt": "Which part of the body does glaucoma affect?",
+      "answer": "Eyes",
+      "choices": [
+        "Throat",
+        "Stomach",
+        "Blood"
+      ]
+    },
+    {
+      "prompt": "Which Landsat Satellite currently has had the longest operational life?",
+      "answer": "Landsat 5",
+      "choices": [
+        "Landsat 8",
+        "Landsat 7",
+        "Landsat 6"
+      ]
+    },
+    {
+      "prompt": "What is the speed of light in a vacuum?",
+      "answer": "299,792,458 m/s",
+      "choices": [
+        "50,461 m/s",
+        "308,215,043 m/s",
+        "751,665,014,151 m/s"
+      ]
+    },
+    {
+      "prompt": "What is the medical term for low blood sugar?",
+      "answer": "Hypoglycemia",
+      "choices": [
+        "Hypothyroidism",
+        "Hypothermia",
+        "Hypoxia"
+      ]
+    },
+    {
+      "prompt": "How many legs is it biologically impossible for a centipede to have?",
+      "answer": "100",
+      "choices": [
+        "26",
+        "50",
+        "74"
+      ]
+    },
+    {
+      "prompt": "What was the name of the first artificial Earth satellite, launched by the Soviet Union in 1957?",
+      "answer": "Sputnik 1",
+      "choices": [
+        "Soyuz 7K-OK",
+        "Zenit-2",
+        "Voskhod 3KV"
+      ]
+    },
+    {
+      "prompt": "In human biology, a circadium rhythm relates to a period of roughly how many hours?",
+      "answer": "24",
+      "choices": [
+        "8",
+        "16",
+        "32"
+      ]
+    },
+    {
+      "prompt": "Which of the following is the male pollen-producing reproductive part of a flower?",
+      "answer": "Stamen",
+      "choices": [
+        "Sepal",
+        "Pistil",
+        "Petal"
+      ]
+    },
+    {
+      "prompt": "What produces the green colour of most plant leaves?",
+      "answer": "Chlorophyll",
+      "choices": [
+        "Light refraction",
+        "Natural pigments",
+        "UV radiation"
+      ]
+    },
+    {
+      "prompt": "An organism described as \"heliotropic\" has a tendancy to move towards which of these things?",
+      "answer": "Light",
+      "choices": [
+        "Water",
+        "Trees",
+        "Pollen"
+      ]
+    },
+    {
+      "prompt": "Which color cannot be produced in Roses, even through genetic alteration?",
+      "answer": "Blue",
+      "choices": [
+        "Black",
+        "Orange",
+        "Brown"
+      ]
+    },
+    {
+      "prompt": "In the Scoville scale, what is the hottest chemical?",
+      "answer": "Resiniferatoxin",
+      "choices": [
+        "Capsaicin",
+        "Dihydrocapsaicin",
+        "Tinyatoxin"
+      ]
+    },
+    {
+      "prompt": "What is the hottest planet in the solar system",
+      "answer": "Venus",
+      "choices": [
+        "Jupiter",
+        "Mercury",
+        "Mars"
+      ]
+    },
+    {
+      "prompt": "What polymer is used to make CDs, safety goggles and riot shields?",
+      "answer": "Polycarbonate",
+      "choices": [
+        "Rubber",
+        "Nylon",
+        "Bakelite"
+      ]
+    },
+    {
+      "prompt": "What is the molecular formula of Glucose?",
+      "answer": "C6H12O6",
+      "choices": [
+        "C2H4O2",
+        "K+",
+        "CH4"
+      ]
+    },
+    {
+      "prompt": "Which of these Elements is a metalloid?",
+      "answer": "Antimony",
+      "choices": [
+        "Tin",
+        "Bromine",
+        "Rubidium"
+      ]
+    },
+    {
+      "prompt": "Where is the Gluteus Maximus muscle located?",
+      "answer": "Butt",
+      "choices": [
+        "Arm",
+        "Head",
+        "Torso"
+      ]
+    },
+    {
+      "prompt": "Which of these is a semiconductor amplifying device?",
+      "answer": "transistor",
+      "choices": [
+        "tube",
+        "diode",
+        "P-N junction"
+      ]
+    },
+    {
+      "prompt": "What animal takes part in Schrödinger's most famous thought experiment?",
+      "answer": "Cat",
+      "choices": [
+        "Dog",
+        "Bat",
+        "Butterfly"
+      ]
+    },
+    {
+      "prompt": "What is the unit of electrical capacitance?",
+      "answer": "Farad",
+      "choices": [
+        "Gauss",
+        "Henry",
+        "Watt"
+      ]
+    },
+    {
+      "prompt": "What lies at the center of our galaxy?",
+      "answer": "A black hole",
+      "choices": [
+        "A wormhole",
+        "A supernova",
+        "A quasar"
+      ]
+    },
+    {
+      "prompt": "71% of the Earth's surface is made up of",
+      "answer": "Water",
+      "choices": [
+        "Deserts",
+        "Continents",
+        "Forests"
+      ]
+    },
+    {
+      "prompt": "Stars consist mainly of hydrogen and which other gas?",
+      "answer": "Helium",
+      "choices": [
+        "Oxygen",
+        "Argon",
+        "Nitrogen"
+      ]
+    },
+    {
+      "prompt": "This element, when overcome with extreme heat and pressure, creates diamonds.",
+      "answer": "Carbon",
+      "choices": [
+        "Nitrogen",
+        "Oxygen",
+        "Hydrogen"
+      ]
+    },
+    {
+      "prompt": "What cell organelle is known as \"the powerhouse of the cell?\"",
+      "answer": "Mitochondria",
+      "choices": [
+        "Nucleus",
+        "Golgi apparatus",
+        "Endoplasmic reticulum"
+      ]
+    },
+    {
+      "prompt": "What nucleotide pairs with guanine?",
+      "answer": "Cytosine",
+      "choices": [
+        "Thymine",
+        "Adenine",
+        "Uracil"
+      ]
+    },
+    {
+      "prompt": "What element on the periodic table has 92 electrons?",
+      "answer": "Uranium",
+      "choices": [
+        "Sulfur",
+        "Hydrogen",
+        "Iron"
+      ]
+    },
+    {
+      "prompt": "How many planets are in our Solar System?",
+      "answer": "Eight",
+      "choices": [
+        "Nine",
+        "Seven",
+        "Ten"
+      ]
+    },
+    {
+      "prompt": "What is the largest living organism currently known to man?",
+      "answer": "Honey Fungus",
+      "choices": [
+        "Blue Whale",
+        "Redwood Tree",
+        "The Coral Reef"
+      ]
+    },
+    {
+      "prompt": "Which scientific unit is named after an Italian nobleman?",
+      "answer": "Volt",
+      "choices": [
+        "Pascal",
+        "Ohm",
+        "Hertz"
+      ]
+    },
+    {
+      "prompt": "Which element has the atomic number of 7?",
+      "answer": "Nitrogen",
+      "choices": [
+        "Oxygen",
+        "Hydrogen",
+        "Neon"
+      ]
+    },
+    {
+      "prompt": "What is Hypernatremia?",
+      "answer": "Increase in blood sodium",
+      "choices": [
+        "Decrease in blood potassium",
+        "Increase in blood glucose",
+        "Decrease in blood iron"
+      ]
+    },
+    {
+      "prompt": "Coulrophobia is the irrational fear of what?",
+      "answer": "Clowns",
+      "choices": [
+        "Cemeteries",
+        "Needles",
+        "Tunnels"
+      ]
+    },
+    {
+      "prompt": "What is the powerhouse of the cell?",
+      "answer": "Mitochondria",
+      "choices": [
+        "Ribosome",
+        "Redbull",
+        "Nucleus"
+      ]
+    },
+    {
+      "prompt": "The core of the Sun can reach which temperature?",
+      "answer": "27° Million F (15° Million C)",
+      "choices": [
+        "938,000° F (521093.3° C)",
+        "8° Billion F (°4.4 Billion C)",
+        "Absolute Zero (Both F and C)"
+      ]
+    },
+    {
+      "prompt": "Which is the most abundant element in the universe?",
+      "answer": "Hydrogen",
+      "choices": [
+        "Helium",
+        "Lithium",
+        "Oxygen"
+      ]
+    },
+    {
+      "prompt": "What is the chemical symbol for lead?",
+      "answer": "Pb",
+      "choices": [
+        "Ld",
+        "Le",
+        "Pm"
+      ]
+    },
+    {
+      "prompt": "At what temperature does water boil?",
+      "answer": "212°F",
+      "choices": [
+        "200°F",
+        "181°F",
+        "178°F"
+      ]
+    },
+    {
+      "prompt": "Which constellation contains the center of the Milky Way?",
+      "answer": "Sagittarius",
+      "choices": [
+        "Scorpius",
+        "Ophiuchus",
+        "Capricornus"
+      ]
+    },
+    {
+      "prompt": "Which of the following is NOT a real element?",
+      "answer": "Vitrainium",
+      "choices": [
+        "Praseodymium",
+        "Hassium",
+        "Lutetium"
+      ]
+    },
+    {
+      "prompt": "What is considered the rarest form of color blindness?",
+      "answer": "Blue",
+      "choices": [
+        "Red",
+        "Green",
+        "Purple"
+      ]
+    },
+    {
+      "prompt": "Au on the Periodic Table refers to which element?",
+      "answer": "Gold",
+      "choices": [
+        "Silver",
+        "Oxygen",
+        "Nickel"
+      ]
+    },
+    {
+      "prompt": "What is the standard atomic weight of a Plutonium nucleus?",
+      "answer": "244",
+      "choices": [
+        "94",
+        "481",
+        "128"
+      ]
+    },
+    {
+      "prompt": "Which of the following liquids is least viscous? Assume temperature is 25°C.",
+      "answer": "Acetone",
+      "choices": [
+        "Water",
+        "Mercury",
+        "Benzene"
+      ]
+    },
+    {
+      "prompt": "Which type of rock is created by intense heat AND pressure?",
+      "answer": "Metamorphic",
+      "choices": [
+        "Sedimentary",
+        "Igneous",
+        "Diamond"
+      ]
+    },
+    {
+      "prompt": "How many moons does the Earth have?",
+      "answer": "1",
+      "choices": [
+        "0",
+        "2",
+        "3"
+      ]
+    },
+    {
+      "prompt": "What is radiation measured in?",
+      "answer": "Gray",
+      "choices": [
+        "Watt",
+        "Decibel",
+        "Kelvin"
+      ]
+    },
+    {
+      "prompt": "Who is the chemical element Curium named after?",
+      "answer": "Marie & Pierre Curie",
+      "choices": [
+        "The Curiosity Rover",
+        "Curious George",
+        "Stephen Curry"
+      ]
+    },
+    {
+      "prompt": "In physics, conservation of energy and conservation of momentum are both consequences of which of the following?",
+      "answer": "Noether's Theorem",
+      "choices": [
+        "Bell's Theorem",
+        "Wick's Theorem",
+        "Carnot's Theorem"
+      ]
+    },
+    {
+      "prompt": "Which of these is a type of stretch/deep tendon reflex?",
+      "answer": "Ankle jerk reflex",
+      "choices": [
+        "Gag reflex",
+        "Pupillary light reflex",
+        "Scratch reflex"
+      ]
+    },
+    {
+      "prompt": "What is the atomic number of the element Strontium?",
+      "answer": "38",
+      "choices": [
+        "73",
+        "47",
+        "11"
+      ]
+    },
+    {
+      "prompt": "What does the yellow diamond on the NFPA 704 fire diamond represent?",
+      "answer": "Reactivity",
+      "choices": [
+        "Health",
+        "Flammability",
+        "Radioactivity"
+      ]
+    },
+    {
+      "prompt": "How many laws of thermodynamics are there?",
+      "answer": "Four",
+      "choices": [
+        "Three",
+        "Two",
+        "Five"
+      ]
+    },
+    {
+      "prompt": "Human cells typically have how many copies of each gene?",
+      "answer": "2",
+      "choices": [
+        "1",
+        "4",
+        "3"
+      ]
+    },
+    {
+      "prompt": "Folic acid is the synthetic form of which vitamin?",
+      "answer": "Vitamin B",
+      "choices": [
+        "Vitamin A",
+        "Vitamin C",
+        "Vitamin D"
+      ]
+    },
+    {
+      "prompt": "What is the scientific term for 'taste'?",
+      "answer": "Gustatory Perception",
+      "choices": [
+        "Olfaction",
+        "Somatosensation",
+        "Auditory Perception"
+      ]
+    },
+    {
+      "prompt": "The human heart has how many chambers?",
+      "answer": "4",
+      "choices": [
+        "2",
+        "6",
+        "3"
+      ]
+    },
+    {
+      "prompt": "What is the \"powerhouse\" of the Eukaryotic animal cell?",
+      "answer": "Mitochondria",
+      "choices": [
+        "Nucleus",
+        "Chloroplast",
+        "Endoplasmic Reticulum"
+      ]
+    },
+    {
+      "prompt": "Down Syndrome is usually caused by an extra copy of which chromosome?",
+      "answer": "21",
+      "choices": [
+        "23",
+        "15",
+        "24"
+      ]
+    },
+    {
+      "prompt": "When was the first mammal successfully cloned?",
+      "answer": "1996",
+      "choices": [
+        "2009",
+        "1999",
+        "1985"
+      ]
+    },
+    {
+      "prompt": "What is the primary addictive substance found in tobacco?",
+      "answer": "Nicotine",
+      "choices": [
+        "Cathinone",
+        "Ephedrine",
+        "Glaucine"
+      ]
+    },
+    {
+      "prompt": "In quantum physics, which of these theorised sub-atomic particles has yet to be observed?",
+      "answer": "Graviton",
+      "choices": [
+        "Z boson",
+        "Tau neutrino",
+        "Gluon"
+      ]
+    },
+    {
+      "prompt": "On which mission did the Space Shuttle Columbia break up upon re-entry?",
+      "answer": "STS-107",
+      "choices": [
+        "STS-51-L",
+        "STS-61-C",
+        "STS-109"
+      ]
+    },
+    {
+      "prompt": "The humerus, paired radius, and ulna come together to form what joint?",
+      "answer": "Elbow",
+      "choices": [
+        "Knee",
+        "Sholder",
+        "Ankle"
+      ]
+    },
+    {
+      "prompt": "The element involved in making human blood red is which of the following?",
+      "answer": "Iron",
+      "choices": [
+        "Copper",
+        "Iridium",
+        "Cobalt"
+      ]
+    },
+    {
+      "prompt": "Which Swiss psychologist is synonymous with the concepts of introvert and extrovert personalities?",
+      "answer": "Carl Jung",
+      "choices": [
+        "Jean Piaget",
+        "Alice Miller",
+        "Hermann Rorschach"
+      ]
+    },
+    {
+      "prompt": "Which of the following men does not have a chemical element named after him?",
+      "answer": "Sir Isaac Newton",
+      "choices": [
+        "Albert Einstein",
+        "Niels Bohr",
+        "Enrico Fermi"
+      ]
+    },
+    {
+      "prompt": "Which major extinction event was caused by an asteroid collision and eliminated the majority of non-avian dinosaurs?",
+      "answer": "Cretaceous-Paleogene",
+      "choices": [
+        "Triassic–Jurassic",
+        "Permian–Triassic",
+        "Ordovician–Silurian"
+      ]
+    },
+    {
+      "prompt": "Which element has the highest melting point?",
+      "answer": "Carbon",
+      "choices": [
+        "Tungsten",
+        "Platinum",
+        "Osmium"
+      ]
+    },
+    {
+      "prompt": "Which desert is the only desert in the world where the \"Saguaro\" cactus grows indigenously?",
+      "answer": "The Sonoran Desert",
+      "choices": [
+        "The Gobi Desert",
+        "The Yuma Desert",
+        "The Arabian Desert"
+      ]
+    },
+    {
+      "prompt": "What causes Lyme disease?",
+      "answer": "A bacteria",
+      "choices": [
+        "A virus",
+        "A parasitic worm",
+        "An amoeba"
+      ]
+    },
+    {
+      "prompt": "What is the elemental symbol for mercury?",
+      "answer": "Hg",
+      "choices": [
+        "Me",
+        "Mc",
+        "Hy"
+      ]
+    },
+    {
+      "prompt": "What causes the sound of a heartbeat?",
+      "answer": "Closure of the heart valves",
+      "choices": [
+        "Contraction of the heart chambers",
+        "Blood exiting the heart",
+        "Relaxation of the heart chambers"
+      ]
+    },
+    {
+      "prompt": "Which moon is the only satellite in our solar system to possess a dense atmosphere?",
+      "answer": "Titan",
+      "choices": [
+        "Europa",
+        "Miranda",
+        "Callisto"
+      ]
+    },
+    {
+      "prompt": "Which planet did the \"Viking 1\" spacecraft send surface images of, starting in 1976?",
+      "answer": "Mars",
+      "choices": [
+        "Saturn",
+        "Jupiter",
+        "Venus"
+      ]
+    },
+    {
+      "prompt": "What was the first living creature in space?",
+      "answer": "Fruit Flies",
+      "choices": [
+        "Monkey",
+        "Dog",
+        "Mouse"
+      ]
+    },
+    {
+      "prompt": "Which of the following is NOT a passive electrical component?",
+      "answer": "Transistor",
+      "choices": [
+        "Resistor",
+        "Capacitor",
+        "Inductor"
+      ]
+    },
+    {
+      "prompt": "What physics principle relates the net electric flux out of a closed surface to the charge enclosed by that surface?",
+      "answer": "Gauss's Law",
+      "choices": [
+        "Faraday's Law",
+        "Ampere's Law",
+        "Biot-Savart Law"
+      ]
+    },
+    {
+      "prompt": "Which portion of the Marijuana plant produces the psychoactive substance known as THC?",
+      "answer": "Female Flower",
+      "choices": [
+        "Leaves",
+        "Male Flower",
+        "Root Ball"
+      ]
+    },
+    {
+      "prompt": "Which NASA Space Shuttle broke apart during atmospheric re-entry on February 1, 2003?",
+      "answer": "Columbia",
+      "choices": [
+        "Challenger",
+        "Discovery",
+        "Endeavour"
+      ]
+    },
+    {
+      "prompt": "What does LASER stand for?",
+      "answer": "Light amplification by stimulated emission of radiation",
+      "choices": [
+        "Lite analysing by stereo ecorazer",
+        "Light amplifier by standby energy of radio",
+        "Life antimatter by standing entry of range"
+      ]
+    },
+    {
+      "prompt": "Rhinoplasty is a surgical procedure on what part of the human body?",
+      "answer": "Nose",
+      "choices": [
+        "Ears",
+        "Chin",
+        "Neck"
+      ]
+    },
+    {
+      "prompt": "Who discovered the Law of Gravity?",
+      "answer": "Sir Isaac Newton",
+      "choices": [
+        "Galileo Galilei",
+        "Charles Darwin",
+        "Albert Einstein"
+      ]
+    },
+    {
+      "prompt": "Gannymede is the largest moon of which planet?",
+      "answer": "Jupiter",
+      "choices": [
+        "Uranus",
+        "Neptune",
+        "Mars"
+      ]
+    },
+    {
+      "prompt": "Myopia is the scientific term for which condition?",
+      "answer": "Shortsightedness",
+      "choices": [
+        "Farsightedness",
+        "Double Vision",
+        "Clouded Vision"
+      ]
+    },
+    {
+      "prompt": "On the Beaufort Scale of wind force, what wind name is given to number 8?",
+      "answer": "Gale",
+      "choices": [
+        "Storm",
+        "Hurricane",
+        "Breeze"
+      ]
+    },
+    {
+      "prompt": "What organelle aids in synthesis of DNA in cells?",
+      "answer": "Ribosomes",
+      "choices": [
+        "Nuclei",
+        "Lysosomes",
+        "Mitochondria"
+      ]
+    },
+    {
+      "prompt": "What genetic disease is caused by having an extra Y chromosome (XYY)?",
+      "answer": "Jacob's Syndrome",
+      "choices": [
+        "Klinefelter's Syndrome",
+        "Turner's Syndrome",
+        "Down Syndrome"
+      ]
+    },
+    {
+      "prompt": "What is the scientific name of the knee cap?",
+      "answer": "Patella",
+      "choices": [
+        "Femur",
+        "Foramen Magnum",
+        "Scapula"
+      ]
+    },
+    {
+      "prompt": "What are the smallest blood vessels in the human body?",
+      "answer": "Capillaries",
+      "choices": [
+        "Arterioles",
+        "Veinules",
+        "Lymphatics"
+      ]
+    },
+    {
+      "prompt": "Which of the following is NOT a word used to describe an earthquake?",
+      "answer": "Drop-slide",
+      "choices": [
+        "Foreshock",
+        "Strike-slip",
+        "Temblor"
+      ]
+    },
+    {
+      "prompt": "Approximately what percentage of Earth's atmosphere is Oxygen?",
+      "answer": "21%",
+      "choices": [
+        "54%",
+        "78%",
+        "7%"
+      ]
+    },
+    {
+      "prompt": "Which of the following is not one of the groups on the periodic table?",
+      "answer": "Fluorines",
+      "choices": [
+        "Alkali Metals",
+        "Halogens",
+        "Noble Gases"
+      ]
+    },
+    {
+      "prompt": "What is the largest planet in the Solar System?",
+      "answer": "Jupiter",
+      "choices": [
+        "Saturn",
+        "Earth",
+        "Mars"
+      ]
+    },
+    {
+      "prompt": "To the nearest minute, how long does it take for light to travel from the Sun to the Earth?",
+      "answer": "8 Minutes",
+      "choices": [
+        "6 Minutes",
+        "2 Minutes",
+        "12 Minutes"
+      ]
+    },
+    {
+      "prompt": "Where in the human body is the Pineal Gland located?",
+      "answer": "Brain",
+      "choices": [
+        "Groin",
+        "Chest",
+        "Throat"
+      ]
+    },
+    {
+      "prompt": "Alzheimer's disease primarily affects which part of the human body?",
+      "answer": "Brain",
+      "choices": [
+        "Lungs",
+        "Skin",
+        "Heart"
+      ]
+    }
+  ]
+}
