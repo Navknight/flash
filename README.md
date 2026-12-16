@@ -11,7 +11,7 @@ There are 4 main features -
 3. Boss raids, where a whole group fights one boss together
 4. Leaderboard (_friendly_)
 
-The Flash website is built using React with the backend running in fastify (to keep both components in a single language to reduce overhead). The backend is hosted on AWS using the free credits given to a new account.
+The Flash website is built using React with the backend running in fastify (to keep both components in a single language to reduce overhead). The backend is hosted on a single VM running Docker Compose.
 
 Duel problems come from DeepMind CodeContests (Codeforces problems), licensed CC BY 4.0.
 
@@ -25,7 +25,7 @@ cd flash
 docker compose up --build
 ```
 
-Open http://localhost and sign in with Google. Code duels need Judge0, which only runs on Linux with cgroup v1.
+Open http://localhost and sign in with Google. Code duels need Piston, which only runs on Linux with cgroup v2. Install its runtimes once with `scripts/install-runtimes.sh`.
 
 For live reload while coding:
 
@@ -48,7 +48,7 @@ Run the last two in separate terminals, then open http://localhost:5173.
 - `backend/problems.json`: duel problems and tests
 - `frontend/src/`: one file per page (`Home`, `Upload`, `Room`, `Duels`, `Leaderboard`, `Profile`, `BossRaid`), shared bits in `components/` and `lib/`
 - `frontend/Caddyfile`: serves the site, sends `/api` and `/socket.io` to the backend
-- `infra/infra.yml`: AWS server setup
-- `.github/workflows/deploy.yml`: deploys on every push to `main`
+- `.github/workflows/deploy.yml`: deploys to the VM over SSH on every push to `main`
+- `scripts/install-runtimes.sh`: installs the Piston language runtimes (once per server)
 - `scripts/import-problems.ts`: builds `problems.json`
 - `test/decks/`: sample decks for testing upload

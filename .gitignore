@@ -6,3 +6,4 @@ dist
 vite.config.d.ts
 vite.config.js
 ChangestoMake.md
+*.pem

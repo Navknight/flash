@@ -9,7 +9,7 @@ import { writeFileSync } from "node:fs";
 const PER_DIFFICULTY = 10;
 const MAX_HIDDEN = 10;
 const MAX_TEST_CHARS = 2000; // keeps problems.json small and Python fast enough
-const TIMEOUT_S = 2; // same CPU limit the battles give Judge0
+const TIMEOUT_S = 2; // same limit the battles give most languages
 const BUCKETS = [
   { difficulty: "Easy", min: 800, max: 1200 },
   { difficulty: "Medium", min: 1300, max: 1600 },

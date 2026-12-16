@@ -1,15 +1,25 @@
 import type { Server, Socket } from "socket.io";
 import { pool } from "./app.ts";
 
-const JUDGE0 = process.env.JUDGE0_URL ?? "http://localhost:2358";
+const PISTON = process.env.PISTON_URL ?? "http://localhost:2000";
 const MINUTES: Record<string, number> = { Easy: 15, Medium: 20, Hard: 25 };
 const GRACE_MS = 20_000;
 const K = 32; // Elo K-factor: max rating change per match
-const LANGUAGES = new Map([
-  ["python", 71],
-  ["javascript", 63],
-  ["cpp", 54],
-  ["java", 62],
+type Runner = { language: string; version: string; file: string; ms: number };
+const LANGUAGES = new Map<string, Runner>([
+  [
+    "python",
+    { language: "python", version: "3.12.0", file: "script.py", ms: 2000 },
+  ],
+  [
+    "javascript",
+    { language: "javascript", version: "20.11.1", file: "script.js", ms: 2000 },
+  ],
+  ["cpp", { language: "c++", version: "10.2.0", file: "main", ms: 2000 }],
+  [
+    "java",
+    { language: "java", version: "15.0.2", file: "Main.java", ms: 3000 },
+  ],
 ]);
 
 type Test = { input: string; output: string };
@@ -71,30 +81,31 @@ const validDifficulties = (d: unknown): d is string[] =>
 const clean = (s: string | null) =>
   (s ?? "").replace(/[ \t]+$/gm, "").trimEnd();
 
-async function judge(code: string, languageId: number, test: Test) {
-  const res = await fetch(
-    `${JUDGE0}/submissions?base64_encoded=false&wait=true`,
-    {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        source_code: code,
-        language_id: languageId,
-        stdin: test.input,
-        cpu_time_limit: 2,
-      }),
-    },
-  );
-  if (!res.ok) throw new Error(`judge0 ${res.status}`);
-  return (await res.json()) as {
-    stdout: string | null;
-    stderr: string | null;
-    compile_output: string | null;
-    status: { id: number; description: string };
-  };
+type Stage = {
+  stdout: string;
+  stderr: string;
+  code: number | null;
+  status: string | null;
+};
+
+async function execute(code: string, runner: Runner, input: string) {
+  const res = await fetch(`${PISTON}/api/v2/execute`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      language: runner.language,
+      version: runner.version,
+      files: [{ name: runner.file, content: code }],
+      stdin: input,
+      run_timeout: runner.ms,
+      run_cpu_time: runner.ms,
+    }),
+  });
+  if (!res.ok) throw new Error(`piston ${res.status}`);
+  return (await res.json()) as { compile?: Stage; run: Stage };
 }
 
-async function runTests(problem: Problem, languageId: number, code: string) {
+async function runTests(problem: Problem, runner: Runner, code: string) {
   const anyCase = /in (any|arbitrary) case/i.test(problem.description);
   const same = (got: string | null, want: string) =>
     anyCase
@@ -103,18 +114,28 @@ async function runTests(problem: Problem, languageId: number, code: string) {
   const total = problem.tests.length;
   for (let i = 0; i < total; i++) {
     const t = problem.tests[i];
-    const r = await judge(code, languageId, t);
-    if (r.status.id === 3 && same(r.stdout, t.output)) continue;
-    const shown = i < problem.samples;
+    const { compile, run } = await execute(code, runner, t.input);
+    if (compile && compile.code !== 0)
+      return {
+        passed: 0,
+        total,
+        verdict: "Compilation Error",
+        detail: compile.stderr,
+      };
+    if (run.code === 0 && same(run.stdout, t.output)) continue;
+
+    let verdict = "Wrong Answer";
+    if (run.status === "TO") verdict = "Time Limit Exceeded";
+    else if (run.code !== 0) verdict = "Runtime Error";
+
     return {
       passed: i,
       total,
-      verdict: r.status.id === 3 ? "Wrong Answer" : r.status.description,
+      verdict,
       detail:
-        r.compile_output ??
-        (shown
-          ? `Input:\n${t.input}\nExpected:\n${t.output}\nGot:\n${r.stdout ?? ""}${r.stderr ? `\n${r.stderr}` : ""}`
-          : `Failed hidden test ${i + 1}`),
+        i < problem.samples
+          ? `Input:\n${t.input}\nExpected:\n${t.output}\nGot:\n${run.stdout}${run.stderr ? `\n${run.stderr}` : ""}`
+          : `Failed hidden test ${i + 1}`,
     };
   }
   return { passed: total, total, verdict: "Accepted", detail: "" };
@@ -325,11 +346,11 @@ export function registerDuels(io: Server) {
       "duels:submit",
       async ({ language, code }: { language: string; code: string }) => {
         const m = current();
-        const languageId = LANGUAGES.get(language);
+        const runner = LANGUAGES.get(language);
         if (
           !m ||
           m.over ||
-          !languageId ||
+          !runner ||
           m.busy.has(uid) ||
           typeof code !== "string" ||
           code.length > 50_000
@@ -339,7 +360,7 @@ export function registerDuels(io: Server) {
         m.submits[uid]++;
         m.code[uid] = code;
         try {
-          const result = await runTests(m.problem, languageId, code);
+          const result = await runTests(m.problem, runner, code);
           socket.emit("duels:result", result);
           m.attempts.push({
             uid,
