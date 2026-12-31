@@ -21,6 +21,33 @@ export const pool = new PG.Pool({
   connectionString: process.env.DATABASE_URL,
 });
 
+type Card = {
+  prompt: string;
+  answer: string;
+  choices?: string[];
+  imageUrl?: string;
+};
+
+export async function createDeck(uid: string, title: string, subject: string, cards: Card[]) {
+  const {
+    rows: [{ n }],
+  } = await pool.query("select count(*)::int as n from decks where owner_uid = $1", [uid]);
+  if (n >= 20) throw Object.assign(new Error("Deck limit reached"), { statusCode: 403 });
+
+  const { rows } = await pool.query(
+    `with d as (
+         insert into decks (owner_uid, title, subject) values ($1, $2, $3) returning id
+       )
+       insert into cards (deck_id, prompt, answer, choices, image_url)
+       select d.id, x.prompt, x.answer, x.choices, x."imageUrl"
+       from d, jsonb_to_recordset($4::jsonb)
+         as x(prompt text, answer text, choices jsonb, "imageUrl" text)
+       returning deck_id`,
+    [uid, title, subject, JSON.stringify(cards)],
+  );
+  return rows[0].deck_id as number;
+}
+
 export const buildApp = () => {
   const fastify = Fastify({
     logger: true,
@@ -183,42 +210,13 @@ export const buildApp = () => {
     },
   };
 
-  type Card = {
-    prompt: string;
-    answer: string;
-    choices?: string[];
-    imageUrl?: string;
-  };
-
   fastify.post<{ Body: { title: string; subject: string; cards: Card[] } }>(
     "/api/decks",
     { schema: { body: deckBody } },
     async (request) => {
       const user = await requireUser(request);
-      const {
-        rows: [{ n }],
-      } = await pool.query(
-        "select count(*)::int as n from decks where owner_uid = $1",
-        [user.uid],
-      );
-      if (n >= 20)
-        throw Object.assign(new Error("Deck limit reached"), {
-          statusCode: 403,
-        });
-
       const { title, subject, cards } = request.body;
-      const { rows } = await pool.query(
-        `with d as (
-             insert into decks (owner_uid, title, subject) values ($1, $2, $3) returning id
-           )
-           insert into cards (deck_id, prompt, answer, choices, image_url)
-           select d.id, x.prompt, x.answer, x.choices, x."imageUrl"
-           from d, jsonb_to_recordset($4::jsonb)
-             as x(prompt text, answer text, choices jsonb, "imageUrl" text)
-           returning deck_id`,
-        [user.uid, title, subject, JSON.stringify(cards)],
-      );
-      return { id: rows[0].deck_id };
+      return { id: await createDeck(user.uid, title, subject, cards) };
     },
   );
 
