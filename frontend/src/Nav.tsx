@@ -41,7 +41,7 @@ export default function Nav() {
           <img src="/logo.svg" alt="" className="h-5 w-6.5" />
           <span className="hidden sm:inline">flash</span>
         </Link>
-        <nav className="flex gap-4 sm:gap-6">
+        <nav className="flex min-w-0 gap-4 overflow-x-auto whitespace-nowrap sm:gap-6">
           <NavLink to="/" end className={link}>
             Decks
           </NavLink>
@@ -53,6 +53,9 @@ export default function Nav() {
           </NavLink>
           <NavLink to="/boss-raids" className={link}>
             Boss Raids
+          </NavLink>
+          <NavLink to="/coach" className={link}>
+            Coach
           </NavLink>
         </nav>
         <div className="ml-auto flex items-center gap-3">

@@ -30,13 +30,37 @@ Open http://localhost and sign in with Google. Code duels need Piston, which onl
 For live reload while coding:
 
 ```
-docker run -d -p 5432:5432 -e POSTGRES_USER=flash -e POSTGRES_PASSWORD=flash -e POSTGRES_DB=flash postgres:16-alpine
+docker build -t flash-db ./db
+docker run -d -p 5432:5432 -e POSTGRES_USER=flash -e POSTGRES_PASSWORD=flash -e POSTGRES_DB=flash flash-db
 echo "DATABASE_URL=postgres://flash:flash@localhost:5432/flash" > backend/.env
 cd backend && npm install && npm run dev
 cd frontend && npm install && npm run dev
 ```
 
 Run the last two in separate terminals, then open http://localhost:5173.
+
+## Study coach
+
+An agent (`/coach`) that reads your history and notes and can make a practice deck. It needs an OpenAI-compatible model with tool calling. Put this in `/opt/flash/.env` on the server (or `.env` next to `docker-compose.yml`, and `backend/.env` for `npm run dev`):
+
+```
+LLM_BASE_URL=https://api.cloudflare.com/client/v4/accounts/<account id>/ai/v1
+LLM_API_KEY=<token>
+LLM_MODEL=@cf/meta/llama-3.3-70b-instruct-fp8-fast
+EMBED_MODEL=@cf/baai/bge-base-en-v1.5   # optional; without it, note search is keyword only
+```
+
+Without `LLM_MODEL` the rest of the site works and the coach says it is not set up.
+
+The same tools are served over MCP (streamable HTTP) at `/api/mcp`; send a Firebase ID token as `Authorization: Bearer <token>` (tokens expire after an hour).
+
+Traces go to the backend log; set `OTEL_TRACES_EXPORTER=otlp` and `OTEL_EXPORTER_OTLP_ENDPOINT` to send them to a collector.
+
+```
+cd backend
+DATABASE_URL=postgres://flash:flash@localhost:5432/flash npm test   # without DATABASE_URL the database tests are skipped
+DATABASE_URL=... LLM_BASE_URL=... LLM_MODEL=... npm run eval        # 20 fixed cases against a real model
+```
 
 ## Code
 
@@ -45,8 +69,10 @@ Run the last two in separate terminals, then open http://localhost:5173.
 - `backend/quiz.ts`: quiz races
 - `backend/duels.ts`: code duels, matchmaking and Elo
 - `backend/raids.ts`, `raidLogic.ts`: boss raids and their rules
+- `backend/coach.ts`, `agent.ts`, `tools.ts`, `llm.ts`: study coach routes and MCP, agent loop, tools and note search, model client
+- `db/Dockerfile`: Postgres 16 with pgvector
 - `backend/problems.json`: duel problems and tests
-- `frontend/src/`: one file per page (`Home`, `Upload`, `Room`, `Duels`, `Leaderboard`, `Profile`, `BossRaid`), shared bits in `components/` and `lib/`
+- `frontend/src/`: one file per page (`Home`, `Upload`, `Room`, `Duels`, `Leaderboard`, `Profile`, `BossRaid`, `Coach`), shared bits in `components/` and `lib/`
 - `frontend/Caddyfile`: serves the site, sends `/api` and `/socket.io` to the backend
 - `.github/workflows/deploy.yml`: deploys to the VM over SSH on every push to `main`
 - `scripts/install-runtimes.sh`: installs the Piston language runtimes (once per server)

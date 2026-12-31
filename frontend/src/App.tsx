@@ -7,6 +7,7 @@ import Nav from "./Nav";
 import Leaderboard from "./Leaderboard";
 import BossRaid from "./BossRaid";
 import Profile from "./Profile";
+import Coach from "./Coach";
 
 function App() {
   return (
@@ -14,6 +15,7 @@ function App() {
       <Nav />
       <Routes>
         <Route path="/" element={<Home />} />
+        <Route path="/coach" element={<Coach />} />
         <Route path="/upload" element={<Upload />} />
         <Route path="/room/:deckId" element={<Room />} />
         <Route path="/duels" element={<Duels />} />
