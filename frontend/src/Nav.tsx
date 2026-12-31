@@ -38,7 +38,7 @@ export default function Nav() {
           to="/"
           className="flex items-center gap-2 text-2xl font-black tracking-tight"
         >
-          <img src="/logo.svg" alt="" className="h-5 w-6.5" />
+          <img src="/logo.svg" alt="" className="h-5 w-6.5 shrink-0" />
           <span className="hidden sm:inline">flash</span>
         </Link>
         <nav className="flex min-w-0 gap-4 overflow-x-auto whitespace-nowrap sm:gap-6">
