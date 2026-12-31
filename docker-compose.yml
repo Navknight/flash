@@ -1,6 +1,6 @@
 services:
   db:
-    image: postgres:16-alpine
+    build: ./db # postgres:16-alpine plus pgvector
     restart: unless-stopped
     environment:
       POSTGRES_USER: flash
@@ -19,6 +19,13 @@ services:
     environment:
       DATABASE_URL: postgres://flash:${POSTGRES_PASSWORD-flash}@db:5432/flash
       PISTON_URL: http://piston:2000
+      # study coach: any OpenAI-compatible API. Unset = coach replies "not set up"
+      LLM_BASE_URL: ${LLM_BASE_URL:-}
+      LLM_API_KEY: ${LLM_API_KEY:-}
+      LLM_MODEL: ${LLM_MODEL:-}
+      EMBED_MODEL: ${EMBED_MODEL:-}
+      OTEL_TRACES_EXPORTER: ${OTEL_TRACES_EXPORTER:-console}
+      OTEL_EXPORTER_OTLP_ENDPOINT: ${OTEL_EXPORTER_OTLP_ENDPOINT:-}
     depends_on:
       db:
         condition: service_healthy
