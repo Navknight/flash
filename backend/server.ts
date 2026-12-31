@@ -3,9 +3,11 @@ import { buildApp, pool, verifyToken } from "./app.ts";
 import { registerQuiz } from "./quiz.ts";
 import { registerRaids, setupRaidTables } from "./raids.ts";
 import { registerDuels } from "./duels.ts";
+import { registerCoach, setupCoachTables } from "./coach.ts";
 import problems from "./problems.json" with { type: "json" };
 
 const fastify = buildApp();
+registerCoach(fastify);
 
 const io = new Server(fastify.server);
 registerQuiz(io);
@@ -92,6 +94,7 @@ await pool.query(
 );
 
 await setupRaidTables(pool);
+await setupCoachTables();
 
 fastify.listen(
   {
